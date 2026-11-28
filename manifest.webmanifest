@@ -12,6 +12,11 @@
   "background_color": "#eceef1",
   "theme_color": "#eceef1",
   "categories": ["productivity", "lifestyle", "utilities"],
+  "shortcuts": [
+    { "name": "Ablesung erfassen", "short_name": "Ablesung", "url": "./#/heizung/ablesung", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Heizung vergleichen", "short_name": "Heizung", "url": "./#/heizung/vergleich", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ferien", "url": "./#/ferien", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

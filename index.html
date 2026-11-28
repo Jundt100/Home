@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-theme="auto">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -153,6 +153,7 @@ input[type=color]{padding:3px;height:42px}
 .leg i{width:10px;height:10px;border-radius:3px;flex:none}
 .leg span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .leg b{font-variant-numeric:tabular-nums;font-weight:600}
+.leg span.dot,.leg span.ico{flex:none}
 .cols{display:flex;align-items:flex-end;gap:14px;height:170px;padding:10px 4px 0}
 .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;max-width:90px}
 .col i{width:100%;border-radius:12px 12px 6px 6px;background:var(--line2);transform-origin:bottom;transform:scaleY(0);height:var(--h);
@@ -216,6 +217,72 @@ dialog::backdrop{background:rgba(15,18,25,.38);backdrop-filter:blur(3px)}
   z-index:100;pointer-events:none;opacity:0;max-width:90vw;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .scrim{display:none}
 
+/* ---------- Budget, Wünsche, Ferien ---------- */
+.pair{display:flex;gap:3px;align-items:flex-end;width:100%;flex:1}
+.pair i{width:50%!important}
+.pair i.e{background:linear-gradient(180deg,#5b8cff,var(--acc))}
+.pair i.a{background:linear-gradient(180deg,#ff9a6b,#f2603d)}
+.mnav{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:4px}
+.mnav b{min-width:140px;text-align:center;font-weight:650}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.wish{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform var(--dur) var(--spring)}
+.wish:hover{transform:translateY(-4px)}
+.wish .pic{aspect-ratio:4/3;background:var(--bg);display:grid;place-items:center;color:var(--muted);position:relative}
+.wish .pic img{width:100%;height:100%;object-fit:cover}
+.wish .pic svg{width:40px;height:40px}
+.wish .pic .chip{position:absolute;top:10px}
+.wish .pic .chip.l{left:10px}.wish .pic .chip.r{right:10px}
+.wish .b{padding:14px;display:grid;gap:4px}
+.wish .n{font-weight:650;line-height:1.25}
+.wish .p{font-size:1.15rem;font-weight:700}
+.wish a{color:var(--acc);font-size:.84rem;font-weight:600;text-decoration:none}
+.pbar{height:7px;border-radius:7px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:7px;background:var(--down);width:0;transition:width var(--dur) var(--spring)}
+.go .pbar i,.pbar.go i{width:var(--w)}
+.chip.nj{background:var(--acc-soft);color:var(--acc)} .chip.vs{background:color-mix(in srgb,#e0457b 14%,transparent);color:#d13a70}
+.chip.hoch{background:var(--up-soft);color:var(--up)} .chip.tief{background:var(--line);color:var(--muted)} .chip.mittel{background:color-mix(in srgb,#f2b632 20%,transparent);color:#a77708}
+.trip{display:grid;grid-template-columns:auto 1fr minmax(120px,220px) auto;gap:14px;align-items:center;padding:12px 8px;border-radius:14px;cursor:pointer;
+  transition:background .2s,transform var(--dur) var(--spring)}
+.trip:hover{background:var(--bg);transform:translateX(3px)}
+.trip+.trip{border-top:1px solid var(--line)}
+.badge{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:var(--bg)}
+.exp{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.exp:last-child{border-bottom:0}
+.exp .e{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.exp .m{flex:1;min-width:0}.exp .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.exp .m small{color:var(--muted)}
+.src{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.src:last-child{border-bottom:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-height:150px;
+  transition:transform var(--dur) var(--spring),box-shadow .2s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(20,24,40,.10)}
+.tile:active{transform:scale(.97)}
+.tile .ico{width:44px;height:44px;border-radius:14px}
+.tile .ico svg{width:22px;height:22px}
+.tile b{font-size:1.02rem}
+.tile .muted{font-size:.84rem;flex:1}
+.tile .st{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--muted)}
+@media (max-width:860px){ .trip{grid-template-columns:auto 1fr auto}.trip .pbar{grid-column:1 / -1} }
+
+/* ---------- Anmeldung ---------- */
+#auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:auto;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
+#auth[hidden]{display:none}
+.authcard{width:min(420px,100%);background:var(--card);border-radius:28px;box-shadow:0 30px 80px rgba(20,24,40,.18);padding:28px;display:grid;gap:14px}
+.authcard .brand{padding:0 0 4px;justify-content:center}
+.authcard form{display:grid;gap:12px}
+.authcard .seg{display:flex}
+.authcard .seg button{flex:1}
+.err{color:var(--up);font-weight:600;font-size:.86rem;min-height:1.2em;text-align:center}
+.linkbtn{background:none;border:0;color:var(--muted);font-weight:600;text-decoration:underline;cursor:pointer;padding:4px;justify-self:center}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;font-weight:600}
+.divider::before,.divider::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.btn.full{width:100%;padding:13px}
+.fl{display:flex;align-items:center;gap:8px;width:100%}
+.aside-foot{flex-direction:column;align-items:stretch;gap:6px}
+
 /* ---------- Mobil ---------- */
 @media (max-width:1100px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .g21{grid-template-columns:1fr} }
 @media (max-width:860px){
@@ -259,6 +326,7 @@ dialog::backdrop{background:rgba(15,18,25,.38);backdrop-filter:blur(3px)}
     <div id="ferienHost"></div>
   </main>
 </div>
+<div id="auth" hidden></div>
 <dialog id="dlg"><div class="dbody" id="dlgBody"></div></dialog>
 <input type="file" id="fileIn" accept="application/json,.json" hidden>
 <div id="toast"></div>
@@ -295,7 +363,12 @@ const IC = {
   rad:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7.5 6v12M12 6v12M16.5 6v12M5 18v2M19 18v2"/>',
   db:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  wallet:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="3.5" y="8" width="17" height="11.5" rx="2.5"/><path d="M16 13.75h1.5"/>',
+  gift:'<rect x="4" y="10.5" width="16" height="9.5" rx="2"/><path d="M3.5 7.5h17v3h-17zM12 7.5V20M12 7.5S10.8 3.8 8.4 4.3C6.7 4.7 7 7.5 12 7.5Zm0 0s1.2-3.7 3.6-3.2c1.7.4 1.4 3.2-3.6 3.2Z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.5 4-5 7.5-5s6.3 1.5 7.5 5"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  left:'<path d="m15 6-6 6 6 6"/>'
 };
 const icon = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24">${IC[n] || ""}</svg>`;
 
@@ -317,7 +390,7 @@ const PAL = ["#ff7a3d","#3b6cf6","#2f9e6a","#a855f7","#ef4f6b","#0ea5b7","#f2b63
 
 /* ---------- Daten ---------- */
 const KEY = "home.daten.v1", META = "home.meta.v1";
-const DEFAULT_SETTINGS = { name:"", theme:"auto", accent:"#3b6cf6", feder:"normal", ferienUrl:"../Ferien/", autoBackup:"taeglich", heizModus:"absolut" };
+const DEFAULT_SETTINGS = { name:"", theme:"hell", accent:"#3b6cf6", feder:"normal", ferienUrl:"../Ferien/", budgetUrl:"", autoBackup:"taeglich", heizModus:"absolut" };
 const fresh = () => ({ app:"home", version:1, settings:{ ...DEFAULT_SETTINGS },
   heizung:{ objekt:{ liegenschaft:"", nutzeinheit:"", vertrag:"", einheit:"Einheiten" }, geraete:[], perioden:[] } });
 function load(){
@@ -339,6 +412,7 @@ const saveMeta = () => localStorage.setItem(META, JSON.stringify(M));
 function save(silent){
   M.changed = Date.now(); saveMeta();
   localStorage.setItem(KEY, JSON.stringify(S));
+  cloudPush();
   if (!silent) scheduleBackup();
 }
 const hasData = () => S.heizung.geraete.length > 0 || S.heizung.perioden.length > 0;
@@ -444,18 +518,34 @@ const NAV = [
       { id:"heizung/vergleich", label:"Vergleich" },
       { id:"heizung/ablesung", label:"Ablesung erfassen" },
       { id:"heizung/radiatoren", label:"Radiatoren & Objekt" } ] } ] },
-  { group:"Freizeit", items:[{ id:"ferien", label:"Ferien", icon:"plane" }] },
+  { group:"Finanzen", items:[
+    { id:"budget", label:"Budget", icon:"wallet", children:[
+      { id:"budget/monat", label:"Monat & Jahr" },
+      { id:"budget/wuensche", label:"Wünsche" } ] } ] },
+  { group:"Freizeit", items:[
+    { id:"ferien", label:"Ferien", icon:"plane", children:[
+      { id:"ferien/uebersicht", label:"Übersicht" },
+      { id:"ferien/app", label:"Ferien-App" } ] } ] },
   { group:"System", items:[
     { id:"einstellungen", label:"Einstellungen", icon:"gear", children:[
-      { id:"einstellungen/allgemein", label:"Allgemein" },
+      { id:"einstellungen/uebersicht", label:"Alle Einstellungen" },
+      { id:"einstellungen/darstellung", label:"Darstellung" },
+      { id:"einstellungen/konto", label:"Konto & Cloud" },
+      { id:"einstellungen/apps", label:"Verbundene Apps" },
+      { id:"einstellungen/heizung", label:"Heizung" },
       { id:"einstellungen/backup", label:"Backup" },
-      { id:"einstellungen/daten", label:"Daten" } ] } ] }
+      { id:"einstellungen/daten", label:"Daten" },
+      { id:"einstellungen/app", label:"App & Installation" } ] } ] }
 ];
 const TITLES = {
   "dashboard":["", "Übersicht"], "heizung/vergleich":["Wohnung › Heizung", "Verbrauch im Vergleich"],
   "heizung/ablesung":["Wohnung › Heizung", "Ablesung erfassen"], "heizung/radiatoren":["Wohnung › Heizung", "Radiatoren & Objekt"],
-  "ferien":["Freizeit", "Ferien"], "einstellungen/allgemein":["Einstellungen", "Allgemein"],
-  "einstellungen/backup":["Einstellungen", "Backup"], "einstellungen/daten":["Einstellungen", "Daten"]
+  "budget/monat":["Finanzen › Budget", "Budget"], "budget/wuensche":["Finanzen › Budget", "Wünsche"],
+  "ferien/uebersicht":["Freizeit › Ferien", "Ferien-Übersicht"], "ferien/app":["Freizeit › Ferien", "Ferien-App"],
+  "einstellungen/uebersicht":["Einstellungen", "Einstellungen"], "einstellungen/darstellung":["Einstellungen", "Darstellung"],
+  "einstellungen/konto":["Einstellungen", "Konto & Cloud"], "einstellungen/apps":["Einstellungen", "Verbundene Apps"],
+  "einstellungen/heizung":["Einstellungen", "Heizung"], "einstellungen/backup":["Einstellungen", "Backup"],
+  "einstellungen/daten":["Einstellungen", "Daten"], "einstellungen/app":["Einstellungen", "App & Installation"]
 };
 const openGroups = new Set(JSON.parse(localStorage.getItem("home.nav") || '["heizung"]'));
 let route = "dashboard";
@@ -481,7 +571,9 @@ function renderNav(){
 function navigate(){
   let r = location.hash.replace(/^#\/?/, "") || "dashboard";
   if (r === "heizung") r = "heizung/vergleich";
-  if (r === "einstellungen") r = "einstellungen/allgemein";
+  if (r === "einstellungen" || r === "einstellungen/allgemein") r = "einstellungen/uebersicht";
+  if (r === "budget") r = "budget/monat";
+  if (r === "ferien") r = "ferien/uebersicht";
   if (!TITLES[r]) r = "dashboard";
   route = r;
   const grp = r.split("/")[0];
@@ -500,12 +592,13 @@ function render(animate){
   const [crumb, title] = TITLES[route];
   $("#crumb").textContent = crumb; $("#title").textContent = route === "dashboard" ? greeting() : title;
   $("#topActs").innerHTML = "";
-  const isFerien = route === "ferien";
+  const isFerien = route === "ferien/app";
   $("#ferienHost").classList.toggle("show", isFerien);
   const v = $("#view");
   if (isFerien) { v.innerHTML = ""; showFerien(); renderFoot(); return; }
   v.innerHTML = VIEWS[route.replace("/", "_")]();
   bindView[route.replace("/", "_")]?.(v);
+  v.querySelectorAll("[data-connect]").forEach(b => b.onclick = () => connectSrc(b.dataset.connect));
   if (animate) afterRender(v); else { v.querySelectorAll("[data-count]").forEach(el => el.textContent = num(+el.dataset.count, +(el.dataset.dec || 0)));
     v.querySelectorAll(".anim").forEach(el => el.classList.add("go")); v.querySelectorAll("circle[data-da]").forEach(c => c.style.strokeDasharray = c.dataset.da);
     requestAnimationFrame(() => v.querySelectorAll(".seg").forEach(moveThumb)); }
@@ -827,7 +920,7 @@ function showFerien(){
     sp(host, [{ opacity:0, transform:"translateY(26px) scale(.98)" }, { opacity:1, transform:"none" }]);
   }
   $("#topActs").innerHTML = `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${icon("ext")}In eigenem Fenster</a>
-    <a class="btn ghost" href="#/einstellungen/allgemein" title="Adresse ändern">${icon("gear")}</a>`;
+    <a class="btn ghost" href="#/einstellungen/apps" title="Adresse ändern">${icon("gear")}</a>`;
 }
 
 /* =====================================================================
@@ -842,25 +935,39 @@ VIEWS.dashboard = () => {
   const mx = Math.max(1, ...top.map(x => x.v));
   const bk = backupState();
   const today = new Date().toLocaleDateString("de-CH", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+  const A = 'style="text-decoration:none;color:inherit"';
+  // Budget
+  let budTile = `<div class="val" style="font-size:1.2rem">Nicht verbunden</div><div class="foot">Tippen zum Verbinden</div>`, wishTile = budTile;
+  if (SRC.budget.state === "ok" && SRC.budget.ready) {
+    const BS = budS(), k = nowKey() + 1, c = bCalc(BS, bMonth(BS, k)), Pp = c.H;
+    budTile = `<div class="val"><span data-count="${Math.round(Pp.spar)}">0</span><small>CHF Sparen</small></div>
+      <div class="foot">${bLabel(k)} · Sparquote ${Pp.ein ? num(Pp.spar / Pp.ein * 100, 1) : 0} %</div>`;
+    const open = BS.wishes.filter(w => w.status !== "gekauft");
+    wishTile = `<div class="val"><span data-count="${open.length}">0</span><small>offen</small></div>
+      <div class="foot">zusammen CHF ${num(open.reduce((s, w) => s + (+w.preis || 0), 0))}</div>`;
+  }
+  // Ferien
+  let ferTile = `<div class="val" style="font-size:1.2rem">Nicht verbunden</div><div class="foot">Tippen zum Verbinden</div>`, ferName = "Ferien";
+  if (SRC.ferien.state === "ok" && SRC.ferien.ready) {
+    const t0 = isoDay(), list = [...FER.trips].sort((a, b) => (a.start || "").localeCompare(b.start || ""));
+    const tr = list.find(x => x.start <= t0 && (x.end || x.start) >= t0) || list.find(x => x.start > t0) || list[list.length - 1];
+    if (tr) {
+      ferName = (tr.emoji || "🌴") + " " + tr.name;
+      const run = tr.start <= t0 && (tr.end || tr.start) >= t0, fut = tr.start > t0;
+      ferTile = `<div class="val" style="font-size:1.45rem">${money(tr.total || 0, tr.currency)}</div>
+        <div class="foot">${fut ? `startet in ${days(t0, tr.start) - 1} Tagen` : run ? "läuft gerade" : "letzte Reise"}${+tr.budget ? ` · Budget ${money(+tr.budget, tr.currency)}` : ""}</div>`;
+    } else ferTile = `<div class="val" style="font-size:1.2rem">Keine Reisen</div><div class="foot">In der Ferien-App anlegen</div>`;
+  }
   return `
   <div class="hint in" style="margin:-10px 0 16px">${today}</div>
   <div class="grid g4">
-    <a class="card kpi in" href="#/heizung/vergleich" style="text-decoration:none;color:inherit">
+    <a class="card kpi in" href="#/budget/monat" ${A}><div class="lbl"><span class="ico">${icon("wallet")}</span>Budget</div>${budTile}</a>
+    <a class="card kpi in" href="#/budget/wuensche" ${A}><div class="lbl"><span class="ico">${icon("gift")}</span>Wünsche</div>${wishTile}</a>
+    <a class="card kpi in" href="#/ferien/uebersicht" ${A}><div class="lbl"><span class="ico">${icon("plane")}</span>${esc(ferName)}</div>${ferTile}</a>
+    <a class="card kpi in" href="#/heizung/vergleich" ${A}>
       <div class="lbl"><span class="ico warm">${icon("flame")}</span>Heizung ${last ? esc(last.name) : ""}</div>
       <div class="val">${last ? `<span data-count="${t}">0</span><small>${esc(einheit())}</small>` : "–"}</div>
       <div class="foot">${chg == null ? (last ? "Vergleich ab nächster Ablesung" : "Noch keine Ablesung") : `<span class="chip ${chg > 0 ? "up" : "down"}">${pct(chg)}</span> pro Monat ggü. ${esc(prev.name)}`}</div></a>
-    <a class="card kpi in" href="#/heizung/ablesung" style="text-decoration:none;color:inherit">
-      <div class="lbl"><span class="ico">${icon("cal")}</span>Nächste Ablesung</div>
-      <div class="val">${nr.inDays <= 0 ? "Heute" : `<span data-count="${nr.inDays}">0</span><small>Tage</small>`}</div>
-      <div class="foot">am ${fmtDate(nr.date)} · alle ${G.length} Radiatoren</div></a>
-    <a class="card kpi in" href="#/einstellungen/backup" style="text-decoration:none;color:inherit">
-      <div class="lbl"><span class="ico">${icon("shield")}</span>Backup</div>
-      <div class="val" style="font-size:1.35rem;display:flex;align-items:center;gap:10px"><span class="dot ${bk.cls}" style="width:12px;height:12px"></span>${bk.short}</div>
-      <div class="foot">Letzte Sicherung: ${fmtDT(M.lastBackup)}</div></a>
-    <a class="card kpi in" href="#/ferien" style="text-decoration:none;color:inherit">
-      <div class="lbl"><span class="ico">${icon("plane")}</span>Ferien</div>
-      <div class="val" style="font-size:1.35rem">Kosten & Reisen</div>
-      <div class="foot">Öffnet die Ferien-App</div></a>
   </div>
   <div class="grid g21 mt">
     <div class="card in"><div class="row" style="justify-content:space-between"><h3>${icon("rad")}Wo am meisten geheizt wird</h3><a class="btn sm ghost" href="#/heizung/vergleich">Alle ansehen</a></div>
@@ -870,11 +977,12 @@ VIEWS.dashboard = () => {
         <div class="hdelta"><span class="chip info">${t ? num(x.v / t * 100) : 0} %</span></div></div>`).join("")}</div>`
         : `<div class="empty">Noch keine Daten. <a href="#/einstellungen/backup">Sicherung laden</a> oder <a href="#/heizung/radiatoren">Radiatoren erfassen</a>.</div>`}
     </div>
-    <div class="card in"><h3>${icon("list")}Module</h3><div class="hint">Was die App heute kann – weitere Reiter folgen.</div>
-      <div class="leg" style="margin-top:12px;gap:10px">
-        <div><span class="ico warm">${icon("flame")}</span><span>Heizung · Ablesung & Vergleich</span></div>
-        <div><span class="ico">${icon("plane")}</span><span>Ferien · Kosten aufteilen</span></div>
-        <div><span class="ico">${icon("shield")}</span><span>Backup in den Ordner</span></div>
+    <div class="card in"><h3>${icon("list")}Status</h3>
+      <div class="leg" style="margin-top:12px;gap:12px">
+        <div><span class="ico">${icon("cal")}</span><span>Nächste Ablesung<br><small class="muted">${fmtDate(nr.date)}</small></span><b>${nr.inDays <= 0 ? "heute" : nr.inDays + " Tage"}</b></div>
+        <div><span class="ico">${icon("shield")}</span><span>Backup<br><small class="muted">${fmtDT(M.lastBackup)}</small></span><span class="dot ${bk.cls}"></span></div>
+        <div><span class="ico">${icon("db")}</span><span>Cloud<br><small class="muted">${cloudState().short}</small></span><span class="dot ${cloudState().cls}"></span></div>
+        ${Object.entries(SRC).map(([n, s]) => `<div><span class="ico">${icon(s.icon)}</span><span>${s.label}<br><small class="muted">${s.state === "ok" ? "verbunden · nur lesen" : "nicht verbunden"}</small></span><span class="dot ${s.state === "ok" ? "ok" : "bad"}"></span></div>`).join("")}
       </div></div>
   </div>`;
 };
@@ -884,39 +992,65 @@ bindView.dashboard = () => {};
    EINSTELLUNGEN
    ===================================================================== */
 const ACCENTS = ["#3b6cf6", "#ff6a3d", "#2f9e6a", "#7c5cff", "#e0457b", "#0ea5b7", "#1c1f24"];
-VIEWS.einstellungen_allgemein = () => {
+/* Übersicht: jede Einstellung als eigene Kachel */
+VIEWS.einstellungen_uebersicht = () => {
+  const s = S.settings, b = backupState(), c = cloudState();
+  const con = Object.values(SRC).filter(x => x.state === "ok").length;
+  const T = [
+    ["darstellung", "sun", "", "Darstellung", "Name, Hell/Dunkel, Akzentfarbe und Federung der Animationen.", `${{ hell:"Hell", dunkel:"Dunkel", auto:"Wie System" }[s.theme]} · Federung ${s.feder}`, ""],
+    ["konto", "user", "", "Konto & Cloud", "Anmeldung bei Home und Synchronisation über alle Geräte.", c.short, c.cls],
+    ["apps", "link", "", "Verbundene Apps", "Budgetplaner und Ferien – Home liest deren Daten für die Übersichten.", `${con} von ${Object.keys(SRC).length} verbunden`, con === Object.keys(SRC).length ? "ok" : con ? "warn" : "bad"],
+    ["heizung", "flame", "warm", "Heizung", "Standard-Ansicht im Vergleich und Einheit der Zähler.", s.heizModus === "monat" ? "Pro Monat" : "Absolut", ""],
+    ["backup", "folder", "", "Backup", "Sicherung als JSON in deinen Ordner 03_Daten › JSON_Backup.", "Backup: " + b.short, b.cls],
+    ["daten", "db", "", "Daten", "Export, Import und Zurücksetzen.", `${H().geraete.length} Radiatoren · ${H().perioden.length} Ablesungen`, ""],
+    ["app", "dl", "", "App & Installation", "Auf Handy und Computer als eigene App installieren.", isStandalone() ? "Installiert ✓" : "Im Browser", isStandalone() ? "ok" : ""]
+  ];
+  return `<div class="tiles">${T.map(([id, ic, cls, t, d, st, dot]) => `<a class="card tile in" href="#/einstellungen/${id}">
+    <span class="ico ${cls}">${icon(ic)}</span><b>${t}</b><span class="muted">${d}</span>
+    <span class="st">${dot !== "" ? `<span class="dot ${dot}"></span>` : ""}${esc(st)}</span></a>`).join("")}</div>`;
+};
+const backTiles = () => { $("#topActs").innerHTML = `<a class="btn ghost" href="#/einstellungen/uebersicht">${icon("left")}Alle Einstellungen</a>`; };
+VIEWS.einstellungen_heizung = () => `
+  <div class="card in"><h3>${icon("flame")}Heizung</h3>
+    <div class="set"><div class="t"><b>Standard-Ansicht im Vergleich</b><span>Pro Monat gleicht unterschiedlich lange Perioden aus</span></div>${segHTML("hmodus", [["absolut", "Absolut"], ["monat", "Pro Monat"]], S.settings.heizModus)}</div>
+    <div class="set"><div class="t"><b>Einheit der Zähler</b><span>Wie die Werte der Heizkostenverteiler heissen</span></div><input id="sEinheit" value="${esc(H().objekt.einheit)}" placeholder="Einheiten"></div>
+    <div class="set"><div class="t"><b>Radiatoren & Objekt</b><span>Geräte, Räume und Angaben der Liegenschaft</span></div><a class="btn" href="#/heizung/radiatoren">${icon("rad")}Öffnen</a></div>
+  </div>`;
+bindView.einstellungen_heizung = v => {
+  backTiles();
+  bindSeg(v, "hmodus", m => { S.settings.heizModus = m; save(); });
+  $("#sEinheit").onchange = e => { H().objekt.einheit = e.target.value.trim() || "Einheiten"; save(); toast("Gespeichert"); };
+};
+VIEWS.einstellungen_app = () => `
+  <div class="card in"><h3>${icon("dl")}App & Installation</h3>
+    <div class="set"><div class="t"><b>Als App installieren</b><span>${isStandalone() ? "Läuft bereits als installierte App ✓" : "Auf Handy, Tablet und Computer – mit eigenem Symbol, startet ohne Browser-Leiste und auch offline."}</span></div>
+      ${isStandalone() ? "" : `<button class="btn acc" id="instBtn">${icon("dl")}App installieren</button>`}</div>
+    <div class="set"><div class="t"><b>Version</b><span id="ver">–</span></div><button class="btn sm ghost" id="reload">Neu laden</button></div>
+  </div>`;
+bindView.einstellungen_app = () => {
+  backTiles();
+  $("#reload").onclick = () => location.reload();
+  const ib = $("#instBtn"); if (ib) ib.onclick = installApp;
+  if (navigator.serviceWorker?.controller) caches.keys().then(k => { const el = $("#ver"); if (el) el.textContent = k.find(x => x.startsWith("home-")) || "–"; });
+};
+VIEWS.einstellungen_darstellung = () => {
   const s = S.settings;
   return `
   <div class="card in"><h3>${icon("sun")}Darstellung</h3>
     <div class="set"><div class="t"><b>Dein Name</b><span>Für die Begrüssung auf der Übersicht</span></div><input id="sName" value="${esc(s.name)}" maxlength="30" placeholder="optional"></div>
-    <div class="set"><div class="t"><b>Erscheinungsbild</b><span>Hell, dunkel oder wie das System</span></div>${segHTML("theme", [["auto", "Auto"], ["hell", "Hell"], ["dunkel", "Dunkel"]], s.theme)}</div>
+    <div class="set"><div class="t"><b>Erscheinungsbild</b><span>Hell, dunkel oder wie das System</span></div>${segHTML("theme", [["hell", "Hell"], ["dunkel", "Dunkel"], ["auto", "Wie System"]], s.theme)}</div>
     <div class="set"><div class="t"><b>Akzentfarbe</b></div><div class="swatches">${ACCENTS.map(c => `<button class="sw ${c === s.accent ? "on" : ""}" style="background:${c}" data-c="${c}" aria-label="${c}"></button>`).join("")}</div></div>
     <div class="set"><div class="t"><b>Federung der Animationen</b><span>Wie stark alles nachschwingt</span></div>${segHTML("feder", [["weich", "Weich"], ["normal", "Normal"], ["straff", "Straff"], ["aus", "Aus"]], s.feder)}</div>
-  </div>
-  <div class="card in mt"><h3>${icon("plane")}Ferien</h3>
-    <div class="set"><div class="t"><b>Adresse der Ferien-App</b><span>Standard <code>../Ferien/</code> – passt, wenn beide Apps im gleichen GitHub-Konto liegen.</span></div>
-      <input id="sFerien" value="${esc(s.ferienUrl)}" placeholder="../Ferien/"></div>
-  </div>
-  <div class="card in mt"><h3>${icon("flame")}Heizung</h3>
-    <div class="set"><div class="t"><b>Standard-Ansicht im Vergleich</b><span>Pro Monat gleicht unterschiedlich lange Perioden aus</span></div>${segHTML("hmodus", [["absolut", "Absolut"], ["monat", "Pro Monat"]], s.heizModus)}</div>
-  </div>
-  <div class="card in mt"><h3>${icon("dl")}App</h3>
-    <div class="set"><div class="t"><b>Als App installieren</b><span>Chrome/Edge: Installieren-Symbol in der Adressleiste · iPhone: Teilen → Zum Home-Bildschirm</span></div></div>
-    <div class="set"><div class="t"><b>Version</b><span id="ver">–</span></div><button class="btn sm ghost" id="reload">Neu laden</button></div>
   </div>`;
 };
-bindView.einstellungen_allgemein = v => {
-  const s = S.settings;
+bindView.einstellungen_darstellung = v => {
+  const s = S.settings; backTiles();
   $("#sName").onchange = e => { s.name = e.target.value.trim(); save(); toast("Gespeichert"); };
   bindSeg(v, "theme", t => { s.theme = t; save(); applyTheme(); });
   bindSeg(v, "feder", f => { s.feder = f; save(); applySpring(); toast(f === "aus" ? "Animationen aus" : "Federung: " + f);
     v.querySelectorAll(".card").forEach((c, i) => sp(c, [{ transform:"translateY(16px) scale(.98)" }, { transform:"none" }], { delay:i * 50 })); });
-  bindSeg(v, "hmodus", m => { s.heizModus = m; save(); });
   v.querySelectorAll(".sw").forEach(b => b.onclick = () => { s.accent = b.dataset.c; save(); applyTheme();
     v.querySelectorAll(".sw").forEach(x => x.classList.toggle("on", x === b)); sp(b, [{ transform:"scale(.6)" }, { transform:"scale(1.1)" }]); });
-  $("#sFerien").onchange = e => { s.ferienUrl = e.target.value.trim() || "../Ferien/"; save(); toast("Ferien-Adresse gespeichert"); };
-  $("#reload").onclick = () => location.reload();
-  if (navigator.serviceWorker?.controller) caches.keys().then(k => { const el = $("#ver"); if (el) el.textContent = k.find(x => x.startsWith("home-")) || "–"; });
 };
 
 /* ---------- Backup in einen Ordner (File System Access API) ---------- */
@@ -941,7 +1075,11 @@ function backupState(){
 }
 function renderFoot(){
   const b = backupState();
-  $("#asideFoot").innerHTML = `<span class="dot ${b.cls}"></span><span style="flex:1">Backup: ${b.short}</span>${perm !== "granted" && dir ? `<button class="btn sm" id="footPerm">Freigeben</button>` : ""}`;
+  const c = cloudState();
+  $("#asideFoot").innerHTML = `<a class="fl" href="#/einstellungen/konto" style="color:inherit;text-decoration:none"><span class="dot ${c.cls}"></span><span style="flex:1">Cloud: ${c.short}</span></a>
+    <div class="fl"><span class="dot ${b.cls}"></span><span style="flex:1">Backup: ${b.short}</span>${perm !== "granted" && dir ? `<button class="btn sm" id="footPerm">Freigeben</button>` : ""}</div>
+    ${!isStandalone() && (installEvt || isIOS()) ? `<button class="btn acc sm" id="footInst" style="margin-top:4px">${icon("dl")}App installieren</button>` : ""}`;
+  const fi = $("#footInst"); if (fi) fi.onclick = installApp;
   const fp = $("#footPerm"); if (fp) fp.onclick = async () => { if (await ensurePerm(true)) { await backupNow("Freigabe"); refresh(); } };
 }
 function refresh(){ render(false); }
@@ -951,10 +1089,9 @@ async function initBackup(){
   try { dir = await idb.get("dir") || null; } catch { dir = null; }
   if (dir) { try { perm = await dir.queryPermission({ mode:"readwrite" }); } catch { perm = "none"; } }
   renderFoot();
-  if (perm === "granted") {
-    if (!hasData()) await offerLatest();
-    else if (dueSnapshot()) await backupNow("Start");
-  }
+  // Leere App: neueste Sicherung erst laden, wenn feststeht, dass auch die Cloud leer ist (siehe startCloud)
+  if (perm === "granted" && hasData() && dueSnapshot()) await backupNow("Start");
+  if (perm === "granted" && !hasData() && cloud.state === "offline") await offerLatest();
 }
 async function ensurePerm(interactive){
   if (!dir) return false;
@@ -1062,6 +1199,7 @@ VIEWS.einstellungen_backup = () => {
   </div>`;
 };
 bindView.einstellungen_backup = v => {
+  backTiles();
   $("#bChoose").onclick = chooseDir;
   $("#bNow").onclick = async () => { const r = await backupNow("Manuell", true); if (r) { toast("Gesichert: " + r); refresh(); } };
   const bp = $("#bPerm"); if (bp) bp.onclick = async () => { if (await ensurePerm(true)) { if (!hasData()) await offerLatest(); else await backupNow("Freigabe"); refresh(); } };
@@ -1093,27 +1231,592 @@ VIEWS.einstellungen_daten = () => {
     <div class="card kpi in"><div class="lbl"><span class="ico">${icon("db")}</span>Speicher</div><div class="val"><span data-count="${size / 1024}" data-dec="1">0</span><small>KB</small></div></div>
   </div>
   <div class="card in mt"><h3>${icon("db")}Wo sind meine Daten?</h3>
-    <div class="hint">Die Daten liegen nur in diesem Browser auf diesem Gerät und – sobald verbunden – im Backup-Ordner.
-      Auf GitHub liegt nur die leere App, keine persönlichen Angaben. Auf einem anderen Gerät: dort die Sicherung laden.</div>
+    <div class="hint">Die Daten liegen in deinem Konto in Firebase Firestore (Projekt home-5ffe8) und werden auf jedem Gerät synchronisiert,
+      auf dem du angemeldet bist. Zusätzlich gibt es eine Kopie in diesem Browser (auch offline) und – sobald verbunden – im Backup-Ordner.
+      Auf GitHub liegt nur die leere App, keine persönlichen Angaben.</div>
     <div class="row mt"><button class="btn" id="dDl">${icon("dl")}Export (JSON)</button><button class="btn" id="dUl">${icon("ul")}Import (JSON)</button>
       <a class="btn ghost" href="#/einstellungen/backup">${icon("folder")}Backup-Ordner</a></div>
   </div>
   <div class="card in mt"><h3 style="color:var(--up)">${icon("trash")}Zurücksetzen</h3>
-    <div class="hint">Löscht alle Daten in diesem Browser. Sicherungen im Ordner bleiben erhalten.</div>
-    <div class="row mt"><button class="btn danger" id="dReset">${icon("trash")}Alle Daten in der App löschen</button></div>
+    <div class="hint">Löscht alle Daten in der App und in der Cloud (auf allen Geräten). Sicherungen im Ordner bleiben erhalten.</div>
+    <div class="row mt"><button class="btn danger" id="dReset">${icon("trash")}Alle Daten löschen</button></div>
   </div>`;
 };
 bindView.einstellungen_daten = () => {
+  backTiles();
   $("#dDl").onclick = download; $("#dUl").onclick = () => $("#fileIn").click();
   $("#dReset").onclick = async () => {
-    if (!await ask("Alle Daten löschen?", "Radiatoren, Ablesungen und Einstellungen werden aus diesem Browser entfernt. Das lässt sich nur über eine Sicherung rückgängig machen.", "Alles löschen", true)) return;
+    if (!await ask("Alle Daten löschen?", "Radiatoren, Ablesungen und Einstellungen werden aus der App und aus der Cloud entfernt – auf allen Geräten. Das lässt sich nur über eine Sicherung rückgängig machen.", "Alles löschen", true)) return;
     if (dir && perm === "granted") await backupNow("Vor dem Löschen", true);
     S = fresh(); save(true); hz = { sel:null, edit:null, draft:null }; applyTheme(); applySpring(); toast("Daten gelöscht"); render(true);
   };
 };
 
+/* =====================================================================
+   CLOUD – Firebase Anmeldung + Firestore (Dokument home/{uid})
+   Die Web-Konfiguration ist öffentlich vorgesehen; geschützt wird über
+   02_Code/firestore.rules und die autorisierten Domains in Firebase.
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyAmQWep_hwm5l-I6BMR2QRJaA4xKAWPH0k",
+  authDomain: "home-5ffe8.firebaseapp.com",
+  projectId: "home-5ffe8",
+  storageBucket: "home-5ffe8.firebasestorage.app",
+  messagingSenderId: "480886778348",
+  appId: "1:480886778348:web:ca72b1cc52647cf35bf8c9",
+  measurementId: "G-15MQ1KSF1G"
+};
+const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
+const cloud = { state:"laden", user:null, ready:false, lastSync:0, err:"" };   // laden | offline | login | verify | ok
+let fb = null, auth = null, db = null, cloudRef = null, unsubCloud = null, pushTimer = null;
+let authMode = "login", authEmail = "";
+
+function cloudState(){
+  if (cloud.state === "laden") return { cls:"", short:"Verbinde…" };
+  if (cloud.state === "offline") return { cls:"warn", short:"Offline (lokal)" };
+  if (cloud.state !== "ok") return { cls:"bad", short:"Nicht angemeldet" };
+  if (cloud.err) return { cls:"bad", short:"Fehler" };
+  if (!navigator.onLine) return { cls:"warn", short:"Offline – wird nachgeholt" };
+  return { cls:"ok", short:cloud.ready ? "Synchronisiert" : "Lade…" };
+}
+const needsVerify = u => !u.emailVerified && u.providerData.some(p => p.providerId === "password");
+// Stabiler Vergleich (Firestore liefert Map-Schlüssel evtl. in anderer Reihenfolge)
+const canon = v => Array.isArray(v) ? "[" + v.map(canon).join(",") + "]"
+  : v && typeof v === "object" ? "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}" : JSON.stringify(v);
+const payload = () => JSON.parse(JSON.stringify({ settings:S.settings, heizung:S.heizung }));
+
+async function initCloud(){
+  try {
+    const [a, b, c] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js")]);
+    fb = { ...a, ...b, ...c };
+  } catch { cloud.state = "offline"; Object.values(SRC).forEach(s => s.state = "aus"); renderFoot(); hideAuth(); if (perm === "granted" && !hasData()) offerLatest(); return; }
+  const app = fb.initializeApp(firebaseConfig);
+  initSources();
+  auth = fb.getAuth(app);
+  try { db = fb.initializeFirestore(app, { localCache:fb.persistentLocalCache({ tabManager:fb.persistentMultipleTabManager() }) }); }
+  catch { db = fb.getFirestore(app); }
+  fb.onAuthStateChanged(auth, user => {
+    stopCloud(); cloud.user = user;
+    if (!user) { cloud.state = "login"; renderFoot(); return showAuth(); }
+    // Nur Google-Konten – alles andere sofort wieder abmelden
+    if (!user.providerData.some(p => p.providerId === "google.com")) { authEmail = "Bitte mit Google anmelden."; fb.signOut(auth); return; }
+    startCloud(user);
+  });
+}
+function stopCloud(){ if (unsubCloud) unsubCloud(); unsubCloud = null; cloudRef = null; cloud.ready = false; clearTimeout(pushTimer); }
+
+function startCloud(user){
+  cloud.state = "ok"; cloud.err = ""; hideAuth(); renderFoot();
+  cloudRef = fb.doc(db, "home", user.uid);
+  unsubCloud = fb.onSnapshot(cloudRef, async snap => {
+    const first = !cloud.ready; cloud.ready = true; cloud.lastSync = Date.now(); cloud.err = "";
+    if (!snap.exists()) {
+      if (hasData()) { pushNow(); toast("Deine Daten wurden in die Cloud übernommen ☁️"); }
+      else if (dir && perm === "granted") await offerLatest();
+      renderFoot(); if (first) render(true); return;
+    }
+    if (snap.metadata.hasPendingWrites) { renderFoot(); return; }   // eigenes Speichern
+    const d = snap.data();
+    const incoming = normalize({ settings:d.settings, heizung:d.heizung });
+    if (canon(payload()) !== canon({ settings:incoming.settings, heizung:incoming.heizung })) {
+      S = incoming; localStorage.setItem(KEY, JSON.stringify(S));
+      applyTheme(); applySpring();
+      if (route !== "heizung/ablesung" || first) { hz.draft = null; render(first); }
+      else toast("Neue Daten aus der Cloud – Ablesung neu öffnen, um sie zu sehen.");
+      if (!first) scheduleBackup();
+    }
+    renderFoot();
+  }, e => {
+    if (e.code === "permission-denied") {
+      // Dieses Google-Konto ist nicht freigegeben: lokale Kopie entfernen und abmelden
+      localStorage.removeItem(KEY); S = fresh(); hz = { sel:null, edit:null, draft:null }; render(false);
+      authEmail = `Das Konto ${user.email} hat keinen Zugang zu dieser App.`;
+      fb.signOut(auth); return;
+    }
+    cloud.err = e.code || e.message; renderFoot(); toast("Cloud-Fehler: " + (e.message || e)); });
+}
+function cloudPush(){ if (!cloud.ready || !cloudRef) return; clearTimeout(pushTimer); pushTimer = setTimeout(pushNow, 500); }
+function pushNow(){
+  if (!cloudRef) return;
+  fb.setDoc(cloudRef, { ...payload(), version:1, updatedAt:fb.serverTimestamp() })
+    .then(() => { cloud.lastSync = Date.now(); cloud.err = ""; renderFoot(); })
+    .catch(e => { cloud.err = e.code || e.message; renderFoot();
+      toast(e.code === "permission-denied" ? "Keine Berechtigung – bitte Firestore-Regeln prüfen." : "Speichern in der Cloud fehlgeschlagen: " + (e.message || e)); });
+}
+addEventListener("online", renderFoot); addEventListener("offline", renderFoot);
+
+function authMsg(e){
+  const m = {
+    "auth/invalid-credential":"E-Mail oder Passwort stimmt nicht.", "auth/wrong-password":"E-Mail oder Passwort stimmt nicht.",
+    "auth/user-not-found":"E-Mail oder Passwort stimmt nicht.", "auth/email-already-in-use":"Diese E-Mail ist schon registriert – bitte anmelden.",
+    "auth/weak-password":"Das Passwort ist zu kurz (mindestens 6 Zeichen).", "auth/invalid-email":"Diese E-Mail-Adresse ist ungültig.",
+    "auth/missing-password":"Bitte gib ein Passwort ein.", "auth/too-many-requests":"Zu viele Versuche – bitte kurz warten.",
+    "auth/network-request-failed":"Keine Internetverbindung.",
+    "auth/operation-not-allowed":"Diese Anmeldeart ist in Firebase noch nicht aktiviert (Authentication → Sign-in method).",
+    "auth/unauthorized-domain":"Diese Webseite ist in Firebase nicht freigegeben (Authentication → Einstellungen → Autorisierte Domains).",
+    "auth/popup-closed-by-user":"", "auth/cancelled-popup-request":""
+  };
+  return e.code in m ? m[e.code] : "Fehler: " + (e.message || e);
+}
+function hideAuth(){ $("#auth").hidden = true; }
+function showAuth(){
+  const box = $("#auth"), wasHidden = box.hidden; box.hidden = false;
+  const brand = `<div class="brand">${$(".brand .logo").outerHTML}Home</div>`;
+  if (cloud.state === "verify") {
+    box.innerHTML = `<div class="authcard" style="text-align:center">${brand}
+      <h2 style="margin:0">E-Mail bestätigen</h2>
+      <p class="muted" style="margin:0">Wir haben einen Link an <b>${esc(cloud.user?.email)}</b> geschickt. Klicke darauf (auch im Spam-Ordner schauen) und dann hier auf «Ich habe bestätigt».</p>
+      <button class="btn acc full" id="vCheck">Ich habe bestätigt</button>
+      <button class="btn ghost full" id="vResend">Mail erneut senden</button>
+      <button class="linkbtn" id="vOut">Abmelden</button></div>`;
+    $("#vCheck").onclick = async () => {
+      try { await auth.currentUser.reload(); await auth.currentUser.getIdToken(true);
+        if (auth.currentUser.emailVerified) startCloud(auth.currentUser); else toast("Noch nicht bestätigt – bitte den Link in der Mail anklicken."); }
+      catch (e) { toast(authMsg(e)); }
+    };
+    $("#vResend").onclick = async () => { try { await fb.sendEmailVerification(auth.currentUser); toast("Mail gesendet"); } catch (e) { toast(authMsg(e)); } };
+    $("#vOut").onclick = () => fb.signOut(auth);
+  } else {
+    // Zugang nur mit Google. Welches Google-Konto hinein darf, entscheiden die Firestore-Regeln (02_Code/firestore.rules).
+    box.innerHTML = `<div class="authcard">${brand}
+      <div class="muted" style="text-align:center;margin-top:-6px">Private App – Anmeldung nur mit dem freigegebenen Google-Konto.</div>
+      <div class="err" id="authErr">${esc(authEmail)}</div>
+      <button class="btn acc full" id="gBtn" type="button" style="background:var(--card);color:var(--text);box-shadow:var(--shadow)"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.6l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Mit Google anmelden</button>
+    </div>`;
+    const err = m => $("#authErr").textContent = m;
+    $("#gBtn").onclick = async () => {
+      err(""); authEmail = "";
+      const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt:"select_account" });
+      try { await fb.signInWithPopup(auth, p); } catch (e) { err(authMsg(e)); }
+    };
+  }
+  if (wasHidden) sp(box.firstElementChild, [{ opacity:0, transform:"translateY(40px) scale(.92)" }, { opacity:1, transform:"none" }]);
+}
+async function logout(){
+  if (!await ask("Abmelden?", "Die Daten bleiben in der Cloud. Auf diesem Gerät wird die lokale Kopie entfernt und auch Ferien und Budgetplaner werden getrennt.", "Abmelden")) return;
+  stopCloud(); localStorage.removeItem(KEY); S = fresh(); hz = { sel:null, edit:null, draft:null };
+  for (const s of Object.values(SRC)) if (s.auth) await fb.signOut(s.auth).catch(() => {});
+  applyTheme(); applySpring(); await fb.signOut(auth); location.hash = "#/dashboard"; render(false);
+}
+
+VIEWS.einstellungen_konto = () => {
+  const u = cloud.user, c = cloudState(), pw = u && u.providerData.some(p => p.providerId === "password");
+  return `
+  <div class="card in"><h3>${icon("shield")}Konto</h3>
+    ${u ? `<div class="set"><div class="t"><b>Angemeldet als</b><span>${esc(u.email)}</span></div></div>
+      <div class="row mt">${pw ? `<button class="btn" id="kPw">Passwort per E-Mail ändern</button>` : ""}<button class="btn danger" id="kOut">Abmelden</button></div>`
+      : `<div class="hint">${cloud.state === "offline" ? "Firebase konnte nicht geladen werden (offline?). Die App arbeitet mit der lokalen Kopie." : "Nicht angemeldet."}</div>
+      ${cloud.state !== "offline" ? `<div class="row mt"><button class="btn acc" id="kIn">Anmelden</button></div>` : ""}`}
+  </div>
+  <div class="card in mt"><h3>${icon("db")}Cloud-Synchronisation</h3>
+    <div class="status mt"><span class="dot ${c.cls}"></span><div style="flex:1"><b>${c.short}</b>
+      <div class="hint">Firebase Firestore · Projekt home-5ffe8 · zuletzt ${fmtDT(cloud.lastSync)}${cloud.err ? " · " + esc(cloud.err) : ""}</div></div></div>
+    <div class="hint mt">Jede Änderung wird sofort gespeichert. Ohne Internet merkt sich die App die Änderungen und schickt sie nach, sobald du wieder online bist.</div>
+  </div>`;
+};
+bindView.einstellungen_konto = () => {
+  backTiles();
+  const o = $("#kOut"); if (o) o.onclick = logout;
+  const i = $("#kIn"); if (i) i.onclick = showAuth;
+  const p = $("#kPw"); if (p) p.onclick = async () => { try { await fb.sendPasswordResetEmail(auth, cloud.user.email); toast("Mail gesendet"); } catch (e) { toast(authMsg(e)); } };
+};
+
+/* =====================================================================
+   VERBUNDENE APPS – NUR LESEN
+   Home verbindet sich zusätzlich mit den Firebase-Projekten der Ferien-App
+   und des Budgetplaners. Home SCHREIBT NIE in diese Projekte: es gibt hier
+   bewusst keinen setDoc/updateDoc/deleteDoc-Aufruf. Die Regeln der beiden
+   Projekte bleiben unverändert und gelten auch für Home.
+   ===================================================================== */
+const SRC = {
+  ferien:{ label:"Ferien", icon:"plane", mail:false, cfg:{
+    apiKey:"AIzaSyBxYbZo2RiEZEDJfkDWrOTUQ2Qiz0JnvU0", authDomain:"ferien-8bf62.firebaseapp.com", projectId:"ferien-8bf62",
+    storageBucket:"ferien-8bf62.firebasestorage.app", messagingSenderId:"884604279516", appId:"1:884604279516:web:1bd16c30306fdec4ddb219" } },
+  budget:{ label:"Budgetplaner", icon:"wallet", mail:false, cfg:{
+    apiKey:"AIzaSyDHD7OQgqs6TsbeYqkVrZ-iBn98yN5If3A", authDomain:"budgetplan-eb4db.firebaseapp.com", projectId:"budgetplan-eb4db",
+    storageBucket:"budgetplan-eb4db.firebasestorage.app", messagingSenderId:"893738306079", appId:"1:893738306079:web:0c2e0219bb9e579465632a" } }
+};
+for (const s of Object.values(SRC)) Object.assign(s, { state:"laden", user:null, auth:null, db:null, unsubs:[], err:"", ready:false, shown:false });
+const FER = { trips:[], exp:{}, expUnsub:null, expFor:null };
+const BUD = { c:{}, err:{}, loaded:{} };
+let srcTimer = null;
+const money = (n, cur = "CHF") => { try { return new Intl.NumberFormat("de-CH", { style:"currency", currency:cur || "CHF", maximumFractionDigits:0 }).format(n || 0); } catch { return (cur || "") + " " + num(n); } };
+
+function srcRerender(){
+  clearTimeout(srcTimer);
+  srcTimer = setTimeout(() => {
+    const rel = route === "dashboard" || route.startsWith("budget/") || route === "ferien/uebersicht" || route.startsWith("einstellungen/");
+    if (!rel) return renderFoot();
+    // Erstes Mal mit Daten: mit Federn einblenden, danach still aktualisieren
+    let anim = false;
+    for (const s of Object.values(SRC)) if (s.ready && !s.shown) { s.shown = true; anim = true; }
+    const y = $("#main").scrollTop; render(anim); if (!anim) $("#main").scrollTop = y;
+  }, 150);
+}
+function initSources(){
+  for (const [name, s] of Object.entries(SRC)) {
+    const app = fb.initializeApp(s.cfg, name);
+    s.auth = fb.getAuth(app);
+    try { s.db = fb.initializeFirestore(app, { localCache:fb.persistentLocalCache({ tabManager:fb.persistentMultipleTabManager() }) }); }
+    catch { s.db = fb.getFirestore(app); }
+    fb.onAuthStateChanged(s.auth, u => {
+      stopSource(name); s.user = u;
+      if (!u) s.state = "aus";
+      else if (needsVerify(u)) s.state = "verify";
+      else { s.state = "ok"; s.err = ""; name === "ferien" ? startFerien(s) : startBudget(s); }
+      srcRerender();
+    });
+  }
+}
+function stopSource(name){
+  const s = SRC[name]; s.unsubs.forEach(u => u()); s.unsubs = []; s.ready = false; s.shown = false;
+  if (name === "ferien") { if (FER.expUnsub) FER.expUnsub(); Object.assign(FER, { trips:[], exp:{}, expUnsub:null, expFor:null }); }
+  else Object.assign(BUD, { c:{}, err:{}, loaded:{} });
+}
+function startFerien(s){
+  const q = fb.query(fb.collection(s.db, "ferien"), fb.where("memberEmails", "array-contains", (s.user.email || "").toLowerCase()));
+  s.unsubs.push(fb.onSnapshot(q, snap => { FER.trips = snap.docs.map(d => ({ id:d.id, ...d.data() })); s.ready = true; s.err = ""; srcRerender(); },
+    e => { s.err = e.code || e.message; s.ready = true; srcRerender(); }));
+}
+function ferienExp(id){
+  const s = SRC.ferien; if (!s.db || FER.expFor === id) return;
+  if (FER.expUnsub) FER.expUnsub();
+  FER.expFor = id;
+  FER.expUnsub = fb.onSnapshot(fb.collection(s.db, "ferien", id, "ausgaben"),
+    snap => { FER.exp[id] = snap.docs.map(d => ({ id:d.id, ...d.data() })); srcRerender(); },
+    e => { FER.exp[id] = []; s.err = e.code || e.message; srcRerender(); });
+}
+function startBudget(s){
+  const base = n => fb.collection(s.db, "households", "main", n);
+  const isReady = () => ["entries", "lohnV", "settings"].every(c => BUD.loaded[c] || BUD.err[c]);
+  const sub = (n, q) => s.unsubs.push(fb.onSnapshot(q || base(n), snap => {
+    const o = {}; snap.docs.forEach(d => o[d.id] = d.data());
+    BUD.c[n] = o; BUD.loaded[n] = true; delete BUD.err[n]; s.ready = isReady(); srcRerender();
+  }, e => {
+    // Ohne Admin-Rechte darf nur ein Teil der Einträge gelesen werden – Abfrage entsprechend einschränken
+    if (n === "entries" && !q) return sub(n, fb.query(base(n), fb.where("wer", "in", ["VS", "50/50"])));
+    BUD.err[n] = e.code || e.message; BUD.loaded[n] = false; s.ready = isReady(); srcRerender();
+  }));
+  ["entries", "lohn", "lohnV", "frozen", "frozenV", "settings", "wishes"].forEach(n => sub(n));
+}
+function connectSrc(name){
+  const s = SRC[name];
+  if (!fb || !s.auth) return toast("Firebase ist noch nicht geladen – bitte kurz warten.");
+  const gsvg = `<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.6l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>`;
+  openDlg(`<h2>${s.label} verbinden</h2>
+    <div class="muted">Melde dich mit demselben Konto an wie in der ${s.label}-App. Home liest die Daten nur – es wird nichts verändert.</div>
+    <button class="btn full" id="cG" type="button">${gsvg}Mit Google anmelden</button>
+    ${s.mail ? `<div class="divider">oder mit E-Mail</div>
+      <form id="cF" style="display:grid;gap:10px">
+        <input name="email" type="email" required autocomplete="email" placeholder="E-Mail" value="${esc(cloud.user?.email || "")}">
+        <input name="pw" type="password" required autocomplete="current-password" placeholder="Passwort der ${s.label}-App">
+        <div class="err" id="cErr"></div>
+        <button class="btn acc full" type="submit">Anmelden</button></form>` : `<div class="err" id="cErr"></div>`}
+    <div class="dbtns"><button class="btn ghost" data-close>Abbrechen</button></div>`, d => {
+    const err = m => $("#cErr").textContent = m;
+    $("#cG").onclick = async () => {
+      const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt:"select_account" });
+      try { await fb.signInWithPopup(s.auth, p); d.close(); toast(s.label + " verbunden ✓"); } catch (e) { err(authMsg(e)); }
+    };
+    const f = $("#cF");
+    if (f) f.onsubmit = async ev => {
+      ev.preventDefault(); err("");
+      try { await fb.signInWithEmailAndPassword(s.auth, f.email.value.trim(), f.pw.value); d.close(); toast(s.label + " verbunden ✓"); }
+      catch (e) { err(authMsg(e)); }
+    };
+  });
+}
+async function disconnectSrc(name){ const s = SRC[name]; if (s.auth) await fb.signOut(s.auth); toast(s.label + " getrennt"); }
+function srcGate(name){
+  const s = SRC[name];
+  if (s.state === "ok" && s.ready) return "";
+  if (s.state === "ok" || s.state === "laden") return `<div class="card empty in"><div class="big">${icon(s.icon)}</div><h3>Lade ${s.label} …</h3></div>`;
+  return `<div class="card empty in"><div class="big">${icon(s.icon)}</div><h3>${s.label} verbinden</h3>
+    <p>Home zeigt dir hier eine Übersicht aus deiner ${s.label}-App – nur lesen, es wird nichts verändert.</p>
+    ${s.state === "verify" ? `<p>Diese E-Mail ist noch nicht bestätigt – bitte zuerst in der ${s.label}-App bestätigen.</p>` : ""}
+    <button class="btn acc" data-connect="${name}">${icon("link")}Mit ${s.label} verbinden</button></div>`;
+}
+
+/* ---------- Budget-Rechenlogik (gleich wie im Budgetplaner) ---------- */
+const MON = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const MK = (y, m) => y * 12 + m, ymOf = k => ({ y:Math.floor((k - 1) / 12), m:(k - 1) % 12 + 1 });
+const bLabel = k => { const { y, m } = ymOf(k); return MON[m - 1] + " " + y; };
+const nowKey = () => { const d = new Date(); return MK(d.getFullYear(), d.getMonth() + 1); };
+const r05 = x => { x = Number(x); return isFinite(x) ? Math.round((x + 1e-9) * 20) / 20 : 0; };
+const oneShot = a => a === "Einmalig" || a === "Ausgleich";
+const shares = (w, pv) => { if (w === "NJ") return { n:1, v:0 }; if (w === "VS") return { n:0, v:1 };
+  const p = (pv == null || pv === "") ? 50 : Math.min(100, Math.max(0, +pv)); return { n:1 - p / 100, v:p / 100 }; };
+function budS(){
+  const c = n => BUD.c[n] || {}, adm = !!BUD.loaded.lohn, lohn = {};
+  if (adm) for (const [k, o] of Object.entries(c("lohn"))) { lohn[k] = { n:o.n }; if (o.v !== undefined && !c("lohnV")[k]) lohn[k].v = o.v; }
+  for (const [k, o] of Object.entries(c("lohnV"))) (lohn[k] ||= {}).v = o.v;
+  let frozen = {};
+  if (BUD.loaded.frozen) frozen = { ...c("frozen") };
+  else for (const [k, o] of Object.entries(c("frozenV"))) frozen[k] = { key:o.key, items:o.items || [], lohnN:0, lohnV:o.lohnV || 0, at:o.at };
+  return { adm, lohn, frozen, settings:c("settings").main || {},
+    entries:Object.entries(c("entries")).map(([id, o]) => ({ ...o, id })), wishes:Object.entries(c("wishes")).map(([id, o]) => ({ ...o, id })) };
+}
+function bActive(e, k){ if (e.ab == null) return false; const end = oneShot(e.art) ? e.ab : (e.bis == null ? Infinity : e.bis); return e.ab <= k && k <= end; }
+function bItems(BS, k){
+  return BS.entries.filter(e => bActive(e, k)).map(e => {
+    const m = r05(e.art === "Jährlich" ? e.betrag / 12 : e.betrag), s = shares(e.wer, e.pv), tr = e.art === "Ausgleich", vv = r05(m * s.v);
+    return { art:e.art, kat:e.art === "Lohn" ? "Lohn" : tr ? "Ausgleich" : e.kat, name:e.name, betrag:e.betrag, wer:e.wer, konto:e.konto || null,
+      zahler:e.zahler || null, von:e.von || null, n:tr ? 0 : r05(m - vv), v:tr ? 0 : vv };
+  });
+}
+function bLohn(BS, k){
+  let n = 0, v = 0, kn = -1, kv = -1;
+  for (const [kk, o] of Object.entries(BS.lohn)) { const key = +kk; if (key > k) continue;
+    if (o.n != null && o.n !== "" && key > kn) { kn = key; n = +o.n; }
+    if (o.v != null && o.v !== "" && key > kv) { kv = key; v = +o.v; } }
+  return { n, v };
+}
+function bMonth(BS, k){ if (BS.frozen[k]) return { ...BS.frozen[k], frozen:true }; const l = bLohn(BS, k); return { key:k, items:bItems(BS, k), lohnN:l.n, lohnV:l.v, frozen:false }; }
+function bCalc(BS, md){
+  const z = () => ({ ein:0, mon:0, ek:0, einm:0, steuer:0, res:0, spar:0, mo:0, ausg:0, ausE:0, ausA:0 });
+  const N = z(), V = z(), Hh = z(), cat = {}, tr = [], vJk = !!BS.settings.vJk;
+  N.ein = md.lohnN || 0; V.ein = md.lohnV || 0; Hh.ein = N.ein + V.ein;
+  for (const it of md.items || []) {
+    if (it.art === "Lohn") { N.ein += it.n; V.ein += it.v; Hh.ein += it.n + it.v; continue; }
+    if (it.art === "Ausgleich") { const a = r05(it.betrag); if (!a || !it.von) continue;
+      const P = it.von === "VS" ? V : N, R = it.von === "VS" ? N : V; P.einm += a; R.ein += a; P.ausA += a; R.ausE += a; tr.push({ name:it.name, von:it.von, amt:a }); continue; }
+    const f = it.art === "Monatlich" ? (it.konto === "einkauf" ? "ek" : "mon") : it.art === "Einmalig" ? "einm" : "steuer";
+    if (f === "steuer" && !vJk) { N.steuer += it.n; Hh.steuer += it.n; V.res += it.v; Hh.res += it.v; }
+    else { N[f] += it.n; V[f] += it.v; Hh[f] += it.n + it.v; }
+    const c = (cat[it.kat] ||= { n:0, v:0 }); c.n += it.n; c.v += it.v;
+    if (it.zahler === "NJ" && it.v > .004) { N[f] += it.v; N.ein += it.v; N.ausE += it.v; V.ausA += it.v; tr.push({ name:it.name, von:"VS", amt:it.v }); }
+    else if (it.zahler === "VS" && it.n > .004) { V[f] += it.n; V.ein += it.n; V.ausE += it.n; N.ausA += it.n; tr.push({ name:it.name, von:"NJ", amt:it.n }); }
+  }
+  for (const P of [N, V, Hh]) { P.mo = P.mon + P.einm; P.ausg = P.mon + P.ek + P.einm + P.steuer; P.spar = P.ein - P.ausg; }
+  return { N, V, H:Hh, cat, tr };
+}
+const bPick = (c, sc) => sc === "NJ" ? c.N : sc === "VS" ? c.V : c.H;
+const bud = { key:null, sc:"all", wsc:"all" };
+
+VIEWS.budget_monat = () => {
+  const g = srcGate("budget"); if (g) return g;
+  const BS = budS();
+  if (!BS.entries.length) return `<div class="card empty in"><div class="big">${icon("wallet")}</div><h3>Noch keine Budget-Einträge</h3></div>`;
+  const k = bud.key ??= nowKey() + 1, md = bMonth(BS, k), c = bCalc(BS, md), P = bPick(c, bud.sc), sc = bud.sc;
+  const quote = P.ein ? P.spar / P.ein : 0;
+  const a = c.tr.filter(x => x.von === "VS").reduce((q, x) => q + x.amt, 0), b = c.tr.filter(x => x.von === "NJ").reduce((q, x) => q + x.amt, 0), net = a - b;
+  const segs = [["Monatliche Ausgaben", P.mo, "#3b6cf6"], ["Einkaufskonto", P.ek, "#0ea5b7"], ["Jahreskonto", P.steuer, "#f2b632"], ["Sparen", Math.max(0, P.spar), "#2f9e6a"]].filter(x => x[1] > .004);
+  const sTot = segs.reduce((q, x) => q + x[1], 0) || 1, C = 2 * Math.PI * 70; let acc = 0;
+  const cats = Object.entries(c.cat).map(([kk, v]) => ({ k:kk, v:sc === "NJ" ? v.n : sc === "VS" ? v.v : v.n + v.v })).filter(x => x.v > .004).sort((x, y) => y.v - x.v);
+  const cmax = Math.max(1, ...cats.map(x => x.v));
+  const y = ymOf(k).y, yr = MON.map((_, i) => { const cc = bPick(bCalc(BS, bMonth(BS, MK(y, i + 1))), sc); return { m:i, ein:cc.ein, aus:cc.ausg }; });
+  const ymax = Math.max(1, ...yr.flatMap(r => [r.ein, r.aus]));
+  const ysum = yr.reduce((q, r) => ({ ein:q.ein + r.ein, aus:q.aus + r.aus }), { ein:0, aus:0 });
+  const isPlan = k === nowKey() + 1, isNow = k === nowKey();
+  return `
+  <div class="row in" style="justify-content:space-between;margin-bottom:14px">
+    <div class="mnav"><button class="btn icon ghost" data-m="-1">${icon("left")}</button><b>${bLabel(k)}</b><button class="btn icon ghost" data-m="1">${icon("chev")}</button></div>
+    <div class="row">${md.frozen ? `<span class="chip flat">abgeschlossen</span>` : ""}${isPlan ? `<span class="chip info">Planungsmonat</span>` : isNow ? `<span class="chip info">aktueller Monat</span>` : ""}
+      ${segHTML("bsc", [["all", "Haushalt"], ["NJ", "Nicola"], ["VS", "Vanessa"]], sc)}</div>
+  </div>
+  <div class="grid g4">
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("dl")}</span>Einnahmen</div><div class="val"><span data-count="${Math.round(P.ein)}">0</span><small>CHF</small></div><div class="foot">Lohn${P.ausE > .004 ? " + Ausgleich" : ""}</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("ul")}</span>Ausgaben</div><div class="val"><span data-count="${Math.round(P.ausg)}">0</span><small>CHF</small></div><div class="foot">davon fix ${money(P.mon)} · Einkauf ${money(P.ek)}</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("shield")}</span>Sparen</div><div class="val" style="${P.spar < 0 ? "color:var(--up)" : ""}"><span data-count="${Math.round(P.spar)}">0</span><small>CHF</small></div><div class="foot">Sparquote ${num(quote * 100, 1)} %</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("copy")}</span>Ende Monat</div>
+      <div class="val" style="font-size:1.2rem;line-height:1.3">${Math.abs(net) < .005 ? "Beide quitt" : net > 0 ? `Vanessa → Nicola<br>${money(net)}` : `Nicola → Vanessa<br>${money(-net)}`}</div>
+      <div class="foot">Ausgleich der geteilten Kosten</div></div>
+  </div>
+  <div class="grid g21 mt">
+    <div class="card in"><h3>${icon("list")}Ausgaben nach Kategorie</h3>
+      <div class="anim" style="margin-top:6px">${cats.map((x, i) => `<div class="hrow" style="cursor:default">
+        <div class="hname"><b>${esc(x.k)}</b><small>${P.ausg ? num(x.v / P.ausg * 100) : 0} % der Ausgaben</small></div>
+        <div class="hbars"><div class="hb cur"><i style="--w:${x.v / cmax};--k:${i};background:linear-gradient(90deg,#5b8cff,var(--acc))"></i><span>${money(x.v)}</span></div></div><div></div></div>`).join("") || `<div class="hint">Keine Ausgaben in diesem Monat.</div>`}</div>
+    </div>
+    <div class="card in"><h3>Wohin geht das Einkommen?</h3>
+      <div class="donut"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" stroke="var(--line)"/>
+        ${segs.map((x, i) => { const len = x[1] / sTot * C, off = acc; acc += len;
+          return `<circle cx="90" cy="90" r="70" stroke="${x[2]}" style="--k:${i};stroke-dasharray:0 ${C};stroke-dashoffset:${-off}" data-da="${Math.max(0, len - 2)} ${C}"/>`; }).join("")}
+      </svg><div class="c"><b data-count="${Math.round(P.ein)}">0</b><span>CHF Einnahmen</span></div></div>
+      <div class="leg">${segs.map(x => `<div><i style="background:${x[2]}"></i><span>${x[0]}</span><b>${money(x[1])}</b></div>`).join("")}</div>
+    </div>
+  </div>
+  <div class="card in mt"><div class="row" style="justify-content:space-between"><h3>${icon("chart")}Jahr ${y}</h3>
+      <div class="legend"><span><i style="background:var(--acc)"></i>Einnahmen ${money(ysum.ein)}</span><span><i style="background:#f2603d"></i>Ausgaben ${money(ysum.aus)}</span></div></div>
+    <div class="cols anim">${yr.map((r, i) => `<div class="col ${MK(y, i + 1) === k ? "last" : ""}" title="${MON[i]}: Einnahmen ${money(r.ein)} · Ausgaben ${money(r.aus)}">
+      <div class="pair"><i class="e" style="--h:${Math.max(3, r.ein / ymax * 120)}px;--k:${i}"></i><i class="a" style="--h:${Math.max(3, r.aus / ymax * 120)}px;--k:${i}"></i></div>
+      <span style="${MK(y, i + 1) === k ? "color:var(--text);font-weight:700" : ""}">${MON[i].slice(0, 3)}</span></div>`).join("")}</div>
+    <div class="hint" style="margin-top:8px">Nur lesen – bearbeiten im Budgetplaner.</div>
+  </div>`;
+};
+bindView.budget_monat = v => {
+  v.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { bud.key = (bud.key || nowKey() + 1) + +b.dataset.m; render(true); });
+  bindSeg(v, "bsc", s => { bud.sc = s; setTimeout(() => render(true), 120); });
+  const u = (S.settings.budgetUrl || "").trim();
+  if (u) $("#topActs").innerHTML = `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${icon("ext")}Budgetplaner öffnen</a>`;
+};
+
+const PRIO = { hoch:["Hoch", 0], mittel:["Mittel", 1], tief:["Tief", 2] };
+const safeImg = u => /^data:image\//.test(u || "") || /^https:\/\//i.test(u || "") ? u : "";
+const safeLink = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+VIEWS.budget_wuensche = () => {
+  const g = srcGate("budget"); if (g) return g;
+  if (BUD.err.wishes) return `<div class="card empty in"><div class="big">${icon("gift")}</div><h3>Wünsche nicht lesbar</h3><p>${esc(BUD.err.wishes)}</p></div>`;
+  const W = budS().wishes.filter(w => bud.wsc === "all" || w.wer === bud.wsc), y = String(new Date().getFullYear());
+  const open = W.filter(w => w.status !== "gekauft").sort((a, b) => (PRIO[a.prio]?.[1] ?? 1) - (PRIO[b.prio]?.[1] ?? 1) || (+b.preis || 0) - (+a.preis || 0));
+  const bought = W.filter(w => w.status === "gekauft").sort((a, b) => (b.kaufAm || "").localeCompare(a.kaufAm || ""));
+  const boughtY = bought.filter(w => (w.kaufAm || "").startsWith(y));
+  const sum = (l, f) => l.reduce((q, w) => q + f(w), 0), kauf = w => +(w.kaufPreis ?? w.preis) || 0;
+  const sOpen = sum(open, w => +w.preis || 0), sSaved = sum(open, w => +w.gespart || 0);
+  const who = w => `<span class="chip ${w.wer === "NJ" ? "nj" : "vs"}">${w.wer === "NJ" ? "Nicola" : "Vanessa"}</span>`;
+  return `
+  <div class="row in" style="justify-content:flex-end;margin-bottom:14px">${segHTML("wsc", [["all", "Beide"], ["NJ", "Nicola"], ["VS", "Vanessa"]], bud.wsc)}</div>
+  <div class="grid g4">
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("gift")}</span>Offene Wünsche</div><div class="val"><span data-count="${open.length}">0</span></div><div class="foot">${open.filter(w => w.prio === "hoch").length} mit hoher Priorität</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("wallet")}</span>Zusammen</div><div class="val"><span data-count="${Math.round(sOpen)}">0</span><small>CHF</small></div><div class="foot">Summe aller offenen Wünsche</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("shield")}</span>Schon gespart</div><div class="val"><span data-count="${Math.round(sSaved)}">0</span><small>CHF</small></div><div class="foot">${sOpen ? num(sSaved / sOpen * 100) : 0} % vom Total</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("cal")}</span>Gekauft ${y}</div><div class="val"><span data-count="${Math.round(sum(boughtY, kauf))}">0</span><small>CHF</small></div><div class="foot">${boughtY.length} Käufe</div></div>
+  </div>
+  <div class="wgrid mt">${open.map((w, i) => { const img = safeImg(w.img), link = safeLink(w.link), p = +w.preis || 0, gs = +w.gespart || 0;
+    return `<div class="wish in"><div class="pic">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icon("gift")}
+      <span class="chip l ${esc(w.prio || "mittel")}">${(PRIO[w.prio] || PRIO.mittel)[0]}</span>${bud.wsc === "all" ? `<span class="chip r ${w.wer === "NJ" ? "nj" : "vs"}">${w.wer === "NJ" ? "Nicola" : "Vanessa"}</span>` : ""}</div>
+      <div class="b"><div class="n">${esc(w.name || "(ohne Name)")}</div><div class="muted" style="font-size:.8rem">${esc(w.kat || "")}${w.notiz ? " · " + esc(w.notiz) : ""}</div>
+        <div class="p">${p ? money(p) : "–"}</div>
+        ${gs > 0 ? `<div class="pbar anim"><i style="--w:${p ? Math.min(100, gs / p * 100) : 0}%"></i></div><small class="muted">${money(gs)} gespart</small>` : ""}
+        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Zum Shop ↗</a>` : ""}</div></div>`; }).join("")
+    || `<div class="card empty" style="grid-column:1/-1">Keine offenen Wünsche.</div>`}</div>
+  ${bought.length ? `<div class="card in mt"><h3>${icon("list")}Zuletzt gekauft</h3>
+    ${bought.slice(0, 10).map(w => `<div class="exp"><span class="e" style="background:var(--down-soft);color:var(--down)">${icon("gift")}</span>
+      <div class="m"><b>${esc(w.name || "")}</b><small>${w.kaufAm ? fmtDate(w.kaufAm) : "ohne Datum"} · ${esc(w.kat || "")}</small></div>${who(w)}<b>${money(kauf(w))}</b></div>`).join("")}</div>` : ""}`;
+};
+bindView.budget_wuensche = v => { bindSeg(v, "wsc", s => { bud.wsc = s; setTimeout(() => render(true), 120); }); };
+
+/* ---------- Ferien-Übersicht ---------- */
+const FCATS = { "Shopping":["🛍️","#ec4899"], "Essen":["🍽️","#f97316"], "Drinks":["🍹","#a855f7"], "Ausflug / Event":["🎟️","#14b8a6"],
+  "Taxi / Uber":["🚕","#eab308"], "Autovermietung":["🚗","#3b82f6"], "Zug":["🚆","#ef4444"], "Parking":["🅿️","#64748b"], "Tanken":["⛽","#84cc16"],
+  "Unterkunft":["🏨","#6366f1"], "Flug":["✈️","#0ea5e9"], "Gesundheit":["💊","#10b981"], "Sonstiges":["🧾","#94a3b8"] };
+const fcat = (t, id) => { if (FCATS[id]) return FCATS[id]; const c = (t?.customCats || []).find(x => x.id === id); return c ? [c.e, c.c] : ["💳", "#94a3b8"]; };
+const fer = { sel:null };
+VIEWS.ferien_uebersicht = () => {
+  const g = srcGate("ferien"); if (g) return g;
+  if (SRC.ferien.err) return `<div class="card empty in"><div class="big">${icon("plane")}</div><h3>Ferien nicht lesbar</h3><p>${esc(SRC.ferien.err)}</p></div>`;
+  const trips = [...FER.trips].sort((a, b) => (b.start || "").localeCompare(a.start || ""));
+  const t = trips.find(x => x.id === fer.sel);
+  if (t) return ferienDetail(t);
+  if (!trips.length) return `<div class="card empty in"><div class="big">${icon("plane")}</div><h3>Noch keine Reisen</h3><p>Lege Reisen in der Ferien-App an.</p></div>`;
+  const y = String(new Date().getFullYear()), t0 = isoDay();
+  const thisY = trips.filter(x => (x.start || "").startsWith(y));
+  const byCur = {}; thisY.forEach(x => byCur[x.currency || "CHF"] = (byCur[x.currency || "CHF"] || 0) + (x.total || 0));
+  const next = [...trips].reverse().find(x => x.start > t0), run = trips.find(x => x.start <= t0 && (x.end || x.start) >= t0);
+  const allCHF = trips.filter(x => (x.currency || "CHF") === "CHF").reduce((q, x) => q + (x.total || 0), 0);
+  const groups = {}; trips.forEach(x => (groups[(x.start || "").slice(0, 4) || "Ohne Datum"] ||= []).push(x));
+  return `
+  <div class="grid g4">
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("plane")}</span>Reisen ${y}</div><div class="val"><span data-count="${thisY.length}">0</span></div><div class="foot">${trips.length} insgesamt</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("wallet")}</span>Ausgegeben ${y}</div>
+      <div class="val" style="font-size:1.45rem">${Object.entries(byCur).map(([c, v]) => money(v, c)).join(" · ") || money(0)}</div><div class="foot">Summe aller Reisen dieses Jahr</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("cal")}</span>${run ? "Läuft gerade" : "Nächste Reise"}</div>
+      <div class="val" style="font-size:1.3rem">${run ? esc((run.emoji || "") + " " + run.name) : next ? esc((next.emoji || "") + " " + next.name) : "–"}</div>
+      <div class="foot">${run ? money(run.total || 0, run.currency) + " bisher" : next ? `in ${days(t0, next.start) - 1} Tagen · ${fmtDate(next.start)}` : "keine geplant"}</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("chart")}</span>Alle Reisen</div><div class="val"><span data-count="${Math.round(allCHF)}">0</span><small>CHF</small></div><div class="foot">Reisen in CHF zusammengezählt</div></div>
+  </div>
+  <div class="card in mt"><h3>${icon("list")}Reisen</h3><div class="anim">
+    ${Object.keys(groups).sort().reverse().map(yy => `<div class="grp" style="padding-left:8px">${yy}</div>` + groups[yy].map(x => {
+      const b = +x.budget || 0, p = b ? (x.total || 0) / b : 0, col = p > 1 ? "var(--up)" : p > .85 ? "#f2b632" : "var(--down)";
+      return `<div class="trip" data-t="${esc(x.id)}"><span class="badge">${esc(x.emoji || "🌴")}</span>
+        <div class="hname"><b>${esc(x.name)}${(x.memberEmails || []).length > 1 ? " 👥" : ""}</b><small>${fmtDate(x.start)}${x.end ? " – " + fmtDate(x.end) : ""}</small></div>
+        ${b ? `<div class="pbar"><i style="--w:${Math.min(100, p * 100)}%;background:${col}"></i></div>` : `<div></div>`}
+        <div style="text-align:right"><b>${money(x.total || 0, x.currency)}</b><br><small class="muted">${b ? num(p * 100) + " % von " + money(b, x.currency) : "kein Budget"}</small></div></div>`; }).join("")).join("")}
+  </div><div class="hint" style="margin-top:8px">Nur lesen – Ausgaben erfasst du in der Ferien-App.</div></div>`;
+};
+function ferienDetail(t){
+  ferienExp(t.id);
+  const E = FER.exp[t.id], cur = t.currency || "CHF", base = e => +(e.amountBase ?? e.amount) || 0;
+  const tot = E ? E.reduce((q, e) => q + base(e), 0) : (t.total || 0), b = +t.budget || 0;
+  const nd = t.start && t.end ? days(t.start, t.end) : 0;
+  const cats = {}, who = {};
+  (E || []).forEach(e => { cats[e.category] = (cats[e.category] || 0) + base(e); if (e.paidBy) who[e.paidBy] = (who[e.paidBy] || 0) + base(e); });
+  const cl = Object.entries(cats).sort((a, b2) => b2[1] - a[1]), cmax = Math.max(1, ...cl.map(x => x[1]));
+  const wl = Object.entries(who).sort((a, b2) => b2[1] - a[1]);
+  return `
+  <div class="grid g4">
+    <div class="card kpi in"><div class="lbl"><span class="badge" style="width:34px;height:34px;font-size:1.1rem">${esc(t.emoji || "🌴")}</span>${esc(t.name)}</div>
+      <div class="val"><span data-count="${Math.round(tot)}">0</span><small>${esc(cur)}</small></div><div class="foot">${fmtDate(t.start)}${t.end ? " – " + fmtDate(t.end) : ""}</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("wallet")}</span>Budget</div>
+      <div class="val" style="${b && tot > b ? "color:var(--up)" : ""}">${b ? money(b - tot, cur) : "–"}</div><div class="foot">${b ? (tot > b ? "über Budget" : "noch übrig von " + money(b, cur)) : "kein Budget gesetzt"}</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("cal")}</span>Pro Tag</div>
+      <div class="val">${nd ? money(tot / nd, cur) : "–"}</div><div class="foot">${nd ? nd + " Tage" : "ohne Enddatum"}</div></div>
+    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("list")}</span>Ausgaben</div>
+      <div class="val">${E ? `<span data-count="${E.length}">0</span>` : "…"}</div><div class="foot">${(t.people || []).length ? "Mitreisende: " + esc(t.people.join(", ")) : "&nbsp;"}</div></div>
+  </div>
+  ${!E ? `<div class="card empty in mt">Lade Ausgaben …</div>` : `
+  <div class="grid g21 mt">
+    <div class="card in"><h3>${icon("chart")}Nach Kategorie</h3><div class="anim" style="margin-top:6px">${cl.map(([id, v], i) => { const [em, co] = fcat(t, id);
+      return `<div class="hrow" style="cursor:default"><div class="hname"><b>${em} ${esc(id || "Ohne")}</b><small>${tot ? num(v / tot * 100) : 0} %</small></div>
+        <div class="hbars"><div class="hb cur"><i style="--w:${v / cmax};--k:${i};background:${co}"></i><span>${money(v, cur)}</span></div></div><div></div></div>`; }).join("") || `<div class="hint">Noch keine Ausgaben.</div>`}</div></div>
+    <div class="card in"><h3>${icon("user")}Wer hat bezahlt</h3><div class="leg" style="margin-top:10px">${wl.map(([n, v]) => `<div><span>${esc(n)}</span><b>${money(v, cur)}</b></div>`).join("") || `<div class="hint">Keine Angaben.</div>`}</div></div>
+  </div>
+  <div class="card in mt"><h3>${icon("list")}Letzte Ausgaben</h3>
+    ${[...E].sort((a, b2) => (b2.date || "").localeCompare(a.date || "") || (b2.createdAtMs || 0) - (a.createdAtMs || 0)).slice(0, 25).map(e => { const [em, co] = fcat(t, e.category);
+      return `<div class="exp"><span class="e" style="background:color-mix(in srgb,${co} 16%,transparent)">${em}</span>
+        <div class="m"><b>${esc(e.title)}</b><small>${fmtDate(e.date)} · ${esc(e.category || "")}${e.paidBy ? " · " + esc(e.paidBy) : ""}</small></div>
+        <div style="text-align:right"><b>${money(base(e), cur)}</b>${e.currency && e.currency !== cur ? `<br><small class="muted">${money(+e.amount, e.currency)}</small>` : ""}</div></div>`; }).join("")}
+  </div>`}`;
+}
+bindView.ferien_uebersicht = v => {
+  v.querySelectorAll("[data-t]").forEach(r => r.onclick = () => { fer.sel = r.dataset.t; render(true); $("#main").scrollTo({ top:0 }); });
+  if (fer.sel && FER.trips.some(x => x.id === fer.sel)) {
+    $("#topActs").innerHTML = `<button class="btn ghost" id="ferBack">${icon("left")}Alle Reisen</button>`;
+    $("#ferBack").onclick = () => { fer.sel = null; render(true); };
+  }
+};
+
+/* ---------- Einstellungen: Verbundene Apps ---------- */
+VIEWS.einstellungen_apps = () => {
+  const s = S.settings;
+  return `
+  <div class="card in"><h3>${icon("link")}Verbundene Apps</h3>
+    <div class="hint">Home liest die Daten dieser Apps nur, um dir Übersichten zu zeigen. Bearbeiten machst du weiterhin in der jeweiligen App.</div>
+    ${Object.entries(SRC).map(([n, x]) => `<div class="src"><span class="ico">${icon(x.icon)}</span>
+      <div style="flex:1;min-width:0"><b>${x.label}</b><div class="hint">${x.state === "ok" ? "Verbunden als " + esc(x.user?.email) + (x.err ? " · Fehler: " + esc(x.err) : "") : x.state === "verify" ? "E-Mail noch nicht bestätigt" : x.state === "laden" ? "Lade …" : "Nicht verbunden"} · Projekt ${x.cfg.projectId}</div></div>
+      <span class="dot ${x.state === "ok" ? (x.err ? "warn" : "ok") : "bad"}"></span>
+      ${x.state === "ok" ? `<button class="btn sm ghost" data-disc="${n}">Trennen</button>` : `<button class="btn sm acc" data-connect="${n}">Verbinden</button>`}</div>`).join("")}
+  </div>
+  <div class="card in mt"><h3>${icon("ext")}Adressen der Apps</h3>
+    <div class="set"><div class="t"><b>Ferien-App</b><span>Für den Reiter «Ferien-App». Standard <code>../Ferien/</code></span></div><input id="sFerien" value="${esc(s.ferienUrl)}" placeholder="../Ferien/"></div>
+    <div class="set"><div class="t"><b>Budgetplaner</b><span>Für den Knopf «Budgetplaner öffnen», z.B. <code>../Budgetplaner/</code></span></div><input id="sBudget" value="${esc(s.budgetUrl)}" placeholder="optional"></div>
+  </div>`;
+};
+bindView.einstellungen_apps = v => {
+  backTiles();
+  v.querySelectorAll("[data-disc]").forEach(b => b.onclick = () => disconnectSrc(b.dataset.disc));
+  $("#sFerien").onchange = e => { S.settings.ferienUrl = e.target.value.trim() || "../Ferien/"; save(); toast("Gespeichert"); };
+  $("#sBudget").onchange = e => { S.settings.budgetUrl = e.target.value.trim(); save(); toast("Gespeichert"); };
+};
+
+/* ---------- Als App installieren (Handy, Tablet, Computer) ---------- */
+let installEvt = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; renderFoot(); });
+addEventListener("appinstalled", () => { installEvt = null; renderFoot(); toast("Home ist jetzt als App installiert ✓"); });
+async function installApp(){
+  if (installEvt) {
+    installEvt.prompt();
+    const r = await installEvt.userChoice; installEvt = null; renderFoot();
+    if (r.outcome === "accepted") toast("Wird installiert …");
+    return;
+  }
+  const step = (n, t) => `<div class="file"><span class="chip info">${n}</span><span style="white-space:normal">${t}</span></div>`;
+  openDlg(`<h2>Home als App installieren</h2>
+    ${isIOS() ? `<div class="hint">iPhone / iPad – in <b>Safari</b>:</div><div class="files">
+      ${step(1, "Unten auf das Teilen-Symbol tippen (Quadrat mit Pfeil).")}${step(2, "«Zum Home-Bildschirm» wählen.")}${step(3, "«Hinzufügen» – fertig, Home erscheint als App-Symbol.")}</div>`
+    : `<div class="hint">Android (Chrome):</div><div class="files">${step(1, "Menü ⋮ oben rechts öffnen.")}${step(2, "«App installieren» bzw. «Zum Startbildschirm hinzufügen».")}</div>
+      <div class="hint mt">Windows / Mac (Chrome oder Edge) – als eigenes Programm:</div><div class="files">
+      ${step(1, "Rechts in der Adressleiste auf das Installieren-Symbol klicken (Bildschirm mit Pfeil).")}
+      ${step(2, "Oder Menü ⋯ → «Apps» → «Diese Seite als App installieren».")}
+      ${step(3, "Home erscheint danach im Startmenü und kann an die Taskleiste angeheftet werden.")}</div>`}
+    <div class="hint">Die App muss dafür über die Internet-Adresse (GitHub Pages, https) geöffnet sein.</div>
+    <div class="dbtns"><button class="btn acc" data-close>Verstanden</button></div>`);
+}
+
 /* ---------- Start ---------- */
-applyTheme(); applySpring(); navigate(); initBackup();
+applyTheme(); applySpring(); navigate(); initBackup(); initCloud();
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 window.addEventListener("resize", () => $$(".seg").forEach(moveThumb));

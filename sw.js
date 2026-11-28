@@ -1,6 +1,6 @@
 // Service Worker der Home-App: macht die App installierbar und offline startbar.
 // Bei jeder Änderung an index.html o. Ä. VERSION erhöhen, damit Geräte die neue Fassung laden.
-const VERSION = "home-v1";
+const VERSION = "home-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -27,6 +27,15 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+
+  // Firebase-Bibliotheken (feste Versionsnummer in der URL): einmal laden, dann aus dem Cache
+  if (url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/")) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res;
+    })));
+    return;
+  }
+  // Alles andere fremde (Firestore, Anmeldung) geht direkt ans Netz
   if (url.origin !== self.location.origin) return;
 
   // Seite selbst: zuerst Netz (immer aktuell), offline aus dem Cache
