@@ -1,0 +1,20 @@
+{
+  "id": "/Home/home-app",
+  "name": "Home",
+  "short_name": "Home",
+  "description": "Persönliche Übersicht: Heizungsablesung, Ferien und mehr – mit Backup in den eigenen Ordner.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#eceef1",
+  "theme_color": "#eceef1",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
