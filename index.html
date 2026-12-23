@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#f8fafc">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home">
@@ -13,298 +13,355 @@
 <link rel="icon" href="icon-192.png">
 <title>Home</title>
 <style>
+/* Farbkonzept 04 Cobalt Pro (60 % Hintergrund, 30 % Flächen und Text, 10 % Kobaltblau).
+   Schriftgrössen nur --t1 bis --t6, Ecken nur --r1 bis --r3, Abstände im 4er-Raster. */
 :root{
-  --bg:#eceef1; --panel:#f7f8fa; --card:#ffffff; --text:#1c1f24; --muted:#868c96; --line:#e7e9ed; --line2:#d9dce2;
-  --acc:#3b6cf6; --acc-soft:color-mix(in srgb,var(--acc) 13%,transparent);
-  --up:#e5484d; --up-soft:color-mix(in srgb,#e5484d 13%,transparent);
-  --down:#2f9e6a; --down-soft:color-mix(in srgb,#2f9e6a 14%,transparent);
-  --warm1:#ff8a3d; --warm2:#ff4d6d;
-  --shadow:0 1px 2px rgba(20,24,40,.04),0 8px 24px rgba(20,24,40,.06);
-  --r:22px;
-  --spring:cubic-bezier(.2,1.4,.4,1); --dur:.6s;
+  color-scheme:light;
+  --bg:#f8fafc; --card:#ffffff; --sunk:#f1f5f9; --text:#0f172a; --muted:#5b6b82; --line:#e2e8f0; --line2:#cbd5e1;
+  --acc:#2563eb; --acc-hover:#1d4ed8; --acc-ink:#1d4ed8; --acc-soft:#eaf1fe; --on-acc:#ffffff;
+  --up:#b91c1c; --up-soft:#fdecec; --down:#166534; --down-soft:#e8f6ed; --warn:#b45309; --warn-soft:#fdf3e1;
+  --shadow:0 1px 2px rgba(15,23,42,.04); --lift:0 8px 24px rgba(15,23,42,.08);
+  --t1:.75rem; --t2:.8125rem; --t3:.9375rem; --t4:1.0625rem; --t5:1.375rem; --t6:1.875rem;
+  --r1:6px; --r2:10px; --r3:16px;
+  --spring:cubic-bezier(.22,1,.36,1); --dur:.3s; --bar:0px;
 }
 :root.dark{
-  --bg:#121417; --panel:#181b20; --card:#1f2329; --text:#eef0f4; --muted:#8e95a1; --line:#2a2f37; --line2:#353b45;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+  --bg:#0b1220; --card:#131c2e; --sunk:#1b263b; --text:#f1f5f9; --muted:#9aa9bf; --line:#243149; --line2:#3a4a66;
+  --acc:#2563eb; --acc-hover:#3b74f0; --acc-ink:#8ab4ff; --acc-soft:#1a2c52;
+  --up:#fca5a5; --up-soft:#3b1d24; --down:#86efac; --down-soft:#15322a; --warn:#fcd34d; --warn-soft:#362a16;
+  --shadow:none; --lift:0 12px 32px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);
-  font:15px/1.45 "Segoe UI Variable Text","Segoe UI","SF Pro Text",-apple-system,system-ui,Roboto,sans-serif;overflow:hidden}
+  font:var(--t3)/1.45 "Segoe UI Variable Text","Segoe UI","SF Pro Text",-apple-system,system-ui,Roboto,sans-serif;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+b,h1,h2,h3{font-weight:600}
+a{color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- Grundlayout ---------- */
-.shell{display:grid;grid-template-columns:268px 1fr;height:100%;padding:14px;gap:14px}
-aside{background:var(--panel);border-radius:28px;display:flex;flex-direction:column;padding:22px 14px 14px;overflow:auto;box-shadow:var(--shadow);
-  transition:transform var(--dur) var(--spring);z-index:30}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.35rem;padding:0 10px 18px;letter-spacing:-.02em}
-.brand .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;
-  background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#a855f7));box-shadow:0 6px 16px var(--acc-soft)}
-.brand .logo svg{width:20px;height:20px}
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);height:100%}
+aside{background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 12px 12px;overflow:auto;z-index:30}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:var(--t4);padding:0 8px 16px}
+.brand .logo{width:32px;height:32px;border-radius:var(--r2);display:grid;place-items:center;color:var(--on-acc);background:var(--acc)}
 nav{display:flex;flex-direction:column;gap:2px;flex:1}
-.grp{font-size:.74rem;font-weight:650;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding:16px 12px 6px}
-.nl{position:relative;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;cursor:pointer;color:var(--text);
-  text-decoration:none;font-weight:550;user-select:none;border:0;background:none;width:100%;text-align:left}
-.nl::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--card);box-shadow:var(--shadow);
-  opacity:0;transform:scale(.86);transition:transform var(--dur) var(--spring),opacity .2s}
-.nl:hover::before{opacity:.55;transform:scale(.97)}
-.nl.on::before{opacity:1;transform:none}
-.nl>*{position:relative}
-.nl .chev{margin-left:auto;width:16px;height:16px;transition:transform var(--dur) var(--spring);color:var(--muted)}
+.grp{font-size:var(--t1);font-weight:500;color:var(--muted);padding:20px 12px 8px}
+.nl{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 12px;border-radius:var(--r2);cursor:pointer;color:var(--text);
+  text-decoration:none;font-weight:500;user-select:none;border:0;background:none;width:100%;text-align:left;transition:background-color .15s,color .15s}
+.nl svg{color:var(--muted)}
+.nl:hover{background:var(--sunk)}
+.nl.on{background:var(--acc-soft);color:var(--acc-ink)}
+.nl.on svg{color:inherit}
+.nl .chev{margin-left:auto;width:16px;height:16px;transition:transform var(--dur) var(--spring)}
 .nl.open .chev{transform:rotate(90deg)}
-.nl:active{transform:scale(.97);transition:transform .1s}
-.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur) var(--spring)}
-.sub.open{grid-template-rows:1fr}
-.sub>div{overflow:hidden;padding-left:22px;position:relative}
-.sub>div::before{content:"";position:absolute;left:21px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--line2)}
-.sub .nl{padding:8px 12px 8px 18px;font-weight:500;font-size:.93rem;color:var(--muted)}
-.sub .nl.on{color:var(--text);font-weight:600}
-.sub .nl.on::after{content:"";position:absolute;left:-1px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--acc)}
-.aside-foot{display:flex;align-items:center;gap:8px;padding:12px 8px 2px;border-top:1px solid var(--line);margin-top:12px;font-size:.82rem;color:var(--muted)}
+.sub{display:none;padding:2px 0 4px 28px}
+.sub.open{display:grid;gap:2px}
+.sub .nl{font-weight:400;font-size:var(--t2);color:var(--muted);min-height:32px;padding:0 10px}
+.sub .nl.on{color:var(--acc-ink);font-weight:500}
+.aside-foot{display:flex;flex-direction:column;gap:8px;padding:12px 8px 4px;border-top:1px solid var(--line);margin-top:12px;font-size:var(--t2);color:var(--muted)}
+.fl{display:flex;align-items:center;gap:8px;width:100%;color:inherit;text-decoration:none}
+.fl>span:nth-child(2){flex:1}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
-.dot.ok{background:var(--down)} .dot.warn{background:#f59e0b} .dot.bad{background:var(--up)}
+.dot.ok{background:#16a34a} .dot.warn{background:#d97706} .dot.bad{background:#dc2626}
 
-main{overflow:auto;border-radius:28px;position:relative;scroll-behavior:smooth}
-.top{display:flex;align-items:center;gap:12px;padding:10px 8px 18px;flex-wrap:wrap}
-.top h1{margin:0;font-size:1.7rem;font-weight:700;letter-spacing:-.03em}
-.crumb{color:var(--muted);font-size:.84rem;font-weight:500}
+main{overflow:auto;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:24px 32px 20px;flex-wrap:wrap;max-width:1440px}
+.top h1{margin:0;font-size:var(--t5);line-height:1.25}
+.crumb{color:var(--muted);font-size:var(--t2)}
+.crumb:empty{display:none}
 .top .sp{flex:1}
-.btn.menu-btn{display:none}
-#view{padding:0 8px 40px}
+#view{padding:0 32px 48px;max-width:1440px;transform-origin:0 0}
+#subtabs{display:none}
+.mbar{display:none}
 
 /* ---------- Bausteine ---------- */
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;min-width:0}
-.card h3{margin:0 0 4px;font-size:1.02rem;font-weight:650;display:flex;align-items:center;gap:8px}
-.card .hint{color:var(--muted);font-size:.84rem}
-.grid{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow);padding:20px;min-width:0}
+a.card,.wish{transition:transform var(--dur) var(--spring),box-shadow var(--dur) var(--spring),border-color .15s}
+.card h3{margin:0 0 4px;font-size:var(--t3);display:flex;align-items:center;gap:8px}
+.hint{color:var(--muted);font-size:var(--t2)}
+.grid{display:grid;gap:16px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.mt{margin-top:14px}
-.kpi .lbl{color:var(--muted);font-size:.84rem;font-weight:550;display:flex;align-items:center;gap:7px}
-.kpi .val{font-size:2rem;font-weight:700;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
-.kpi .val small{font-size:.9rem;font-weight:550;color:var(--muted);margin-left:4px;letter-spacing:0}
-.kpi .foot{font-size:.82rem;color:var(--muted);margin-top:6px}
-.ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);flex:none}
-.ico.warm{background:color-mix(in srgb,var(--warm1) 16%,transparent);color:var(--warm1)}
+.mt{margin-top:16px}
+.between{justify-content:space-between}
+/* Kennzahlen: eine Fläche mit Trennlinien statt vieler gleicher Karten */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow)}
+.strip.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip>.kpi{background:none;border:0;border-radius:0;box-shadow:none}
+.strip>.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi .lbl{color:var(--muted);font-size:var(--t2);display:flex;align-items:center;gap:8px}
+.kpi .val{font-size:var(--t6);font-weight:600;margin-top:4px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi .val.md{font-size:var(--t5);line-height:1.35}
+.kpi .val small{white-space:nowrap;font-size:var(--t2);font-weight:400;color:var(--muted);margin-left:6px}
+.kpi .foot{font-size:var(--t2);color:var(--muted);margin-top:4px}
+.bad-t{color:var(--up)} .good-t{color:var(--down)}
+.ico{width:36px;height:36px;border-radius:var(--r2);display:grid;place-items:center;background:var(--sunk);color:var(--muted);flex:none}
 .muted{color:var(--muted)}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:.78rem;font-weight:650;white-space:nowrap}
-.chip.up{background:var(--up-soft);color:var(--up)}
+small,.small{font-size:var(--t2)}
+.chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r1);font-size:var(--t1);line-height:1.5;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--sunk);color:var(--text)}
+.chip.up,.chip.hoch{background:var(--up-soft);color:var(--up)}
 .chip.down{background:var(--down-soft);color:var(--down)}
-.chip.flat{background:var(--line);color:var(--muted)}
-.chip.info{background:var(--acc-soft);color:var(--acc)}
+.chip.info{background:var(--acc-soft);color:var(--acc-ink)}
+.chip.mittel{background:var(--warn-soft);color:var(--warn)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:10px 16px;font-weight:600;cursor:pointer;
-  background:var(--card);color:var(--text);box-shadow:var(--shadow);transition:transform var(--dur) var(--spring),background .2s;white-space:nowrap;text-decoration:none}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:scale(.94);transition-duration:.08s}
-.btn.pri{background:var(--text);color:var(--card)}
-.btn.acc{background:var(--acc);color:#fff}
-.btn.ghost{box-shadow:none;background:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid var(--line2);border-radius:var(--r2);padding:0 16px;font-weight:500;cursor:pointer;
+  background:var(--card);color:var(--text);transition:transform .15s var(--spring),background-color .15s,border-color .15s;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--sunk)}
+.btn:active{transform:scale(.97)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.acc:hover{background:var(--acc-hover);border-color:var(--acc-hover)}
+.btn.ghost{border-color:transparent;background:var(--sunk)}
+.btn.ghost:hover{background:var(--line)}
 .btn.danger{color:var(--up)}
-.btn.sm{padding:7px 11px;font-size:.86rem;border-radius:11px}
-.btn.icon{padding:9px;border-radius:12px}
+.btn.sm{min-height:32px;padding:0 12px;font-size:var(--t2)}
+.btn.icon{padding:0;width:40px}
+.btn.full{width:100%;min-height:44px}
 .btn:disabled{opacity:.5;pointer-events:none}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
-.seg{display:inline-flex;background:var(--line);border-radius:13px;padding:4px;gap:2px;position:relative}
-.seg button{border:0;background:none;padding:7px 13px;border-radius:10px;font-weight:600;font-size:.86rem;color:var(--muted);cursor:pointer;position:relative;z-index:1;transition:color .2s}
+.seg{display:inline-flex;background:var(--sunk);border-radius:var(--r2);padding:4px;gap:2px;position:relative}
+.seg button{border:0;background:none;min-height:32px;padding:0 12px;border-radius:var(--r1);font-weight:500;font-size:var(--t2);color:var(--muted);cursor:pointer;position:relative;z-index:1;transition:color .15s}
 .seg button.on{color:var(--text)}
-.seg .thumb{position:absolute;top:4px;bottom:4px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);transition:left var(--dur) var(--spring),width var(--dur) var(--spring)}
+.thumb{position:absolute;top:4px;bottom:4px;left:0;border-radius:var(--r1);background:var(--card);box-shadow:0 1px 3px rgba(15,23,42,.14);transform-origin:0 50%}
+.dark .thumb{background:var(--line2)}
 
-label.f{display:grid;gap:6px;font-size:.82rem;color:var(--muted);font-weight:600}
-input,select,textarea{background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
-input[type=color]{padding:3px;height:42px}
+label.f{display:grid;gap:4px;font-size:var(--t2);color:var(--muted);font-weight:500}
+input,select,textarea{background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);min-height:40px;padding:8px 12px;width:100%;color:var(--text);font-size:var(--t3);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+input::placeholder{color:var(--muted);opacity:1}
 
 .empty{text-align:center;padding:48px 20px;color:var(--muted)}
-.empty .big{width:64px;height:64px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
-.empty .big svg{width:30px;height:30px}
-.empty h3{justify-content:center;color:var(--text)}
+.empty .big{width:48px;height:48px;border-radius:var(--r2);margin:0 auto 16px;display:grid;place-items:center;background:var(--sunk);color:var(--muted)}
+.empty .big svg{width:24px;height:24px}
+.empty h3{justify-content:center;color:var(--text);font-size:var(--t4)}
+.empty p{max-width:52ch;margin:4px auto 16px}
 
-/* ---------- Heizung ---------- */
-.hrow{display:grid;grid-template-columns:minmax(120px,170px) 1fr auto;gap:14px;align-items:center;padding:11px 8px;border-radius:14px;cursor:pointer;
-  transition:background .2s,transform var(--dur) var(--spring)}
-.hrow:hover{background:var(--bg);transform:translateX(3px)}
-.hrow+.hrow{border-top:1px solid var(--line)}
-.hname b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hname small{color:var(--muted);font-size:.76rem}
-.hbars{display:grid;gap:5px}
-.hb{display:flex;align-items:center;gap:8px;height:14px}
-.hb i{display:block;height:100%;border-radius:7px;width:0;min-width:3px;transition:width var(--dur) var(--spring);transition-delay:calc(var(--k,0) * 35ms)}
-.go .hb i{width:calc(var(--w) * (100% - 52px))}
-.hb.cur i{background:linear-gradient(90deg,var(--warm1),var(--warm2))}
-.hb.prev i{background:var(--line2)}
-.hb span{font-size:.8rem;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hb.prev span{color:var(--muted);font-weight:550}
+/* Platzhalter beim Laden */
+.sk{position:relative;overflow:hidden;background:var(--sunk);border-radius:var(--r1);height:14px}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,var(--card) 50%,transparent 70%);transform:translateX(-100%);animation:shim 1.3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+
+/* ---------- Was steht an ---------- */
+.ag{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:64px;padding:8px 12px;margin:0 -12px;border-radius:var(--r2);color:inherit;text-decoration:none;transition:background-color .15s}
+.ag:hover{background:var(--sunk)}
+.ag .n{text-align:right;font-variant-numeric:tabular-nums;font-size:var(--t5);font-weight:600;line-height:1.1}
+.ag .n small{display:block;font-size:var(--t1);font-weight:400;color:var(--muted)}
+.ag.soon .n{color:var(--acc-ink)} .ag.late .n{color:var(--up)}
+.ag .m b{display:block}
+.ag .m span{color:var(--muted);font-size:var(--t2)}
+.ag>svg{color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nums .wide{grid-column:span 2}
+.nums a.card{color:inherit;text-decoration:none}
+.trio{display:flex;gap:32px;flex-wrap:wrap}
+.dash{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.dash>.nums,.dash>.full{grid-column:1 / -1}
+
+/* ---------- Diagramme ---------- */
+.hrow{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) auto;gap:16px;align-items:center;min-height:56px;padding:8px 12px;margin:0 -12px;border-radius:var(--r2);transition:background-color .15s,opacity .2s}
+.hrow[data-g]{cursor:pointer}
+.hrow[data-g]:hover{background:var(--sunk)}
+.hname{min-width:0}
+.hname b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hname small{color:var(--muted);font-size:var(--t1)}
+.hbars{display:grid;gap:4px}
+.hb{display:flex;align-items:center;gap:8px;height:16px}
+.hb i{display:block;height:12px;border-radius:3px;min-width:3px;width:calc(var(--w) * (100% - 84px));background:var(--acc);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform var(--dur) var(--spring),filter .2s;transition-delay:calc(var(--k,0) * 30ms)}
+.go .hb i,.go.hb i{transform:none}
+.hb.prev i{background:var(--line2);height:8px}
+/* Heizung: Balken mit Rippen wie ein Radiator */
+.rib .hb.cur i{height:16px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+.hb span{font-size:var(--t2);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb.prev span{color:var(--muted);font-weight:400;font-size:var(--t1)}
 .hdelta{text-align:right;min-width:92px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:550}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--t2);color:var(--muted);font-variant-numeric:tabular-nums}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.donut{position:relative;width:190px;aspect-ratio:1;margin:10px auto}
-.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
-.donut circle{fill:none;stroke-width:16;transition:stroke-dasharray var(--dur) var(--spring);transition-delay:calc(var(--k,0) * 50ms)}
-.donut .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.donut .c b{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
-.donut .c span{font-size:.78rem;color:var(--muted)}
-.leg{display:grid;gap:7px;font-size:.86rem}
-.leg div{display:flex;align-items:center;gap:8px}
+.share{display:flex;gap:2px;height:16px;margin:16px 0;border-radius:var(--r1);overflow:hidden}
+.share i{display:block;min-width:2px;transition:opacity .2s}
+.leg{display:grid;gap:8px;font-size:var(--t2)}
+.leg div{display:flex;align-items:center;gap:8px;transition:opacity .2s}
 .leg i{width:10px;height:10px;border-radius:3px;flex:none}
-.leg span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.leg b{font-variant-numeric:tabular-nums;font-weight:600}
-.leg span.dot,.leg span.ico{flex:none}
-.cols{display:flex;align-items:flex-end;gap:14px;height:170px;padding:10px 4px 0}
-.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;max-width:90px}
-.col i{width:100%;border-radius:12px 12px 6px 6px;background:var(--line2);transform-origin:bottom;transform:scaleY(0);height:var(--h);
-  transition:transform var(--dur) var(--spring);transition-delay:calc(var(--k,0) * 60ms)}
-.col.last i{background:linear-gradient(180deg,var(--warm1),var(--warm2))}
-.go .col i{transform:scaleY(1)}
-.col b{font-size:.84rem;font-variant-numeric:tabular-nums}
-.col span{font-size:.78rem;color:var(--muted)}
+.leg span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.leg b{font-variant-numeric:tabular-nums;font-weight:500}
+.leg span.dot,.leg span.ico,.leg span.chip{flex:none}
+.cols{display:flex;align-items:flex-end;gap:12px;height:200px;padding-top:12px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;max-width:96px;transition:opacity .2s}
+.col i{width:100%;border-radius:4px 4px 0 0;background:var(--line2);transform-origin:bottom;transform:scaleY(0);height:var(--h);
+  transition:transform var(--dur) var(--spring),filter .2s;transition-delay:calc(var(--k,0) * 25ms)}
+.col.last>i{background:var(--acc)}
+.go .col i{transform:none}
+.col b{font-size:var(--t2);font-weight:500;font-variant-numeric:tabular-nums}
+.col span{font-size:var(--t1);color:var(--muted)}
+.col.last>span{color:var(--text);font-weight:600}
+.pair{display:flex;gap:2px;align-items:flex-end;width:100%;flex:1}
+.pair i.e{background:var(--line2)} .pair i.a{background:var(--acc)}
+@media (hover:hover){
+  .focus:hover>.hrow:not(:hover),.focus:hover>.col:not(:hover){opacity:.45}
+  .focus>.hrow:hover .hb.cur i,.focus>.col:hover i{filter:brightness(1.12)}
+  a.card:hover,.wish:hover{transform:translateY(-2px);box-shadow:var(--lift);border-color:var(--line2)}
+}
 
 .tbl{width:100%;border-collapse:separate;border-spacing:0}
-.tbl th{font-size:.76rem;color:var(--muted);font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{font-size:var(--t1);color:var(--muted);font-weight:500;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}
 .tbl .num{text-align:right;font-variant-numeric:tabular-nums}
-.tbl input{padding:8px 10px;text-align:right;max-width:130px;margin-left:auto;display:block}
-.tbl td.diff{font-weight:700;text-align:right;min-width:80px}
+.tbl input{text-align:right;max-width:130px;margin-left:auto;display:block}
+.tbl td.diff{font-weight:600;text-align:right;min-width:80px;font-variant-numeric:tabular-nums}
 .tbl td.diff.neg{color:var(--up)}
-.tbl tfoot td{font-weight:700;border-top:2px solid var(--line2);border-bottom:0;padding-top:12px}
+.tbl tfoot td{font-weight:600;border-top:1px solid var(--line2);border-bottom:0;padding-top:12px}
 .scroll-x{overflow-x:auto}
 .pchips{display:flex;gap:8px;flex-wrap:wrap}
-.pchip{border:1.5px solid var(--line2);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:600;cursor:pointer;
-  transition:transform var(--dur) var(--spring),border-color .2s,background .2s}
-.pchip:hover{transform:translateY(-2px)}
-.pchip:active{transform:scale(.94)}
-.pchip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
-.pchip small{color:var(--muted);font-weight:500;margin-left:6px}
-.dev{display:grid;grid-template-columns:auto 1.3fr 1fr 1.6fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pchip{border:1px solid var(--line2);background:var(--card);border-radius:var(--r2);min-height:40px;padding:0 12px;font-weight:500;cursor:pointer;transition:background-color .15s,border-color .15s}
+.pchip:hover{background:var(--sunk)}
+.pchip.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+.pchip small{color:var(--muted);font-weight:400;margin-left:8px}
+.dev{display:grid;grid-template-columns:24px 1.3fr 1fr 1.6fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .dev:last-child{border-bottom:0}
-.dev .n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--bg);color:var(--muted);font-size:.8rem;font-weight:700}
+.dev .n{color:var(--muted);font-size:var(--t2);font-variant-numeric:tabular-nums}
 .dev .acts{display:flex;gap:4px}
 
-/* ---------- Ferien ---------- */
-#ferienHost{display:none;height:calc(100vh - 140px);min-height:480px}
+/* ---------- Eingebettete Ferien-App ---------- */
+#ferienHost{display:none;height:calc(100vh - 116px);min-height:480px;padding:0 32px 24px}
 #ferienHost.show{display:block}
-#ferienHost iframe{width:100%;height:100%;border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+#ferienHost iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:var(--r3);background:var(--card)}
 
 /* ---------- Einstellungen ---------- */
-.set{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.set:last-child{border-bottom:0}
+.set,.src{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.set:last-child,.src:last-child{border-bottom:0;padding-bottom:0}
 .set .t{flex:1;min-width:0}
-.set .t b{display:block;font-weight:600}
-.set .t span{color:var(--muted);font-size:.84rem}
+.set .t b,.src b{display:block;font-weight:500}
+.set .t span{color:var(--muted);font-size:var(--t2)}
 .set>select,.set>input{max-width:260px}
-.swatches{display:flex;gap:8px}
-.sw{width:30px;height:30px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line2);cursor:pointer;transition:transform var(--dur) var(--spring)}
-.sw:hover{transform:scale(1.15)}
-.sw.on{box-shadow:0 0 0 2.5px var(--text);transform:scale(1.1)}
-.files{display:grid;gap:6px;margin-top:10px}
-.file{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg);border-radius:12px;font-size:.88rem}
+.files{display:grid;gap:8px;margin-top:12px}
+.file{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--sunk);border-radius:var(--r2);font-size:var(--t2)}
 .file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.status{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--bg)}
-.status .dot{width:12px;height:12px}
+.file span.chip{flex:none}
+.file span.wrap{white-space:normal}
+.status{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r2);background:var(--sunk)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.tile b{margin-top:4px}
+.tile .muted{font-size:var(--t2);flex:1}
+.tile .st{display:flex;align-items:center;gap:8px;font-size:var(--t2);font-weight:500;margin-top:4px}
 
-/* ---------- Dialog, Toast ---------- */
-dialog{border:0;border-radius:26px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.3);max-height:90vh}
-dialog::backdrop{background:rgba(15,18,25,.38);backdrop-filter:blur(3px)}
-.dbody{padding:22px;display:grid;gap:14px}
-.dbody h2{margin:0;font-size:1.25rem}
-.dbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--text);color:var(--card);padding:12px 18px;border-radius:16px;font-weight:550;
-  z-index:100;pointer-events:none;opacity:0;max-width:90vw;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+/* ---------- Dialog, Meldung ---------- */
+dialog{border:1px solid var(--line);border-radius:var(--r3);padding:0;width:min(560px,calc(100vw - 24px));background:var(--card);color:var(--text);box-shadow:0 24px 64px rgba(15,23,42,.24);max-height:90vh}
+dialog::backdrop{background:rgba(15,23,42,.4)}
+.dbody{padding:24px;display:grid;gap:16px}
+.dbody h2{margin:0;font-size:var(--t4)}
+.dbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--bar));translate:-50% 0;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:var(--r2);font-weight:500;
+  z-index:100;pointer-events:none;opacity:0;max-width:90vw;box-shadow:var(--lift)}
 .scrim{display:none}
 
-/* ---------- Budget, Wünsche, Ferien ---------- */
-.pair{display:flex;gap:3px;align-items:flex-end;width:100%;flex:1}
-.pair i{width:50%!important}
-.pair i.e{background:linear-gradient(180deg,#5b8cff,var(--acc))}
-.pair i.a{background:linear-gradient(180deg,#ff9a6b,#f2603d)}
-.mnav{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:4px}
-.mnav b{min-width:140px;text-align:center;font-weight:650}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.wish{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
-  transition:transform var(--dur) var(--spring)}
-.wish:hover{transform:translateY(-4px)}
-.wish .pic{aspect-ratio:4/3;background:var(--bg);display:grid;place-items:center;color:var(--muted);position:relative}
+/* ---------- Budget, Wünsche, Ferien, Hochzeit ---------- */
+.mnav{display:inline-flex;align-items:center;gap:4px}
+.mnav b{min-width:136px;text-align:center;font-variant-numeric:tabular-nums}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:16px}
+.wish{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column}
+.wish .pic{aspect-ratio:4/3;background:var(--sunk);display:grid;place-items:center;color:var(--muted)}
+.wish .pic.no{aspect-ratio:3/1}
 .wish .pic img{width:100%;height:100%;object-fit:cover}
-.wish .pic svg{width:40px;height:40px}
-.wish .pic .chip{position:absolute;top:10px}
-.wish .pic .chip.l{left:10px}.wish .pic .chip.r{right:10px}
-.wish .b{padding:14px;display:grid;gap:4px}
-.wish .n{font-weight:650;line-height:1.25}
-.wish .p{font-size:1.15rem;font-weight:700}
-.wish a{color:var(--acc);font-size:.84rem;font-weight:600;text-decoration:none}
-.pbar{height:7px;border-radius:7px;background:var(--line);overflow:hidden}
-.pbar i{display:block;height:100%;border-radius:7px;background:var(--down);width:0;transition:width var(--dur) var(--spring)}
-.go .pbar i,.pbar.go i{width:var(--w)}
-.chip.nj{background:var(--acc-soft);color:var(--acc)} .chip.vs{background:color-mix(in srgb,#e0457b 14%,transparent);color:#d13a70}
-.chip.hoch{background:var(--up-soft);color:var(--up)} .chip.tief{background:var(--line);color:var(--muted)} .chip.mittel{background:color-mix(in srgb,#f2b632 20%,transparent);color:#a77708}
-.trip{display:grid;grid-template-columns:auto 1fr minmax(120px,220px) auto;gap:14px;align-items:center;padding:12px 8px;border-radius:14px;cursor:pointer;
-  transition:background .2s,transform var(--dur) var(--spring)}
-.trip:hover{background:var(--bg);transform:translateX(3px)}
-.trip+.trip{border-top:1px solid var(--line)}
-.badge{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:var(--bg)}
-.exp{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.wish .pic svg{width:32px;height:32px}
+.wish .b{padding:16px;display:grid;gap:4px}
+.wish .n{font-weight:500;line-height:1.3}
+.wish .p{font-size:var(--t4);font-weight:600;font-variant-numeric:tabular-nums}
+.wish a{font-size:var(--t2);font-weight:500;text-decoration:none}
+.pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:4px;background:var(--acc);width:var(--w);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur) var(--spring)}
+.go .pbar i,.pbar.go i{transform:none}
+.trip{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(120px,220px) auto;gap:16px;align-items:center;min-height:64px;padding:8px 12px;margin:0 -12px;border-radius:var(--r2);cursor:pointer;transition:background-color .15s}
+.trip:hover{background:var(--sunk)}
+.trip>div:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.badge{width:44px;height:44px;border-radius:var(--r2);display:grid;place-items:center;font-size:var(--t5);background:var(--sunk)}
+.year{font-size:var(--t2);color:var(--muted);font-weight:500;padding:16px 0 4px}
+.exp{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line)}
 .exp:last-child{border-bottom:0}
-.exp .e{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
-.exp .m{flex:1;min-width:0}.exp .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.exp .e{width:36px;height:36px;border-radius:var(--r2);display:grid;place-items:center;flex:none;background:var(--sunk);color:var(--muted)}
+.exp .m{flex:1;min-width:0}.exp .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .exp .m small{color:var(--muted)}
-.src{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.src:last-child{border-bottom:0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-height:150px;
-  transition:transform var(--dur) var(--spring),box-shadow .2s}
-.tile:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(20,24,40,.10)}
-.tile:active{transform:scale(.97)}
-.tile .ico{width:44px;height:44px;border-radius:14px}
-.tile .ico svg{width:22px;height:22px}
-.tile b{font-size:1.02rem}
-.tile .muted{font-size:.84rem;flex:1}
-.tile .st{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--muted)}
-@media (max-width:860px){ .trip{grid-template-columns:auto 1fr auto}.trip .pbar{grid-column:1 / -1} }
 
 /* ---------- Anmeldung ---------- */
-#auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:auto;
-  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
+#auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:auto;background:var(--bg)}
 #auth[hidden]{display:none}
-.authcard{width:min(420px,100%);background:var(--card);border-radius:28px;box-shadow:0 30px 80px rgba(20,24,40,.18);padding:28px;display:grid;gap:14px}
-.authcard .brand{padding:0 0 4px;justify-content:center}
-.authcard form{display:grid;gap:12px}
-.authcard .seg{display:flex}
-.authcard .seg button{flex:1}
-.err{color:var(--up);font-weight:600;font-size:.86rem;min-height:1.2em;text-align:center}
-.linkbtn{background:none;border:0;color:var(--muted);font-weight:600;text-decoration:underline;cursor:pointer;padding:4px;justify-self:center}
-.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;font-weight:600}
-.divider::before,.divider::after{content:"";flex:1;height:1.5px;background:var(--line)}
-.btn.full{width:100%;padding:13px}
-.fl{display:flex;align-items:center;gap:8px;width:100%}
-.aside-foot{flex-direction:column;align-items:stretch;gap:6px}
+.authcard{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--lift);padding:32px;display:grid;gap:16px}
+.authcard .brand{padding:0;justify-content:center}
+.err{color:var(--up);font-weight:500;font-size:var(--t2);text-align:center}
+.err:empty{display:none}
+.linkbtn{background:none;border:0;color:var(--muted);font-weight:500;text-decoration:underline;cursor:pointer;min-height:44px;justify-self:center}
 
-/* ---------- Mobil ---------- */
-@media (max-width:1100px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .g21{grid-template-columns:1fr} }
+/* ---------- Schmal ---------- */
+@media (max-width:1100px){
+  .g21,.dash{grid-template-columns:minmax(0,1fr)}
+  .dash>.stat{order:9}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip>.kpi:nth-child(3){border-left:0}
+  .strip>.kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .strip.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .strip.s3>.kpi:nth-child(3){border-top:0;border-left:1px solid var(--line)}
+  .g4,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:860px){
-  .shell{grid-template-columns:1fr;padding:0;gap:0}
-  aside{position:fixed;left:10px;top:10px;bottom:10px;width:min(290px,82vw);transform:translateX(-112%)}
-  body.nav-open aside{transform:none}
-  .scrim{display:block;position:fixed;inset:0;background:rgba(15,18,25,.35);z-index:25;opacity:0;pointer-events:none;transition:opacity .3s}
+  :root{--bar:calc(64px + env(safe-area-inset-bottom))}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  main{padding-bottom:var(--bar)}
+  .top{padding:calc(env(safe-area-inset-top) + 16px) 16px 12px}
+  #view{padding:0 16px 24px}
+  /* «Mehr» öffnet das ganze Menü von unten */
+  aside{position:fixed;left:0;right:0;bottom:0;max-height:86dvh;padding:20px 16px calc(var(--bar) + 12px);border:0;border-top:1px solid var(--line);border-radius:var(--r3) var(--r3) 0 0;box-shadow:var(--lift);
+    transform:translateY(105%);visibility:hidden;transition:transform var(--dur) var(--spring),visibility 0s var(--dur)}
+  body.nav-open aside{transform:none;visibility:visible;transition-delay:0s}
+  aside .nl{min-height:44px;font-size:var(--t3)}
+  aside .inbar.inbar.inbar{display:none}
+  .wish a{display:flex;align-items:center;min-height:44px}
+  .pchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .pchip{flex:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:25;opacity:0;pointer-events:none;transition:opacity .2s}
   body.nav-open .scrim{opacity:1;pointer-events:auto}
-  main{border-radius:0;padding:calc(env(safe-area-inset-top) + 8px) 6px 0}
-  .btn.menu-btn{display:inline-flex}
-  .top h1{font-size:1.4rem}
-  .g3,.g2{grid-template-columns:1fr}
-  .hrow{grid-template-columns:1fr auto;gap:6px 10px}
+  .mbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:var(--bar);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line);z-index:35}
+  .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--muted);text-decoration:none;font-size:var(--t1);font-weight:500;position:relative;z-index:1;cursor:pointer;min-width:0;padding:0}
+  .mbar .on{color:var(--acc-ink)}
+  .mbar svg{width:22px;height:22px}
+  .mbar .thumb{top:6px;bottom:auto;height:30px;background:var(--acc-soft);box-shadow:none;border-radius:var(--r2)}
+  .mbar path{transition:transform var(--dur) var(--spring),opacity .15s;transform-origin:12px 12px}
+  body.nav-open .mbar .more path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  body.nav-open .mbar .more path:nth-child(2){opacity:0}
+  body.nav-open .mbar .more path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  #subtabs{display:flex;gap:8px;padding:0 16px 16px;overflow-x:auto;scrollbar-width:none}
+  #subtabs:empty{display:none}
+  #subtabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--card);color:var(--muted);text-decoration:none;font-weight:500;font-size:var(--t2)}
+  #subtabs a.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+  .g4,.g2{grid-template-columns:minmax(0,1fr)}
+  .btn,.btn.sm,.pchip,.seg button{min-height:44px}
+  .btn.icon{width:44px}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  input,select,textarea{font-size:16px;min-height:44px}
+  .hrow{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
   .hbars{grid-column:1 / -1;grid-row:2}
-  .dev{grid-template-columns:auto 1fr 1fr;}
+  .dev{grid-template-columns:24px 1fr 1fr}
   .dev .raum{grid-column:2 / 4}
   .dev .acts{grid-column:1 / -1;justify-content:flex-end}
   .set{flex-wrap:wrap}
   .set>select,.set>input{max-width:none}
-  #ferienHost{height:calc(100dvh - 110px)}
+  .trip{grid-template-columns:auto minmax(0,1fr) auto}.trip .pbar{grid-column:1 / -1}
+  .cols{gap:4px}
+  .ag{grid-template-columns:56px minmax(0,1fr) auto;gap:12px}
+  #ferienHost{height:calc(100dvh - 190px);padding:0 16px 16px}
 }
-@media (max-width:520px){ .g4{grid-template-columns:1fr 1fr} .kpi .val{font-size:1.5rem} .card{padding:16px} }
+@media (max-width:520px){
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{padding:16px}
+  .kpi .val{font-size:var(--t5)} .kpi .val.md{font-size:var(--t4)}
+  .trio{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.tbl .hb i{width:calc(var(--w) * 100%)}
 </style>
 </head>
 <body>
@@ -317,15 +374,17 @@ dialog::backdrop{background:rgba(15,18,25,.38);backdrop-filter:blur(3px)}
   </aside>
   <main id="main">
     <div class="top">
-      <button class="btn icon menu-btn" id="menuBtn" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+
       <div><div class="crumb" id="crumb"></div><h1 id="title"></h1></div>
       <div class="sp"></div>
       <div class="row" id="topActs"></div>
     </div>
+    <div id="subtabs"></div>
     <div id="view"></div>
     <div id="ferienHost"></div>
   </main>
 </div>
+<div class="mbar" id="mbar" role="navigation" aria-label="Bereiche"></div>
 <div id="auth" hidden></div>
 <dialog id="dlg"><div class="dbody" id="dlgBody"></div></dialog>
 <input type="file" id="fileIn" accept="application/json,.json" hidden>
@@ -368,7 +427,10 @@ const IC = {
   gift:'<rect x="4" y="10.5" width="16" height="9.5" rx="2"/><path d="M3.5 7.5h17v3h-17zM12 7.5V20M12 7.5S10.8 3.8 8.4 4.3C6.7 4.7 7 7.5 12 7.5Zm0 0s1.2-3.7 3.6-3.2c1.7.4 1.4 3.2-3.6 3.2Z"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.5 4-5 7.5-5s6.3 1.5 7.5 5"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-  left:'<path d="m15 6-6 6 6 6"/>'
+  left:'<path d="m15 6-6 6 6 6"/>',
+  menu:'<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
+  rings:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="m7.5 5 1.5 2.5L10.500 5M13.500 5 15 7.500 16.500 5"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.500 12 2.500 2.500 4.500-5"/>'
 };
 const icon = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24">${IC[n] || ""}</svg>`;
 
@@ -386,11 +448,10 @@ const fmtDate = s => s ? new Date(s + "T12:00:00").toLocaleDateString("de-CH", {
 const fmtDT = ms => ms ? new Date(ms).toLocaleString("de-CH", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" }) : "noch nie";
 const days = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5) + 1;
 const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return isoDay(d); };
-const PAL = ["#ff7a3d","#3b6cf6","#2f9e6a","#a855f7","#ef4f6b","#0ea5b7","#f2b632","#64748b","#ec4899","#84cc16","#6366f1","#14b8a6"];
 
 /* ---------- Daten ---------- */
 const KEY = "home.daten.v1", META = "home.meta.v1";
-const DEFAULT_SETTINGS = { name:"", theme:"hell", accent:"#3b6cf6", feder:"normal", ferienUrl:"../Ferien/", budgetUrl:"", autoBackup:"taeglich", heizModus:"absolut" };
+const DEFAULT_SETTINGS = { name:"", nameN:"", nameV:"", theme:"hell", feder:"normal", ferienUrl:"../Ferien/", budgetUrl:"", hochzeitUrl:"", autoBackup:"taeglich", heizModus:"absolut" };
 const fresh = () => ({ app:"home", version:1, settings:{ ...DEFAULT_SETTINGS },
   heizung:{ objekt:{ liegenschaft:"", nutzeinheit:"", vertrag:"", einheit:"Einheiten" }, geraete:[], perioden:[] } });
 function load(){
@@ -400,6 +461,7 @@ function load(){
 function normalize(d){
   const f = fresh();
   d.settings = { ...f.settings, ...(d.settings || {}) };
+  delete d.settings.accent;   // eigene Akzentfarbe gibt es seit v4 nicht mehr
   d.heizung = { ...f.heizung, ...(d.heizung || {}) };
   d.heizung.objekt = { ...f.heizung.objekt, ...(d.heizung.objekt || {}) };
   d.heizung.geraete ||= []; d.heizung.perioden ||= [];
@@ -410,7 +472,7 @@ let S = load();
 let M = (() => { try { return JSON.parse(localStorage.getItem(META)) || {}; } catch { return {}; } })();
 const saveMeta = () => localStorage.setItem(META, JSON.stringify(M));
 function save(silent){
-  M.changed = Date.now(); saveMeta();
+  M.changed = M.dirty = Date.now(); saveMeta();   // dirty: noch nicht in der Cloud bestätigt
   localStorage.setItem(KEY, JSON.stringify(S));
   cloudPush();
   if (!silent) scheduleBackup();
@@ -419,24 +481,23 @@ const hasData = () => S.heizung.geraete.length > 0 || S.heizung.perioden.length 
 const exportJSON = () => JSON.stringify({ ...S, exportiert:new Date().toISOString() }, null, 2);
 
 /* ---------- Federn (Spring-Animationen) ---------- */
-const FEDER = { weich:{ k:120, c:10 }, normal:{ k:200, c:17 }, straff:{ k:380, c:30 } };
+const FEDER = { weich:{ z:.72, d:.35 }, normal:{ z:.86, d:.3 }, straff:{ z:1, d:.2 } };   // z = Dämpfung, d = Dauer in s
 let SPRING = null;
-function springFn(k, c){
-  const w = Math.sqrt(k), z = c / (2 * w);
-  if (z < 1) { const wd = w * Math.sqrt(1 - z * z); return t => 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+function springFn({ z, d }){
+  if (z < 1) { const w = -Math.log(.003) / (z * d), wd = w * Math.sqrt(1 - z * z);
+    return t => 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+  const w = 8.2 / d;
   return t => 1 - Math.exp(-w * t) * (1 + w * t);
 }
 function applySpring(){
   const p = FEDER[S.settings.feder], root = document.documentElement.style;
   const reduce = !p || matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) { SPRING = null; root.setProperty("--spring", "ease"); root.setProperty("--dur", ".01s"); return; }
-  const z = p.c / (2 * Math.sqrt(p.k)), dur = Math.min(1.6, Math.max(.35, -Math.log(.003) / (Math.min(z, 1) * Math.sqrt(p.k))));
-  const f = springFn(p.k, p.c), n = Math.round(dur * 50), pts = [];
-  for (let i = 0; i <= n; i++) pts.push(i === n ? 1 : +f(i / n * dur).toFixed(4));
-  const lin = `linear(${pts.join(",")})`;
+  const f = springFn(p), n = 30, pts = [];
+  for (let i = 0; i <= n; i++) pts.push(i === n ? 1 : +f(i / n * p.d).toFixed(4));
   const ok = CSS.supports("transition-timing-function", "linear(0, 1)");
-  SPRING = { f, dur, easing: ok ? lin : "cubic-bezier(.2,1.4,.4,1)" };
-  root.setProperty("--spring", SPRING.easing); root.setProperty("--dur", dur.toFixed(2) + "s");
+  SPRING = { f, dur:p.d, easing: ok ? `linear(${pts.join(",")})` : "cubic-bezier(.22,1,.36,1)" };
+  root.setProperty("--spring", SPRING.easing); root.setProperty("--dur", p.d + "s");
 }
 function sp(el, frames, opt = {}){
   if (!SPRING || !el) return null;
@@ -445,15 +506,15 @@ function sp(el, frames, opt = {}){
 function enter(root){
   if (!SPRING) return;
   [...root.querySelectorAll(".in")].forEach((el, i) =>
-    sp(el, [{ opacity:0, transform:"translateY(22px) scale(.97)" }, { opacity:1, transform:"none" }], { delay:Math.min(i, 12) * 45 }));
+    sp(el, [{ opacity:0, transform:"translateY(8px)" }, { opacity:1, transform:"none" }], { delay:Math.min(i, 6) * 30 }));
 }
 function countUp(el){
   const to = +el.dataset.count, d = +(el.dataset.dec || 0);
   if (!SPRING) { el.textContent = num(to, d); return; }
-  const t0 = performance.now(), dur = SPRING.dur * 1000 * 1.2;
+  const t0 = performance.now(), dur = SPRING.dur * 1000 * 1.5;
   const step = now => {
     const p = Math.min(1, (now - t0) / dur);
-    el.textContent = num(to * SPRING.f(p * SPRING.dur * 1.2), d);
+    el.textContent = num(to * SPRING.f(p * SPRING.dur), d);
     if (p < 1) requestAnimationFrame(step); else el.textContent = num(to, d);
   };
   requestAnimationFrame(step);
@@ -463,14 +524,17 @@ function afterRender(root){
   root.querySelectorAll("[data-count]").forEach(countUp);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     root.querySelectorAll(".anim").forEach(el => el.classList.add("go"));
-    root.querySelectorAll("circle[data-da]").forEach(c => c.style.strokeDasharray = c.dataset.da);
+
     root.querySelectorAll(".seg").forEach(moveThumb);
   }));
 }
+/* Gleitende Pille: Position und Breite sind sofort richtig, bewegt wird nur per transform */
 function moveThumb(seg){
   let t = seg.querySelector(".thumb"); if (!t) { t = document.createElement("i"); t.className = "thumb"; seg.prepend(t); }
-  const on = seg.querySelector("button.on"); if (!on) return;
-  t.style.left = on.offsetLeft + "px"; t.style.width = on.offsetWidth + "px";
+  const on = seg.querySelector(".on"); if (!on || !on.offsetWidth) return;
+  const x = on.offsetLeft, w = on.offsetWidth, ox = +t.dataset.x, ow = +t.dataset.w;
+  t.style.width = w + "px"; t.style.transform = `translateX(${x}px)`; t.dataset.x = x; t.dataset.w = w;
+  if (ow && (ox !== x || ow !== w)) sp(t, [{ transform:`translateX(${ox}px) scaleX(${ow / w})` }, { transform:`translateX(${x}px)` }]);
 }
 
 /* ---------- Darstellung ---------- */
@@ -478,35 +542,74 @@ const mqDark = matchMedia("(prefers-color-scheme: dark)");
 function applyTheme(){
   const s = S.settings, dark = s.theme === "dunkel" || (s.theme === "auto" && mqDark.matches);
   document.documentElement.classList.toggle("dark", dark);
-  document.documentElement.style.setProperty("--acc", s.accent || DEFAULT_SETTINGS.accent);
-  $('meta[name="theme-color"]').content = dark ? "#121417" : "#eceef1";
+  $('meta[name="theme-color"]').content = dark ? "#0b1220" : "#f8fafc";
 }
 mqDark.addEventListener("change", applyTheme);
 
 function toast(msg){
   const t = $("#toast"); t.textContent = msg;
   t.getAnimations().forEach(a => a.cancel());
-  const frames = [{ opacity:0, transform:"translateY(30px) scale(.9)" }, { opacity:1, transform:"none" }];
+  const frames = [{ opacity:0, transform:"translateY(12px)" }, { opacity:1, transform:"none" }];
   if (SPRING) t.animate(frames, { duration:SPRING.dur * 1000, easing:SPRING.easing, fill:"forwards" }); else t.style.opacity = 1;
   clearTimeout(toast.t);
   toast.t = setTimeout(() => t.animate([{ opacity:1 }, { opacity:0, transform:"translateY(14px)" }], { duration:250, fill:"forwards" }), 3600);
 }
 
+/* ---------- Zurück-Taste ----------
+   Jedes offene Fenster (Dialog, Menü, Reise) ist ein eigener Schritt im Verlauf.
+   «Zurück» schliesst zuerst das Fenster und verlässt nicht gleich die App. */
+const layers = [];
+let skipPop = false, layerBack = Promise.resolve();
+function openLayer(close){ layers.push(close); history.pushState({ layer:layers.length }, ""); }
+function goBack(n){
+  skipPop = true;
+  return new Promise(res => {
+    const done = () => { clearTimeout(t); removeEventListener("popstate", done); skipPop = false; res(); };
+    const t = setTimeout(done, 600);
+    addEventListener("popstate", done); history.go(-n);
+  });
+}
+function doneLayer(close){ const i = layers.indexOf(close); if (i < 0) return; layers.splice(i, 1); layerBack = goBack(1); }
+addEventListener("popstate", () => { if (skipPop) return; const c = layers.pop(); if (c) c(); });
+// Link aus einem offenen Fenster: zuerst aufräumen, dann wechseln
+async function go(href){
+  const open = layers.splice(0);
+  if (open.length) { await goBack(open.length); open.forEach(c => c()); }
+  if (location.hash === href) navigate(); else location.hash = href;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#/"]'); if (!a || !layers.length || e.ctrlKey || e.metaKey) return;
+  e.preventDefault(); go(a.getAttribute("href"));
+});
+
 /* ---------- Dialog ---------- */
-function openDlg(html, bind){
-  const d = $("#dlg"); $("#dlgBody").innerHTML = html;
-  d.showModal();
-  sp(d, [{ opacity:0, transform:"translateY(40px) scale(.9)" }, { opacity:1, transform:"none" }]);
-  d.querySelectorAll("[data-close]").forEach(b => b.onclick = () => d.close());
+let dlgFrom = null;
+/* Bewegung zwischen Ausgangs-Element und grosser Ansicht */
+function growFrame(el, rect){
+  const r = el.getBoundingClientRect();
+  return { opacity:.2, transform:`translate(${rect.left + rect.width / 2 - r.left - r.width / 2}px,${rect.top + rect.height / 2 - r.top - r.height / 2}px) scale(${rect.width / r.width},${rect.height / r.height})` };
+}
+function openDlg(html, bind, from){
+  const d = $("#dlg"), wasOpen = d.open; $("#dlgBody").innerHTML = html; dlgFrom = from || null;
+  if (!wasOpen) { d.showModal(); openLayer(closeDlg); }
+  sp(d, [from ? growFrame(d, from.getBoundingClientRect()) : { opacity:0, transform:"translateY(12px) scale(.98)" }, { opacity:1, transform:"none" }]);
+  d.querySelectorAll("[data-close]").forEach(b => b.onclick = closeDlg);
   if (bind) bind(d);
 }
-$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") e.target.close(); });
+function closeDlg(){
+  const d = $("#dlg"); if (!d.open) return;
+  if (!SPRING || !dlgFrom?.isConnected) return d.close();
+  d.animate([{ opacity:1, transform:"none" }, growFrame(d, dlgFrom.getBoundingClientRect())], { duration:180, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards" });
+  setTimeout(() => { d.close(); d.getAnimations().forEach(a => a.cancel()); }, 170);
+}
+$("#dlg").addEventListener("close", () => doneLayer(closeDlg));
+$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") closeDlg(); });
 function ask(title, text, ok = "OK", danger = false){
   return new Promise(res => {
     let val = false;
     openDlg(`<h2>${esc(title)}</h2><div class="muted">${text}</div>
       <div class="dbtns"><button class="btn ghost" data-close>Abbrechen</button><button class="btn ${danger ? "danger" : "acc"}" id="dlgOk">${esc(ok)}</button></div>`,
-      d => { $("#dlgOk").onclick = () => { val = true; d.close(); }; d.addEventListener("close", () => res(val), { once:true }); });
+      d => { $("#dlgOk").onclick = () => { val = true; d.close(); }; d.addEventListener("close", () => layerBack.then(() => res(val)), { once:true }); });
   });
 }
 
@@ -525,7 +628,8 @@ const NAV = [
   { group:"Freizeit", items:[
     { id:"ferien", label:"Ferien", icon:"plane", children:[
       { id:"ferien/uebersicht", label:"Übersicht" },
-      { id:"ferien/app", label:"Ferien-App" } ] } ] },
+      { id:"ferien/app", label:"Ferien-App" } ] },
+    { id:"hochzeit", label:"Hochzeit", icon:"rings" } ] },
   { group:"System", items:[
     { id:"einstellungen", label:"Einstellungen", icon:"gear", children:[
       { id:"einstellungen/uebersicht", label:"Alle Einstellungen" },
@@ -538,7 +642,7 @@ const NAV = [
       { id:"einstellungen/app", label:"App & Installation" } ] } ] }
 ];
 const TITLES = {
-  "dashboard":["", "Übersicht"], "heizung/vergleich":["Wohnung › Heizung", "Verbrauch im Vergleich"],
+  "dashboard":["", "Übersicht"], "hochzeit":["Freizeit", "Hochzeit"], "heizung/vergleich":["Wohnung › Heizung", "Verbrauch im Vergleich"],
   "heizung/ablesung":["Wohnung › Heizung", "Ablesung erfassen"], "heizung/radiatoren":["Wohnung › Heizung", "Radiatoren & Objekt"],
   "budget/monat":["Finanzen › Budget", "Budget"], "budget/wuensche":["Finanzen › Budget", "Wünsche"],
   "ferien/uebersicht":["Freizeit › Ferien", "Ferien-Übersicht"], "ferien/app":["Freizeit › Ferien", "Ferien-App"],
@@ -551,12 +655,14 @@ const openGroups = new Set(JSON.parse(localStorage.getItem("home.nav") || '["hei
 let route = "dashboard";
 
 function renderNav(){
-  $("#nav").innerHTML = NAV.map(g => `${g.group ? `<div class="grp">${g.group}</div>` : ""}` + g.items.map(it => {
-    if (!it.children) return `<a class="nl ${route === it.id ? "on" : ""}" href="#/${it.id}">${icon(it.icon)}<span>${it.label}</span></a>`;
+  // inbar: steht am Handy schon in der Leiste unten und fehlt darum unter «Mehr»
+  const inbar = it => MBAR.some(m => m[0] === it.id) ? "inbar" : "";
+  $("#nav").innerHTML = NAV.map(g => `${g.group ? `<div class="grp ${g.items.every(inbar) ? "inbar" : ""}">${g.group}</div>` : ""}` + g.items.map(it => {
+    if (!it.children) return `<a class="nl ${inbar(it)} ${route === it.id ? "on" : ""}" href="#/${it.id}">${icon(it.icon)}<span>${it.label}</span></a>`;
     const open = openGroups.has(it.id), active = route.startsWith(it.id + "/");
-    return `<button class="nl ${open ? "open" : ""} ${active && !open ? "on" : ""}" data-grp="${it.id}">${icon(it.icon)}<span>${it.label}</span>${icon("chev", "i chev")}</button>
-      <div class="sub ${open ? "open" : ""}" data-sub="${it.id}"><div>${it.children.map(c =>
-        `<a class="nl ${route === c.id ? "on" : ""}" href="#/${c.id}"><span>${c.label}</span></a>`).join("")}</div></div>`;
+    return `<button class="nl ${inbar(it)} ${open ? "open" : ""} ${active && !open ? "on" : ""}" data-grp="${it.id}">${icon(it.icon)}<span>${it.label}</span>${icon("chev", "i chev")}</button>
+      <div class="sub ${inbar(it)} ${open ? "open" : ""}" data-sub="${it.id}">${it.children.map(c =>
+        `<a class="nl ${route === c.id ? "on" : ""}" href="#/${c.id}"><span>${c.label}</span></a>`).join("")}</div>`;
   }).join("")).join("");
   $$("[data-grp]").forEach(b => b.onclick = () => {
     const id = b.dataset.grp, open = !openGroups.has(id);
@@ -564,10 +670,27 @@ function renderNav(){
     localStorage.setItem("home.nav", JSON.stringify([...openGroups]));
     b.classList.toggle("open", open);
     b.classList.toggle("on", !open && route.startsWith(id + "/"));
-    $(`[data-sub="${id}"]`).classList.toggle("open", open);
-    if (open && !route.startsWith(id + "/")) location.hash = "#/" + NAV.flatMap(g => g.items).find(x => x.id === id).children[0].id;
+    const sub = $(`[data-sub="${id}"]`); sub.classList.toggle("open", open);
+    if (open) sp(sub, [{ opacity:0, transform:"translateY(-6px)" }, { opacity:1, transform:"none" }]);
+    if (open && !route.startsWith(id + "/")) go("#/" + NAV.flatMap(g => g.items).find(x => x.id === id).children[0].id);
   });
 }
+/* Handy: Leiste unten und Unterseiten als Reiter oben */
+const MBAR = [["dashboard", "grid", "Übersicht"], ["heizung", "flame", "Heizung"], ["budget", "wallet", "Budget"], ["ferien", "plane", "Ferien"]];
+function renderMobile(){
+  const bar = $("#mbar"), grp = route.split("/")[0], inBar = MBAR.some(m => m[0] === grp);
+  if (!bar.firstChild) {
+    bar.innerHTML = MBAR.map(([id, ic, l]) => `<a href="#/${id}" data-m="${id}">${icon(ic)}<span>${l}</span></a>`).join("")
+      + `<button class="more" data-m="mehr" aria-expanded="false">${icon("menu")}<span>Mehr</span></button>`;
+    bar.querySelector(".more").onclick = () => document.body.classList.contains("nav-open") ? closeNav() : openNav();
+  }
+  bar.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === (inBar ? grp : "mehr")));
+  moveThumb(bar);
+  const it = NAV.flatMap(g => g.items).find(x => x.id === grp);
+  $("#subtabs").innerHTML = it?.children && grp !== "einstellungen" ? it.children.map(c => `<a href="#/${c.id}" class="${c.id === route ? "on" : ""}">${c.label}</a>`).join("") : "";
+}
+function openNav(){ document.body.classList.add("nav-open"); $("#mbar .more").setAttribute("aria-expanded", "true"); openLayer(closeNav); }
+function closeNav(){ document.body.classList.remove("nav-open"); $("#mbar .more").setAttribute("aria-expanded", "false"); doneLayer(closeNav); }
 function navigate(){
   let r = location.hash.replace(/^#\/?/, "") || "dashboard";
   if (r === "heizung") r = "heizung/vergleich";
@@ -578,19 +701,19 @@ function navigate(){
   route = r;
   const grp = r.split("/")[0];
   if (r.includes("/") && !openGroups.has(grp)) { openGroups.add(grp); localStorage.setItem("home.nav", JSON.stringify([...openGroups])); }
-  document.body.classList.remove("nav-open");
-  renderNav(); render(true);
+  renderNav(); renderMobile(); render(true);
   $("#main").scrollTo({ top:0 });
 }
 window.addEventListener("hashchange", navigate);
-$("#menuBtn").onclick = () => document.body.classList.add("nav-open");
-$("#scrim").onclick = () => document.body.classList.remove("nav-open");
+$("#scrim").onclick = closeNav;
 
 /* ---------- Rendern ---------- */
 const VIEWS = {};
 function render(animate){
   const [crumb, title] = TITLES[route];
-  $("#crumb").textContent = crumb; $("#title").textContent = route === "dashboard" ? greeting() : title;
+  const home = route === "dashboard";
+  $("#crumb").textContent = home ? greeting() : crumb;
+  $("#title").textContent = home ? new Date().toLocaleDateString("de-CH", { weekday:"long", day:"numeric", month:"long", year:"numeric" }) : title;
   $("#topActs").innerHTML = "";
   const isFerien = route === "ferien/app";
   $("#ferienHost").classList.toggle("show", isFerien);
@@ -600,7 +723,7 @@ function render(animate){
   bindView[route.replace("/", "_")]?.(v);
   v.querySelectorAll("[data-connect]").forEach(b => b.onclick = () => connectSrc(b.dataset.connect));
   if (animate) afterRender(v); else { v.querySelectorAll("[data-count]").forEach(el => el.textContent = num(+el.dataset.count, +(el.dataset.dec || 0)));
-    v.querySelectorAll(".anim").forEach(el => el.classList.add("go")); v.querySelectorAll("circle[data-da]").forEach(c => c.style.strokeDasharray = c.dataset.da);
+    v.querySelectorAll(".anim").forEach(el => el.classList.add("go")); 
     requestAnimationFrame(() => v.querySelectorAll(".seg").forEach(moveThumb)); }
   renderFoot();
 }
@@ -618,6 +741,15 @@ function bindSeg(root, name, fn){
     seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); moveThumb(seg); fn(b.dataset.v);
   });
 }
+/* Anteile: ein gestapelter Balken in Abstufungen der Akzentfarbe, dazu die Liste. list = [{ l, v, txt }] */
+function shareBar(list){
+  const step = Math.min(26, 84 / Math.max(1, list.length - 1)), col = i => `color-mix(in srgb,var(--acc) ${Math.round(100 - i * step)}%,var(--line2))`;
+  return `<div class="share" aria-hidden="true">${list.map((x, i) => `<i style="flex:${x.v};background:${col(i)}"></i>`).join("")}</div>
+    <div class="leg">${list.map((x, i) => `<div><i style="background:${col(i)}"></i><span>${esc(x.l)}</span><b>${x.txt}</b></div>`).join("")}</div>`;
+}
+/* Platzhalter, solange Daten laden */
+const skRows = n => Array.from({ length:n }, (_, i) => `<div style="display:grid;gap:8px;padding:12px 0"><div class="sk" style="width:${62 - i * 9}%"></div><div class="sk" style="width:${38 - i * 5}%;height:10px"></div></div>`).join("");
+const skPage = label => `<div role="status" aria-label="${label} wird geladen"><div class="strip">${`<div class="card kpi"><div class="sk" style="width:50%"></div><div class="sk" style="width:75%;height:28px;margin-top:12px"></div></div>`.repeat(4)}</div><div class="card mt">${skRows(4)}</div></div>`;
 
 /* =====================================================================
    HEIZUNG
@@ -671,41 +803,39 @@ VIEWS.heizung_vergleich = () => {
     if (r.a == null || r.b == null) return `<span class="chip flat">neu</span>`;
     const d = r.a - r.b, rel = r.b ? d / r.b : null;
     const cls = Math.abs(d) < (dec ? .05 : .5) ? "flat" : d > 0 ? "up" : "down";
-    return `<span class="chip ${cls}">${d > 0 ? "▲ +" : d < 0 ? "▼ " : ""}${num(d, dec)}${rel != null && cls !== "flat" ? " · " + pct(rel) : ""}</span>`;
+    return `<span class="chip ${cls}">${d > 0 ? "+" : ""}${num(d, dec)}${rel != null && cls !== "flat" ? ` (${pct(rel)})` : ""}</span>`;
   };
-  const colors = G.map((g, i) => PAL[i % PAL.length]);
-  const C = 2 * Math.PI * 70; let acc = 0;
-  const share = G.map((g, i) => ({ g, v:wert(cur, g, "absolut") || 0, c:colors[i] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const share = G.map(g => ({ l:g.raum || g.nr, v:wert(cur, g, "absolut") || 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
   const sTot = share.reduce((s, x) => s + x.v, 0) || 1;
+  share.forEach(x => x.txt = num(x.v / sTot * 100) + " %");
   const maxT = Math.max(1, ...P.map(p => total(p, modus)));
 
   return `
-  <div class="row in" style="justify-content:space-between;margin-bottom:14px">
+  <div class="row in" style="justify-content:space-between;margin-bottom:16px">
     <div class="pchips">${P.map(p => `<button class="pchip ${p.id === cur.id ? "on" : ""}" data-p="${p.id}">${esc(p.name)}<small>${fmtDate(p.von)} – ${fmtDate(p.bis)}</small></button>`).join("")}</div>
     ${segHTML("modus", [["absolut", "Absolut"], ["monat", "Pro Monat"]], modus)}
   </div>
-  <div class="grid g4">
-    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("flame")}</span>Verbrauch ${esc(cur.name)}</div>
+  <div class="strip">
+    <div class="card kpi in"><div class="lbl">Verbrauch ${esc(cur.name)}</div>
       <div class="val"><span data-count="${tCur}" data-dec="${dec}">0</span><small>${esc(unit)}</small></div>
-      <div class="foot">${tage(cur)} Tage · ${G.length} Radiatoren</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("cal")}</span>${prev ? "Vorperiode " + esc(prev.name) : "Vorperiode"}</div>
+      <div class="foot">${tage(cur)} Tage, ${G.length} Radiatoren</div></div>
+    <div class="card kpi in"><div class="lbl">${prev ? "Vorperiode " + esc(prev.name) : "Vorperiode"}</div>
       <div class="val">${prev ? `<span data-count="${tPrev}" data-dec="${dec}">0</span><small>${esc(unit)}</small>` : "–"}</div>
       <div class="foot">${prev ? tage(prev) + " Tage" : "Vergleich ab der nächsten Ablesung"}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("chart")}</span>Veränderung</div>
-      <div class="val">${chg == null ? "–" : `<span class="${chg > 0 ? "" : ""}" style="color:${chg > 0 ? "var(--up)" : "var(--down)"}">${pct(chg)}</span>`}</div>
+    <div class="card kpi in"><div class="lbl">Veränderung</div>
+      <div class="val">${chg == null ? "–" : `<span class="${chg > 0 ? "bad-t" : "good-t"}">${pct(chg)}</span>`}</div>
       <div class="foot">${chg == null ? "Noch kein Vorjahr" : chg > 0 ? "mehr als in der Vorperiode" : "weniger als in der Vorperiode"}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("rad")}</span>Grösster Verbraucher</div>
-      <div class="val" style="font-size:1.45rem">${esc(top.g.raum || top.g.nr)}</div>
-      <div class="foot">${num(top.a, dec)} ${esc(unit)} · ${tCur ? num((top.a || 0) / tCur * 100) : 0} % vom Total</div></div>
+    <div class="card kpi in"><div class="lbl">Grösster Verbraucher</div>
+      <div class="val md">${esc(top.g.raum || top.g.nr)}</div>
+      <div class="foot">${num(top.a, dec)} ${esc(unit)}, ${tCur ? num((top.a || 0) / tCur * 100) : 0} % vom Total</div></div>
   </div>
-  ${teil.length ? `<div class="card in mt" style="padding:12px 16px;display:flex;gap:10px;align-items:center"><span class="chip info">Hinweis</span>
-    <span class="hint">${teil.map(p => esc(p.name)).join(", ")} ${teil.length > 1 ? "sind Teilperioden" : "ist eine Teilperiode"} (${teil.map(p => tage(p) + " Tage").join(", ")}).
-    ${modus === "absolut" ? "Für einen fairen Vergleich oben «Pro Monat» wählen – Winter zählt aber stärker als Sommer." : "Werte sind auf einen Durchschnittsmonat umgerechnet."}</span></div>` : ""}
+  ${teil.length ? `<p class="hint in" style="margin:12px 4px 0">${teil.map(p => esc(p.name)).join(", ")} ${teil.length > 1 ? "sind Teilperioden" : "ist eine Teilperiode"} (${teil.map(p => tage(p) + " Tage").join(", ")}).
+    ${modus === "absolut" ? "Für einen fairen Vergleich oben «Pro Monat» wählen. Winter zählt aber stärker als Sommer." : "Werte sind auf einen Durchschnittsmonat umgerechnet."}</p>` : ""}
   <div class="grid g21 mt">
     <div class="card in">
-      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>${icon("rad")}Pro Radiator</h3>
-        <div class="legend"><span><i style="background:linear-gradient(90deg,var(--warm1),var(--warm2))"></i>${esc(cur.name)}</span>${prev ? `<span><i style="background:var(--line2)"></i>${esc(prev.name)}</span>` : ""}</div></div>
-      <div class="anim">${rows.map((r, i) => `
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>Pro Radiator</h3>
+        <div class="legend"><span><i style="background:var(--acc)"></i>${esc(cur.name)}</span>${prev ? `<span><i style="background:var(--line2)"></i>${esc(prev.name)}</span>` : ""}</div></div>
+      <div class="anim rib focus">${rows.map((r, i) => `
         <div class="hrow" data-g="${r.g.id}">
           <div class="hname"><b>${esc(r.g.raum || "Ohne Raum")}</b><small>${esc(r.g.nr)}</small></div>
           <div class="hbars">
@@ -714,47 +844,44 @@ VIEWS.heizung_vergleich = () => {
           </div>
           <div class="hdelta">${delta(r)}</div>
         </div>`).join("")}</div>
-      <div class="hint" style="margin-top:8px">Tipp: Auf einen Radiator klicken für den ganzen Verlauf.</div>
+      <div class="hint" style="margin-top:8px">Radiator antippen, um den ganzen Verlauf zu sehen</div>
     </div>
     <div class="grid" style="align-content:start">
       <div class="card in"><h3>Anteil ${esc(cur.name)}</h3>
-        <div class="donut"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" stroke="var(--line)"/>
-          ${share.map((x, i) => { const len = x.v / sTot * C, off = acc; acc += len;
-            return `<circle cx="90" cy="90" r="70" stroke="${x.c}" style="--k:${i};stroke-dasharray:0 ${C};stroke-dashoffset:${-off}" data-da="${Math.max(0, len - 2)} ${C}"/>`; }).join("")}
-        </svg><div class="c"><b data-count="${sTot}">0</b><span>${esc(einheit())}</span></div></div>
-        <div class="leg">${share.map(x => `<div><i style="background:${x.c}"></i><span>${esc(x.g.raum || x.g.nr)}</span><b>${num(x.v / sTot * 100)} %</b></div>`).join("")}</div>
+        ${shareBar(share)}
       </div>
       ${prev ? `<div class="card in"><h3>Auffällig</h3>
         <div class="leg" style="margin-top:8px">
-          ${mehr && mehr.d > 0 ? `<div><span class="chip up">▲ mehr</span><span>${esc(mehr.g.raum)}</span><b>+${num(mehr.d, dec)}</b></div>` : ""}
-          ${weniger && weniger.d < 0 ? `<div><span class="chip down">▼ weniger</span><span>${esc(weniger.g.raum)}</span><b>${num(weniger.d, dec)}</b></div>` : ""}
+          ${mehr && mehr.d > 0 ? `<div><span class="chip up">mehr</span><span>${esc(mehr.g.raum)}</span><b>+${num(mehr.d, dec)}</b></div>` : ""}
+          ${weniger && weniger.d < 0 ? `<div><span class="chip down">weniger</span><span>${esc(weniger.g.raum)}</span><b>${num(weniger.d, dec)}</b></div>` : ""}
           ${!(mehr && mehr.d > 0) && !(weniger && weniger.d < 0) ? `<div class="hint">Keine Veränderungen.</div>` : ""}
         </div></div>` : ""}
     </div>
   </div>
-  <div class="card in mt"><h3>${icon("chart")}Verlauf Total</h3><div class="hint">${esc(unit)} pro Ablesung</div>
-    <div class="cols anim">${P.map((p, i) => { const t = total(p, modus);
-      return `<div class="col ${p.id === cur.id ? "last" : ""}"><b>${num(t, dec)}</b><i style="--h:${Math.max(4, t / maxT * 120)}px;--k:${i}"></i><span>${esc(p.name)}</span></div>`; }).join("")}</div>
+  <div class="card in mt"><h3>Verlauf Total</h3><div class="hint">${esc(unit)} pro Ablesung</div>
+    <div class="cols anim focus">${P.map((p, i) => { const t = total(p, modus);
+      return `<div class="col ${p.id === cur.id ? "last" : ""}"><b>${num(t, dec)}</b><i style="--h:${Math.max(4, t / maxT * 136)}px;--k:${i}"></i><span>${esc(p.name)}</span></div>`; }).join("")}</div>
   </div>`;
 };
 bindView.heizung_vergleich = v => {
   v.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { hz.sel = b.dataset.p; render(true); });
-  bindSeg(v, "modus", m => { S.settings.heizModus = m; save(true); setTimeout(() => render(true), 120); });
-  v.querySelectorAll(".hrow").forEach(r => r.onclick = () => radiatorDetail(r.dataset.g));
+  bindSeg(v, "modus", m => { S.settings.heizModus = m; save(true); setTimeout(() => render(true), 220); });
+  v.querySelectorAll(".hrow").forEach(r => { r.tabIndex = 0; r.setAttribute("role", "button");
+    r.onclick = () => radiatorDetail(r.dataset.g, r); r.onkeydown = e => { if (e.key === "Enter") radiatorDetail(r.dataset.g, r); }; });
   $("#topActs").innerHTML = `<a class="btn acc" href="#/heizung/ablesung">${icon("plus")}Neue Ablesung</a>`;
   $("#topActs a").onclick = () => { hz.edit = "neu"; hz.draft = null; };
 };
-function radiatorDetail(id){
+function radiatorDetail(id, from){
   const g = H().geraete.find(x => x.id === id); if (!g) return;
   const P = perioden(), vals = P.map(p => ({ p, v:verbrauch(p, g), w:p.werte?.[g.id] || {} }));
   const max = Math.max(1, ...vals.map(x => x.v || 0));
-  openDlg(`<h2>${esc(g.raum || "Radiator")}</h2><div class="muted">Gerät ${esc(g.nr)} · ${esc(g.typ || "")}</div>
-    <table class="tbl"><thead><tr><th>Periode</th><th class="num">Start</th><th class="num">Ende</th><th class="num">Verbrauch</th><th style="width:35%"></th></tr></thead><tbody>
-    ${vals.map((x, i) => `<tr><td><b>${esc(x.p.name)}</b><div class="muted" style="font-size:.76rem">${tage(x.p)} Tage</div></td>
+  openDlg(`<h2>${esc(g.raum || "Radiator")}</h2><div class="muted">Gerät ${esc(g.nr)}, ${esc(g.typ || "")}</div>
+    <table class="tbl rib"><thead><tr><th>Periode</th><th class="num">Start</th><th class="num">Ende</th><th class="num">Verbrauch</th><th style="width:35%"></th></tr></thead><tbody>
+    ${vals.map((x, i) => `<tr><td><b>${esc(x.p.name)}</b><div class="muted" style="font-size:var(--t1)">${tage(x.p)} Tage</div></td>
       <td class="num">${num(x.w.start)}</td><td class="num">${num(x.w.ende)}</td><td class="num"><b>${num(x.v)}</b></td>
-      <td><div class="hb cur anim" style="height:12px"><i style="--w:${(x.v || 0) / max};--k:${i}"></i></div></td></tr>`).join("")}
+      <td><div class="hb cur anim"><i style="--w:${(x.v || 0) / max};--k:${i}"></i></div></td></tr>`).join("")}
     </tbody></table>
-    <div class="dbtns"><button class="btn ghost" data-close>Schliessen</button></div>`, d => afterRender(d));
+    <div class="dbtns"><button class="btn ghost" data-close>Schliessen</button></div>`, d => afterRender(d), from);
 }
 
 /* ---------- Ablesung ---------- */
@@ -778,9 +905,9 @@ VIEWS.heizung_ablesung = () => {
   }
   const d = hz.draft, o = H().objekt;
   return `
-  <div class="row in" style="margin-bottom:14px">
+  <div class="row in" style="margin-bottom:16px">
     <div class="pchips">${P.map(p => `<button class="pchip ${p.id === d.id ? "on" : ""}" data-p="${p.id}">${esc(p.name)}</button>`).join("")}
-      <button class="pchip ${!d.id ? "on" : ""}" data-p="neu">＋ Neue Ablesung</button></div>
+      <button class="pchip ${!d.id ? "on" : ""}" data-p="neu">Neue Ablesung</button></div>
   </div>
   <div class="card in">
     <div class="grid g4" style="align-items:end">
@@ -791,13 +918,13 @@ VIEWS.heizung_ablesung = () => {
     </div>
   </div>
   <div class="card in mt">
-    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>${icon("list")}Ablesequittung · Wärme HKV</h3>
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Ablesequittung, Wärme HKV</h3>
       <div class="row">${P.length && !d.id ? `<button class="btn sm ghost" id="takeOver">${icon("copy")}Start = letzter Endstand</button>` : ""}
       <button class="btn sm ghost" id="zeroStart">Zähler zurückgesetzt (Start 0)</button></div></div>
     <div class="scroll-x"><table class="tbl">
       <thead><tr><th>Gerätenr.</th><th>Raum</th><th class="num">Stand ${fmtDate(d.von)}</th><th class="num">Stand ${fmtDate(d.bis)}</th><th class="num">Differenz</th></tr></thead>
       <tbody>${G.map(g => { const w = d.werte[g.id] || { start:"", ende:"" };
-        return `<tr><td class="muted">${esc(g.nr)}</td><td><b>${esc(g.raum)}</b><div class="muted" style="font-size:.74rem">${esc(g.typ || "")}</div></td>
+        return `<tr><td class="muted">${esc(g.nr)}</td><td><b>${esc(g.raum)}</b><div class="muted" style="font-size:var(--t1)">${esc(g.typ || "")}</div></td>
           <td><input inputmode="numeric" type="number" step="1" min="0" data-g="${g.id}" data-k="start" value="${esc(w.start)}"></td>
           <td><input inputmode="numeric" type="number" step="1" min="0" data-g="${g.id}" data-k="ende" value="${esc(w.ende)}"></td>
           <td class="diff" data-diff="${g.id}"></td></tr>`; }).join("")}</tbody>
@@ -845,8 +972,8 @@ bindView.heizung_ablesung = v => {
     if (d.id) list[list.findIndex(p => p.id === d.id)] = JSON.parse(JSON.stringify(d));
     else { d.id = uid(); list.push(JSON.parse(JSON.stringify(d))); }
     save(); hz.edit = d.id; hz.sel = d.id;
-    sp(e.currentTarget, [{ transform:"scale(.85)" }, { transform:"none" }]);
-    toast(`Ablesung ${d.name} gespeichert ✓`); render(false);
+
+    toast(`Ablesung ${d.name} gespeichert`); render(false);
   };
   const del = $("#pDel");
   if (del) del.onclick = async () => {
@@ -860,7 +987,7 @@ bindView.heizung_ablesung = v => {
 VIEWS.heizung_radiatoren = () => {
   const o = H().objekt, G = H().geraete;
   return `
-  <div class="card in"><h3>${icon("shield")}Objekt</h3><div class="hint">Angaben aus der Ablesequittung (bleiben nur auf diesem Gerät und im Backup).</div>
+  <div class="card in"><h3>Objekt</h3><div class="hint">Angaben aus der Ablesequittung. Sie liegen in deiner Cloud und im Backup, nicht auf GitHub.</div>
     <div class="grid g2 mt">
       <label class="f">Liegenschaft<input data-o="liegenschaft" value="${esc(o.liegenschaft)}" placeholder="Strasse, PLZ Ort"></label>
       <label class="f">Nutzeinheit<input data-o="nutzeinheit" value="${esc(o.nutzeinheit)}" placeholder="z.B. DG links"></label>
@@ -868,9 +995,9 @@ VIEWS.heizung_radiatoren = () => {
       <label class="f">Einheit der Zähler<input data-o="einheit" value="${esc(o.einheit)}" placeholder="Einheiten"></label>
     </div></div>
   <div class="card in mt">
-    <div class="row" style="justify-content:space-between"><h3>${icon("rad")}Radiatoren <span class="chip flat">${G.length}</span></h3>
+    <div class="row" style="justify-content:space-between"><h3>Radiatoren <span class="chip flat">${G.length}</span></h3>
       <button class="btn acc sm" id="gAdd">${icon("plus")}Radiator</button></div>
-    <div class="hint" style="margin-bottom:8px">Wird ein Gerät ersetzt, einfach die Nummer ändern – der Verlauf bleibt beim Raum.</div>
+    <div class="hint" style="margin-bottom:8px">Wird ein Gerät ersetzt, einfach die Nummer ändern. Der Verlauf bleibt beim Raum.</div>
     <div id="devs">${G.map((g, i) => `
       <div class="dev" data-g="${g.id}">
         <span class="n">${i + 1}</span>
@@ -926,64 +1053,82 @@ function showFerien(){
 /* =====================================================================
    ÜBERSICHT
    ===================================================================== */
+/* Was steht an: Termine nach Datum, darunter Offenes ohne Datum */
+function agenda(){
+  const t0 = isoDay(), dated = [], open = [], nr = nextReading();
+  if (H().geraete.length) dated.push({ date:nr.date, t:"Radiatoren ablesen", s:"Heizung, Zählerstände erfassen", href:"#/heizung/ablesung" });
+  if (SRC.ferien.state === "ok" && SRC.ferien.ready) FER.trips.forEach(x => {
+    const end = x.end || x.start;
+    if (x.start > t0) dated.push({ date:x.start, t:x.name, s:`Ferien, ${fmtDate(x.start)} bis ${fmtDate(end)}`, href:"#/ferien/uebersicht" });
+    else if (x.start && end >= t0) dated.push({ date:t0, now:true, t:x.name, s:`Ferien, noch bis ${fmtDate(end)}`, href:"#/ferien/uebersicht" });
+  });
+  if (SRC.hochzeit.state === "ok" && SRC.hochzeit.ready) {
+    const h = hocS();
+    h.due.forEach(b => dated.push({ date:b.due, t:`${b.name} bezahlen`, s:`Hochzeit, noch ${money(b.rest)} bis ${fmtDate(b.due)}`, href:"#/hochzeit" }));
+    if (h.tasks.length) open.push({ n:h.tasks.length, t:h.tasks.length === 1 ? "Offene Hochzeitsaufgabe" : "Offene Hochzeitsaufgaben", s:h.tasks.slice(0, 3).map(x => x.title).join(", "), href:"#/hochzeit" });
+    if (h.wait) open.push({ n:h.wait, t:"Gäste ohne Antwort", s:"Eingeladen, aber noch keine Zu- oder Absage", href:"#/hochzeit" });
+  }
+  dated.sort((a, b) => a.date.localeCompare(b.date));
+  const row = (cls, n, u, x) => `<a class="ag ${cls}" href="${x.href}"><span class="n">${n}<small>${u}</small></span><span class="m"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span>${icon("chev")}</a>`;
+  return dated.slice(0, 6).map(x => {
+    const d = days(t0, x.date) - 1;
+    if (x.now) return row("soon", "jetzt", "", x);
+    return d < 0 ? row("late", -d, d === -1 ? "Tag zu spät" : "Tage zu spät", x) : d === 0 ? row("soon", "heute", "", x) : row(d <= 14 ? "soon" : "", d, d === 1 ? "Tag" : "Tage", x);
+  }).join("") + open.map(x => row("", x.n, "offen", x)).join("");
+}
 VIEWS.dashboard = () => {
   const P = perioden(), G = H().geraete, last = P[P.length - 1], prev = P[P.length - 2];
-  const nr = nextReading();
   const t = last ? total(last, "absolut") : 0, tm = last ? total(last, "monat") : 0, pm = prev ? total(prev, "monat") : null;
   const chg = pm ? (tm - pm) / pm : null;
   const top = last ? G.map(g => ({ g, v:verbrauch(last, g) || 0 })).sort((a, b) => b.v - a.v).slice(0, 4) : [];
   const mx = Math.max(1, ...top.map(x => x.v));
-  const bk = backupState();
-  const today = new Date().toLocaleDateString("de-CH", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
-  const A = 'style="text-decoration:none;color:inherit"';
-  // Budget
-  let budTile = `<div class="val" style="font-size:1.2rem">Nicht verbunden</div><div class="foot">Tippen zum Verbinden</div>`, wishTile = budTile;
-  if (SRC.budget.state === "ok" && SRC.budget.ready) {
-    const BS = budS(), k = nowKey() + 1, c = bCalc(BS, bMonth(BS, k)), Pp = c.H;
-    budTile = `<div class="val"><span data-count="${Math.round(Pp.spar)}">0</span><small>CHF Sparen</small></div>
-      <div class="foot">${bLabel(k)} · Sparquote ${Pp.ein ? num(Pp.spar / Pp.ein * 100, 1) : 0} %</div>`;
-    const open = BS.wishes.filter(w => w.status !== "gekauft");
-    wishTile = `<div class="val"><span data-count="${open.length}">0</span><small>offen</small></div>
-      <div class="foot">zusammen CHF ${num(open.reduce((s, w) => s + (+w.preis || 0), 0))}</div>`;
-  }
-  // Ferien
-  let ferTile = `<div class="val" style="font-size:1.2rem">Nicht verbunden</div><div class="foot">Tippen zum Verbinden</div>`, ferName = "Ferien";
-  if (SRC.ferien.state === "ok" && SRC.ferien.ready) {
+  const bk = backupState(), c0 = cloudState();
+  // Kachel einer verbundenen App: Inhalt, Platzhalter oder Hinweis zum Verbinden
+  const tile = (n, fn) => { const s = SRC[n]; if (s.state === "ok" && s.ready) return fn();
+    if (s.state === "ok" || s.state === "laden") return `<div class="sk" style="width:60%;height:28px;margin-top:8px"></div><div class="sk" style="width:80%;margin-top:12px"></div>`;
+    return `<div class="val md">Nicht verbunden</div><div class="foot">Öffnen und verbinden</div>`; };
+  const budget = tile("budget", () => {
+    const BS = budS(), k = nowKey() + 1, p = bCalc(BS, bMonth(BS, k)).H, f = (l, v, cls = "") => `<div><div class="lbl">${l}</div><div class="val ${cls}"><span data-count="${Math.round(v)}">0</span></div></div>`;
+    return `<div class="trio">${f("Sparen", p.spar, p.spar < 0 ? "bad-t" : "")}${f("Einnahmen", p.ein)}${f("Ausgaben", p.ausg)}</div>
+      <div class="foot">CHF im ${bLabel(k)}, Sparquote ${p.ein ? num(p.spar / p.ein * 100, 1) : 0} %</div>`;
+  });
+  const wishes = tile("budget", () => { const o = budS().wishes.filter(w => w.status !== "gekauft");
+    return `<div class="val"><span data-count="${o.length}">0</span><small>offen</small></div><div class="foot">zusammen CHF ${num(o.reduce((s, w) => s + (+w.preis || 0), 0))}</div>`; });
+  const trip = tile("ferien", () => {
     const t0 = isoDay(), list = [...FER.trips].sort((a, b) => (a.start || "").localeCompare(b.start || ""));
-    const tr = list.find(x => x.start <= t0 && (x.end || x.start) >= t0) || list.find(x => x.start > t0) || list[list.length - 1];
-    if (tr) {
-      ferName = (tr.emoji || "🌴") + " " + tr.name;
-      const run = tr.start <= t0 && (tr.end || tr.start) >= t0, fut = tr.start > t0;
-      ferTile = `<div class="val" style="font-size:1.45rem">${money(tr.total || 0, tr.currency)}</div>
-        <div class="foot">${fut ? `startet in ${days(t0, tr.start) - 1} Tagen` : run ? "läuft gerade" : "letzte Reise"}${+tr.budget ? ` · Budget ${money(+tr.budget, tr.currency)}` : ""}</div>`;
-    } else ferTile = `<div class="val" style="font-size:1.2rem">Keine Reisen</div><div class="foot">In der Ferien-App anlegen</div>`;
-  }
+    const x = list.find(x => x.start <= t0 && (x.end || x.start) >= t0) || list.find(x => x.start > t0) || list[list.length - 1];
+    if (!x) return `<div class="val md">Keine Reisen</div><div class="foot">In der Ferien-App anlegen</div>`;
+    return `<div class="val">${money(x.total || 0, x.currency)}</div><div class="foot">${esc(x.name)}${+x.budget ? `, Budget ${money(+x.budget, x.currency)}` : ""}</div>`;
+  });
+  const wed = tile("hochzeit", () => { const h = hocS();
+    return `<div class="val"><span data-count="${h.yes}">0</span><small>von ${num(h.all)} zugesagt</small></div><div class="foot">${h.open} offen, ${h.no} abgesagt</div>`; });
+  const wait = Object.values(SRC).some(s => s.state === "laden" || (s.state === "ok" && !s.ready));
+  const ag = agenda();
   return `
-  <div class="hint in" style="margin:-10px 0 16px">${today}</div>
-  <div class="grid g4">
-    <a class="card kpi in" href="#/budget/monat" ${A}><div class="lbl"><span class="ico">${icon("wallet")}</span>Budget</div>${budTile}</a>
-    <a class="card kpi in" href="#/budget/wuensche" ${A}><div class="lbl"><span class="ico">${icon("gift")}</span>Wünsche</div>${wishTile}</a>
-    <a class="card kpi in" href="#/ferien/uebersicht" ${A}><div class="lbl"><span class="ico">${icon("plane")}</span>${esc(ferName)}</div>${ferTile}</a>
-    <a class="card kpi in" href="#/heizung/vergleich" ${A}>
-      <div class="lbl"><span class="ico warm">${icon("flame")}</span>Heizung ${last ? esc(last.name) : ""}</div>
-      <div class="val">${last ? `<span data-count="${t}">0</span><small>${esc(einheit())}</small>` : "–"}</div>
-      <div class="foot">${chg == null ? (last ? "Vergleich ab nächster Ablesung" : "Noch keine Ablesung") : `<span class="chip ${chg > 0 ? "up" : "down"}">${pct(chg)}</span> pro Monat ggü. ${esc(prev.name)}`}</div></a>
-  </div>
-  <div class="grid g21 mt">
-    <div class="card in"><div class="row" style="justify-content:space-between"><h3>${icon("rad")}Wo am meisten geheizt wird</h3><a class="btn sm ghost" href="#/heizung/vergleich">Alle ansehen</a></div>
-      ${top.length ? `<div class="anim" style="margin-top:6px">${top.map((x, i) => `<div class="hrow" onclick="location.hash='#/heizung/vergleich'">
-        <div class="hname"><b>${esc(x.g.raum)}</b><small>${esc(x.g.nr)}</small></div>
-        <div class="hbars"><div class="hb cur"><i style="--w:${x.v / mx};--k:${i}"></i><span>${num(x.v)}</span></div></div>
-        <div class="hdelta"><span class="chip info">${t ? num(x.v / t * 100) : 0} %</span></div></div>`).join("")}</div>`
-        : `<div class="empty">Noch keine Daten. <a href="#/einstellungen/backup">Sicherung laden</a> oder <a href="#/heizung/radiatoren">Radiatoren erfassen</a>.</div>`}
-    </div>
-    <div class="card in"><h3>${icon("list")}Status</h3>
-      <div class="leg" style="margin-top:12px;gap:12px">
-        <div><span class="ico">${icon("cal")}</span><span>Nächste Ablesung<br><small class="muted">${fmtDate(nr.date)}</small></span><b>${nr.inDays <= 0 ? "heute" : nr.inDays + " Tage"}</b></div>
-        <div><span class="ico">${icon("shield")}</span><span>Backup<br><small class="muted">${fmtDT(M.lastBackup)}</small></span><span class="dot ${bk.cls}"></span></div>
-        <div><span class="ico">${icon("db")}</span><span>Cloud<br><small class="muted">${cloudState().short}</small></span><span class="dot ${cloudState().cls}"></span></div>
-        ${Object.entries(SRC).map(([n, s]) => `<div><span class="ico">${icon(s.icon)}</span><span>${s.label}<br><small class="muted">${s.state === "ok" ? "verbunden · nur lesen" : "nicht verbunden"}</small></span><span class="dot ${s.state === "ok" ? "ok" : "bad"}"></span></div>`).join("")}
+  <div class="dash">
+    <div class="card in"><h3>Was steht an</h3>
+      ${ag}${wait ? skRows(1) : ""}${!ag && !wait ? `<p class="hint">Nichts geplant. Sobald Radiatoren erfasst oder Apps verbunden sind, stehen hier die nächsten Termine.</p>
+        <div class="row"><a class="btn" href="#/heizung/radiatoren">Radiatoren erfassen</a><a class="btn" href="#/einstellungen/apps">Apps verbinden</a></div>` : ""}</div>
+    <div class="card in stat"><h3>Status</h3>
+      <div class="leg" style="margin-top:12px;gap:16px">
+        <div><span>Backup<br><span class="muted">${fmtDT(M.lastBackup)}</span></span><span class="dot ${bk.cls}"></span></div>
+        <div><span>Cloud<br><span class="muted">${c0.short}</span></span><span class="dot ${c0.cls}"></span></div>
+        ${Object.values(SRC).map(s => `<div><span>${s.label}<br><span class="muted">${s.state === "ok" ? "verbunden, nur lesen" : s.state === "laden" ? "wird geladen" : "nicht verbunden"}</span></span><span class="dot ${s.state === "ok" ? "ok" : ""}"></span></div>`).join("")}
       </div></div>
+  <div class="nums">
+    <a class="card kpi wide in" href="#/budget/monat"><h3>Budget</h3>${budget}</a>
+    <a class="card kpi in" href="#/hochzeit"><h3>Hochzeit</h3>${wed}</a>
+    <a class="card kpi in" href="#/heizung/vergleich"><h3>Heizung ${last ? esc(last.name) : ""}</h3>
+      <div class="val">${last ? `<span data-count="${t}">0</span><small>${esc(einheit())}</small>` : "–"}</div>
+      <div class="foot">${chg == null ? (last ? "Vergleich ab nächster Ablesung" : "Noch keine Ablesung") : `<span class="${chg > 0 ? "bad-t" : "good-t"}">${pct(chg)}</span> pro Monat gegenüber ${esc(prev.name)}`}</div></a>
+    <a class="card kpi in" href="#/ferien/uebersicht"><h3>Ferien</h3>${trip}</a>
+    <a class="card kpi in" href="#/budget/wuensche"><h3>Wünsche</h3>${wishes}</a>
+  </div>
+  ${top.length ? `<div class="card in full"><div class="row between"><h3>Wo am meisten geheizt wird</h3><a class="btn sm ghost" href="#/heizung/vergleich">Alle ansehen</a></div>
+    <div class="anim rib focus">${top.map((x, i) => `<div class="hrow">
+      <div class="hname"><b>${esc(x.g.raum || x.g.nr)}</b></div>
+      <div class="hbars"><div class="hb cur"><i style="--w:${x.v / mx};--k:${i}"></i><span>${num(x.v)}</span></div></div>
+      <div class="hdelta muted small">${t ? num(x.v / t * 100) : 0} %</div></div>`).join("")}</div></div>` : ""}
   </div>`;
 };
 bindView.dashboard = () => {};
@@ -991,19 +1136,18 @@ bindView.dashboard = () => {};
 /* =====================================================================
    EINSTELLUNGEN
    ===================================================================== */
-const ACCENTS = ["#3b6cf6", "#ff6a3d", "#2f9e6a", "#7c5cff", "#e0457b", "#0ea5b7", "#1c1f24"];
 /* Übersicht: jede Einstellung als eigene Kachel */
 VIEWS.einstellungen_uebersicht = () => {
   const s = S.settings, b = backupState(), c = cloudState();
   const con = Object.values(SRC).filter(x => x.state === "ok").length;
   const T = [
-    ["darstellung", "sun", "", "Darstellung", "Name, Hell/Dunkel, Akzentfarbe und Federung der Animationen.", `${{ hell:"Hell", dunkel:"Dunkel", auto:"Wie System" }[s.theme]} · Federung ${s.feder}`, ""],
+    ["darstellung", "sun", "", "Darstellung", "Namen, Hell oder Dunkel und Federung der Animationen.", `${{ hell:"Hell", dunkel:"Dunkel", auto:"Wie System" }[s.theme]}, Federung ${s.feder}`, ""],
     ["konto", "user", "", "Konto & Cloud", "Anmeldung bei Home und Synchronisation über alle Geräte.", c.short, c.cls],
-    ["apps", "link", "", "Verbundene Apps", "Budgetplaner und Ferien – Home liest deren Daten für die Übersichten.", `${con} von ${Object.keys(SRC).length} verbunden`, con === Object.keys(SRC).length ? "ok" : con ? "warn" : "bad"],
+    ["apps", "link", "", "Verbundene Apps", "Budgetplaner, Ferien und Hochzeit. Home liest deren Daten für die Übersichten.", `${con} von ${Object.keys(SRC).length} verbunden`, con ? "ok" : "warn"],
     ["heizung", "flame", "warm", "Heizung", "Standard-Ansicht im Vergleich und Einheit der Zähler.", s.heizModus === "monat" ? "Pro Monat" : "Absolut", ""],
     ["backup", "folder", "", "Backup", "Sicherung als JSON in deinen Ordner 03_Daten › JSON_Backup.", "Backup: " + b.short, b.cls],
-    ["daten", "db", "", "Daten", "Export, Import und Zurücksetzen.", `${H().geraete.length} Radiatoren · ${H().perioden.length} Ablesungen`, ""],
-    ["app", "dl", "", "App & Installation", "Auf Handy und Computer als eigene App installieren.", isStandalone() ? "Installiert ✓" : "Im Browser", isStandalone() ? "ok" : ""]
+    ["daten", "db", "", "Daten", "Export, Import und Zurücksetzen.", `${H().geraete.length} Radiatoren, ${H().perioden.length} Ablesungen`, ""],
+    ["app", "dl", "", "App & Installation", "Auf Handy und Computer als eigene App installieren.", isStandalone() ? "Installiert" : "Im Browser", isStandalone() ? "ok" : ""]
   ];
   return `<div class="tiles">${T.map(([id, ic, cls, t, d, st, dot]) => `<a class="card tile in" href="#/einstellungen/${id}">
     <span class="ico ${cls}">${icon(ic)}</span><b>${t}</b><span class="muted">${d}</span>
@@ -1011,7 +1155,7 @@ VIEWS.einstellungen_uebersicht = () => {
 };
 const backTiles = () => { $("#topActs").innerHTML = `<a class="btn ghost" href="#/einstellungen/uebersicht">${icon("left")}Alle Einstellungen</a>`; };
 VIEWS.einstellungen_heizung = () => `
-  <div class="card in"><h3>${icon("flame")}Heizung</h3>
+  <div class="card in"><h3>Heizung</h3>
     <div class="set"><div class="t"><b>Standard-Ansicht im Vergleich</b><span>Pro Monat gleicht unterschiedlich lange Perioden aus</span></div>${segHTML("hmodus", [["absolut", "Absolut"], ["monat", "Pro Monat"]], S.settings.heizModus)}</div>
     <div class="set"><div class="t"><b>Einheit der Zähler</b><span>Wie die Werte der Heizkostenverteiler heissen</span></div><input id="sEinheit" value="${esc(H().objekt.einheit)}" placeholder="Einheiten"></div>
     <div class="set"><div class="t"><b>Radiatoren & Objekt</b><span>Geräte, Räume und Angaben der Liegenschaft</span></div><a class="btn" href="#/heizung/radiatoren">${icon("rad")}Öffnen</a></div>
@@ -1022,8 +1166,8 @@ bindView.einstellungen_heizung = v => {
   $("#sEinheit").onchange = e => { H().objekt.einheit = e.target.value.trim() || "Einheiten"; save(); toast("Gespeichert"); };
 };
 VIEWS.einstellungen_app = () => `
-  <div class="card in"><h3>${icon("dl")}App & Installation</h3>
-    <div class="set"><div class="t"><b>Als App installieren</b><span>${isStandalone() ? "Läuft bereits als installierte App ✓" : "Auf Handy, Tablet und Computer – mit eigenem Symbol, startet ohne Browser-Leiste und auch offline."}</span></div>
+  <div class="card in"><h3>App & Installation</h3>
+    <div class="set"><div class="t"><b>Als App installieren</b><span>${isStandalone() ? "Läuft bereits als installierte App" : "Auf Handy, Tablet und Computer – mit eigenem Symbol, startet ohne Browser-Leiste und auch offline."}</span></div>
       ${isStandalone() ? "" : `<button class="btn acc" id="instBtn">${icon("dl")}App installieren</button>`}</div>
     <div class="set"><div class="t"><b>Version</b><span id="ver">–</span></div><button class="btn sm ghost" id="reload">Neu laden</button></div>
   </div>`;
@@ -1036,21 +1180,20 @@ bindView.einstellungen_app = () => {
 VIEWS.einstellungen_darstellung = () => {
   const s = S.settings;
   return `
-  <div class="card in"><h3>${icon("sun")}Darstellung</h3>
+  <div class="card in"><h3>Darstellung</h3>
     <div class="set"><div class="t"><b>Dein Name</b><span>Für die Begrüssung auf der Übersicht</span></div><input id="sName" value="${esc(s.name)}" maxlength="30" placeholder="optional"></div>
     <div class="set"><div class="t"><b>Erscheinungsbild</b><span>Hell, dunkel oder wie das System</span></div>${segHTML("theme", [["hell", "Hell"], ["dunkel", "Dunkel"], ["auto", "Wie System"]], s.theme)}</div>
-    <div class="set"><div class="t"><b>Akzentfarbe</b></div><div class="swatches">${ACCENTS.map(c => `<button class="sw ${c === s.accent ? "on" : ""}" style="background:${c}" data-c="${c}" aria-label="${c}"></button>`).join("")}</div></div>
+    <div class="set"><div class="t"><b>Erste Person im Budget</b><span>Trägt im Budgetplaner das Kürzel NJ. Der Name liegt nur in deiner Cloud.</span></div><input id="sN" value="${esc(s.nameN)}" maxlength="30" placeholder="Person 1"></div>
+    <div class="set"><div class="t"><b>Zweite Person im Budget</b><span>Trägt im Budgetplaner das Kürzel VS</span></div><input id="sV" value="${esc(s.nameV)}" maxlength="30" placeholder="Person 2"></div>
     <div class="set"><div class="t"><b>Federung der Animationen</b><span>Wie stark alles nachschwingt</span></div>${segHTML("feder", [["weich", "Weich"], ["normal", "Normal"], ["straff", "Straff"], ["aus", "Aus"]], s.feder)}</div>
   </div>`;
 };
 bindView.einstellungen_darstellung = v => {
   const s = S.settings; backTiles();
-  $("#sName").onchange = e => { s.name = e.target.value.trim(); save(); toast("Gespeichert"); };
+  for (const [id, k] of [["#sName", "name"], ["#sN", "nameN"], ["#sV", "nameV"]]) $(id).onchange = e => { S.settings[k] = e.target.value.trim(); save(); toast("Gespeichert"); };
   bindSeg(v, "theme", t => { s.theme = t; save(); applyTheme(); });
   bindSeg(v, "feder", f => { s.feder = f; save(); applySpring(); toast(f === "aus" ? "Animationen aus" : "Federung: " + f);
-    v.querySelectorAll(".card").forEach((c, i) => sp(c, [{ transform:"translateY(16px) scale(.98)" }, { transform:"none" }], { delay:i * 50 })); });
-  v.querySelectorAll(".sw").forEach(b => b.onclick = () => { s.accent = b.dataset.c; save(); applyTheme();
-    v.querySelectorAll(".sw").forEach(x => x.classList.toggle("on", x === b)); sp(b, [{ transform:"scale(.6)" }, { transform:"scale(1.1)" }]); });
+    v.querySelectorAll(".card").forEach(c => sp(c, [{ transform:"translateY(12px)" }, { transform:"none" }])); });
 };
 
 /* ---------- Backup in einen Ordner (File System Access API) ---------- */
@@ -1076,9 +1219,9 @@ function backupState(){
 function renderFoot(){
   const b = backupState();
   const c = cloudState();
-  $("#asideFoot").innerHTML = `<a class="fl" href="#/einstellungen/konto" style="color:inherit;text-decoration:none"><span class="dot ${c.cls}"></span><span style="flex:1">Cloud: ${c.short}</span></a>
-    <div class="fl"><span class="dot ${b.cls}"></span><span style="flex:1">Backup: ${b.short}</span>${perm !== "granted" && dir ? `<button class="btn sm" id="footPerm">Freigeben</button>` : ""}</div>
-    ${!isStandalone() && (installEvt || isIOS()) ? `<button class="btn acc sm" id="footInst" style="margin-top:4px">${icon("dl")}App installieren</button>` : ""}`;
+  $("#asideFoot").innerHTML = `<a class="fl" href="#/einstellungen/konto"><span class="dot ${c.cls}"></span><span>Cloud: ${c.short}</span></a>
+    <div class="fl"><span class="dot ${b.cls}"></span><span>Backup: ${b.short}</span>${perm !== "granted" && dir ? `<button class="btn sm" id="footPerm">Freigeben</button>` : ""}</div>
+    ${!isStandalone() && (installEvt || isIOS()) ? `<button class="btn acc sm" id="footInst">${icon("dl")}App installieren</button>` : ""}`;
   const fi = $("#footInst"); if (fi) fi.onclick = installApp;
   const fp = $("#footPerm"); if (fp) fp.onclick = async () => { if (await ensurePerm(true)) { await backupNow("Freigabe"); refresh(); } };
 }
@@ -1175,7 +1318,7 @@ $("#fileIn").onchange = async e => {
 VIEWS.einstellungen_backup = () => {
   const b = backupState(), s = S.settings;
   return `
-  <div class="card in"><h3>${icon("folder")}Backup-Ordner</h3>
+  <div class="card in"><h3>Backup-Ordner</h3>
     <div class="hint">Wähle den Ordner <b>06_Home › 03_Daten › JSON_Backup</b>. Die App schreibt dort <code>home_aktuell.json</code> (immer der neuste Stand),
       datierte Kopien <code>home_JJJJ-MM-TT_HHMM.json</code> (werden nie überschrieben) und das Protokoll <code>backup.log</code>.</div>
     <div class="status mt"><span class="dot ${b.cls}"></span><div style="flex:1"><b>${b.short}</b><div class="hint">${esc(b.text)}</div></div>
@@ -1189,11 +1332,11 @@ VIEWS.einstellungen_backup = () => {
       ${segHTML("auto", [["aenderung", "Jede Änderung"], ["taeglich", "Täglich"], ["woechentlich", "Wöchentlich"], ["aus", "Aus"]], s.autoBackup)}</div>
     <div class="set"><div class="t"><b>Letzte Sicherung</b><span>${fmtDT(M.lastBackup)}</span></div></div>
   </div>
-  <div class="card in mt"><div class="row" style="justify-content:space-between"><h3>${icon("db")}Sicherungen im Ordner</h3>
+  <div class="card in mt"><div class="row" style="justify-content:space-between"><h3>Sicherungen im Ordner</h3>
       <button class="btn sm ghost" id="bList" ${dir ? "" : "disabled"}>Aktualisieren</button></div>
-    <div class="files" id="files"><div class="hint">${dir ? (perm === "granted" ? "Lade…" : "Zuerst freigeben.") : "Kein Ordner verbunden."}</div></div>
+    <div class="files" id="files"><div class="hint">${dir ? (perm === "granted" ? skRows(3) : "Zuerst freigeben") : "Kein Ordner verbunden"}</div></div>
   </div>
-  <div class="card in mt"><h3>${icon("dl")}Ohne Ordner (Handy, Safari, Firefox)</h3>
+  <div class="card in mt"><h3>Ohne Ordner (Handy, Safari, Firefox)</h3>
     <div class="hint">Sicherung als Datei herunterladen und in <b>03_Daten › JSON_Backup</b> ablegen – oder eine Datei wieder einlesen.</div>
     <div class="row mt"><button class="btn" id="bDl">${icon("dl")}Herunterladen</button><button class="btn" id="bUl">${icon("ul")}Datei laden</button></div>
   </div>`;
@@ -1210,7 +1353,7 @@ bindView.einstellungen_backup = v => {
     const el = $("#files"); if (!el || !dir || perm !== "granted") return;
     const list = await listBackups();
     el.innerHTML = list.length ? list.slice(0, 12).map((f, i) => `<div class="file in">${icon("db")}<span>${esc(f.name)}</span>
-      <small class="muted">${fmtDT(f.mod)} · ${num(f.size / 1024, 1)} KB</small><button class="btn sm ghost" data-i="${i}">Laden</button></div>`).join("")
+      <small class="muted">${fmtDT(f.mod)}, ${num(f.size / 1024, 1)} KB</small><button class="btn sm ghost" data-i="${i}">Laden</button></div>`).join("")
       : `<div class="hint">Noch keine Sicherungen im Ordner.</div>`;
     enter(el);
     el.querySelectorAll("[data-i]").forEach(b => b.onclick = async () => {
@@ -1225,19 +1368,19 @@ VIEWS.einstellungen_daten = () => {
   const H_ = H();
   const size = new Blob([localStorage.getItem(KEY) || ""]).size;
   return `
-  <div class="grid g3">
-    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("rad")}</span>Radiatoren</div><div class="val"><span data-count="${H_.geraete.length}">0</span></div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("list")}</span>Ablesungen</div><div class="val"><span data-count="${H_.perioden.length}">0</span></div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("db")}</span>Speicher</div><div class="val"><span data-count="${size / 1024}" data-dec="1">0</span><small>KB</small></div></div>
+  <div class="strip s3">
+    <div class="card kpi in"><div class="lbl">Radiatoren</div><div class="val"><span data-count="${H_.geraete.length}">0</span></div></div>
+    <div class="card kpi in"><div class="lbl">Ablesungen</div><div class="val"><span data-count="${H_.perioden.length}">0</span></div></div>
+    <div class="card kpi in"><div class="lbl">Speicher</div><div class="val"><span data-count="${size / 1024}" data-dec="1">0</span><small>KB</small></div></div>
   </div>
-  <div class="card in mt"><h3>${icon("db")}Wo sind meine Daten?</h3>
+  <div class="card in mt"><h3>Wo sind meine Daten?</h3>
     <div class="hint">Die Daten liegen in deinem Konto in Firebase Firestore (Projekt home-5ffe8) und werden auf jedem Gerät synchronisiert,
       auf dem du angemeldet bist. Zusätzlich gibt es eine Kopie in diesem Browser (auch offline) und – sobald verbunden – im Backup-Ordner.
       Auf GitHub liegt nur die leere App, keine persönlichen Angaben.</div>
     <div class="row mt"><button class="btn" id="dDl">${icon("dl")}Export (JSON)</button><button class="btn" id="dUl">${icon("ul")}Import (JSON)</button>
       <a class="btn ghost" href="#/einstellungen/backup">${icon("folder")}Backup-Ordner</a></div>
   </div>
-  <div class="card in mt"><h3 style="color:var(--up)">${icon("trash")}Zurücksetzen</h3>
+  <div class="card in mt"><h3>Zurücksetzen</h3>
     <div class="hint">Löscht alle Daten in der App und in der Cloud (auf allen Geräten). Sicherungen im Ordner bleiben erhalten.</div>
     <div class="row mt"><button class="btn danger" id="dReset">${icon("trash")}Alle Daten löschen</button></div>
   </div>`;
@@ -1270,12 +1413,14 @@ const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
 const cloud = { state:"laden", user:null, ready:false, lastSync:0, err:"" };   // laden | offline | login | verify | ok
 let fb = null, auth = null, db = null, cloudRef = null, unsubCloud = null, pushTimer = null;
 let authMode = "login", authEmail = "";
+let conflict = null;   // { incoming, at }: Gerät und Cloud wurden beide geändert, Entscheid offen
 
 function cloudState(){
   if (cloud.state === "laden") return { cls:"", short:"Verbinde…" };
   if (cloud.state === "offline") return { cls:"warn", short:"Offline (lokal)" };
   if (cloud.state !== "ok") return { cls:"bad", short:"Nicht angemeldet" };
   if (cloud.err) return { cls:"bad", short:"Fehler" };
+  if (conflict) return { cls:"warn", short:"Zwei Fassungen" };
   if (!navigator.onLine) return { cls:"warn", short:"Offline – wird nachgeholt" };
   return { cls:"ok", short:cloud.ready ? "Synchronisiert" : "Lade…" };
 }
@@ -1303,43 +1448,73 @@ async function initCloud(){
     startCloud(user);
   });
 }
-function stopCloud(){ if (unsubCloud) unsubCloud(); unsubCloud = null; cloudRef = null; cloud.ready = false; clearTimeout(pushTimer); }
+function stopCloud(){ conflict = null; if (unsubCloud) unsubCloud(); unsubCloud = null; cloudRef = null; cloud.ready = false; clearTimeout(pushTimer); }
 
 function startCloud(user){
   cloud.state = "ok"; cloud.err = ""; hideAuth(); renderFoot();
   cloudRef = fb.doc(db, "home", user.uid);
-  unsubCloud = fb.onSnapshot(cloudRef, async snap => {
-    const first = !cloud.ready; cloud.ready = true; cloud.lastSync = Date.now(); cloud.err = "";
+  // includeMetadataChanges: meldet auch, wenn aus dem Zwischenspeicher geladene Daten vom Server bestätigt sind
+  unsubCloud = fb.onSnapshot(cloudRef, { includeMetadataChanges:true }, async snap => {
+    const first = !cloud.ready, cached = snap.metadata.fromCache;
     if (!snap.exists()) {
-      if (hasData()) { pushNow(); toast("Deine Daten wurden in die Cloud übernommen ☁️"); }
+      if (cached) return renderFoot();   // Server noch nicht gefragt
+      if (!first) return;
+      cloud.ready = true; cloud.lastSync = Date.now(); cloud.err = "";
+      if (hasData()) { pushNow(); toast("Deine Daten wurden in die Cloud übernommen"); }
       else if (dir && perm === "granted") await offerLatest();
-      renderFoot(); if (first) render(true); return;
+      renderFoot(); render(true); return;
     }
-    if (snap.metadata.hasPendingWrites) { renderFoot(); return; }   // eigenes Speichern
-    const d = snap.data();
+    cloud.ready = true; cloud.err = ""; if (!cached) cloud.lastSync = Date.now();
+    if (snap.metadata.hasPendingWrites) return renderFoot();   // eigenes Speichern
+    const d = snap.data(), at = d.updatedAt?.toMillis?.() || 0;
     const incoming = normalize({ settings:d.settings, heizung:d.heizung });
-    if (canon(payload()) !== canon({ settings:incoming.settings, heizung:incoming.heizung })) {
-      S = incoming; localStorage.setItem(KEY, JSON.stringify(S));
-      applyTheme(); applySpring();
-      if (route !== "heizung/ablesung" || first) { hz.draft = null; render(first); }
-      else toast("Neue Daten aus der Cloud – Ablesung neu öffnen, um sie zu sehen.");
-      if (!first) scheduleBackup();
+    if (canon(payload()) === canon({ settings:incoming.settings, heizung:incoming.heizung })) {
+      if (!cached) { M.base = at; M.dirty = 0; conflict = null; saveMeta(); }
+    } else if (M.dirty) {
+      // Auf diesem Gerät gibt es Änderungen, die noch nie in der Cloud ankamen: nie stillschweigend überschreiben
+      if (cached || conflict) return renderFoot();
+      if (at <= (M.base || 0)) return pushNow();   // Cloud seither unverändert
+      conflict = { incoming, at }; askConflict();
+    } else {
+      if (!cached) { M.base = at; saveMeta(); }
+      adopt(incoming, first);
     }
     renderFoot();
   }, e => {
     if (e.code === "permission-denied") {
       // Dieses Google-Konto ist nicht freigegeben: lokale Kopie entfernen und abmelden
-      localStorage.removeItem(KEY); S = fresh(); hz = { sel:null, edit:null, draft:null }; render(false);
+      localStorage.removeItem(KEY); M.dirty = 0; saveMeta(); S = fresh(); hz = { sel:null, edit:null, draft:null }; render(false);
       authEmail = `Das Konto ${user.email} hat keinen Zugang zu dieser App.`;
       fb.signOut(auth); return;
     }
     cloud.err = e.code || e.message; renderFoot(); toast("Cloud-Fehler: " + (e.message || e)); });
 }
+function adopt(incoming, first){
+  S = incoming; localStorage.setItem(KEY, JSON.stringify(S));
+  applyTheme(); applySpring();
+  if (route !== "heizung/ablesung" || first) { hz.draft = null; render(first); }
+  else toast("Neue Daten aus der Cloud. Ablesung neu öffnen, um sie zu sehen.");
+  if (!first) scheduleBackup();
+}
+function askConflict(){
+  const c = conflict; if (!c || $("#dlg").open) return;
+  const line = (t, ms, h) => `<div class="set"><div class="t"><b>${t}</b><span>Geändert ${fmtDT(ms)}, ${h.geraete.length} Radiatoren, ${h.perioden.length} Ablesungen</span></div></div>`;
+  openDlg(`<h2>Welche Fassung behalten?</h2><div class="muted">Auf diesem Gerät und in der Cloud wurde etwas geändert, ohne dass beide verbunden waren.</div>
+    <div>${line("Dieses Gerät", M.dirty, S.heizung)}${line("Cloud", c.at, c.incoming.heizung)}</div>
+    <div class="dbtns"><button class="btn" id="cfCloud">Cloud behalten</button><button class="btn acc" id="cfHere">Dieses Gerät behalten</button></div>`, d => {
+    $("#cfHere").onclick = () => { conflict = null; M.base = c.at; saveMeta(); d.close(); pushNow(); };
+    $("#cfCloud").onclick = async () => {
+      d.close(); if (dir && perm === "granted") await backupNow("Vor Cloud-Fassung", true);
+      conflict = null; M.base = c.at; M.dirty = 0; saveMeta(); adopt(c.incoming, true); renderFoot();
+    };
+  });
+}
 function cloudPush(){ if (!cloud.ready || !cloudRef) return; clearTimeout(pushTimer); pushTimer = setTimeout(pushNow, 500); }
 function pushNow(){
-  if (!cloudRef) return;
+  if (!cloudRef || conflict) return;
+  const mark = M.dirty;
   fb.setDoc(cloudRef, { ...payload(), version:1, updatedAt:fb.serverTimestamp() })
-    .then(() => { cloud.lastSync = Date.now(); cloud.err = ""; renderFoot(); })
+    .then(() => { cloud.lastSync = Date.now(); cloud.err = ""; if (M.dirty === mark) { M.dirty = 0; saveMeta(); } renderFoot(); })
     .catch(e => { cloud.err = e.code || e.message; renderFoot();
       toast(e.code === "permission-denied" ? "Keine Berechtigung – bitte Firestore-Regeln prüfen." : "Speichern in der Cloud fehlgeschlagen: " + (e.message || e)); });
 }
@@ -1347,8 +1522,8 @@ addEventListener("online", renderFoot); addEventListener("offline", renderFoot);
 
 function authMsg(e){
   const m = {
-    "auth/invalid-credential":"E-Mail oder Passwort stimmt nicht.", "auth/wrong-password":"E-Mail oder Passwort stimmt nicht.",
-    "auth/user-not-found":"E-Mail oder Passwort stimmt nicht.", "auth/email-already-in-use":"Diese E-Mail ist schon registriert – bitte anmelden.",
+    "auth/invalid-credential":"Benutzername oder Passwort stimmt nicht.", "auth/wrong-password":"Benutzername oder Passwort stimmt nicht.",
+    "auth/user-not-found":"Benutzername oder Passwort stimmt nicht.", "auth/email-already-in-use":"Diese E-Mail ist schon registriert – bitte anmelden.",
     "auth/weak-password":"Das Passwort ist zu kurz (mindestens 6 Zeichen).", "auth/invalid-email":"Diese E-Mail-Adresse ist ungültig.",
     "auth/missing-password":"Bitte gib ein Passwort ein.", "auth/too-many-requests":"Zu viele Versuche – bitte kurz warten.",
     "auth/network-request-failed":"Keine Internetverbindung.",
@@ -1379,9 +1554,9 @@ function showAuth(){
   } else {
     // Zugang nur mit Google. Welches Google-Konto hinein darf, entscheiden die Firestore-Regeln (02_Code/firestore.rules).
     box.innerHTML = `<div class="authcard">${brand}
-      <div class="muted" style="text-align:center;margin-top:-6px">Private App – Anmeldung nur mit dem freigegebenen Google-Konto.</div>
+      <div class="muted" style="text-align:center">Private App. Anmelden kann sich nur das freigegebene Google-Konto.</div>
       <div class="err" id="authErr">${esc(authEmail)}</div>
-      <button class="btn acc full" id="gBtn" type="button" style="background:var(--card);color:var(--text);box-shadow:var(--shadow)"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.6l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Mit Google anmelden</button>
+      <button class="btn full" id="gBtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.6l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Mit Google anmelden</button>
     </div>`;
     const err = m => $("#authErr").textContent = m;
     $("#gBtn").onclick = async () => {
@@ -1390,11 +1565,12 @@ function showAuth(){
       try { await fb.signInWithPopup(auth, p); } catch (e) { err(authMsg(e)); }
     };
   }
-  if (wasHidden) sp(box.firstElementChild, [{ opacity:0, transform:"translateY(40px) scale(.92)" }, { opacity:1, transform:"none" }]);
+  if (wasHidden) sp(box.firstElementChild, [{ opacity:0, transform:"translateY(12px)" }, { opacity:1, transform:"none" }]);
 }
 async function logout(){
-  if (!await ask("Abmelden?", "Die Daten bleiben in der Cloud. Auf diesem Gerät wird die lokale Kopie entfernt und auch Ferien und Budgetplaner werden getrennt.", "Abmelden")) return;
-  stopCloud(); localStorage.removeItem(KEY); S = fresh(); hz = { sel:null, edit:null, draft:null };
+  if (!await ask("Abmelden?", M.dirty ? "<b>Achtung:</b> Deine letzten Änderungen sind noch nicht in der Cloud und gehen beim Abmelden verloren."
+    : "Die Daten bleiben in der Cloud. Auf diesem Gerät wird die lokale Kopie entfernt, und die verbundenen Apps werden getrennt.", "Abmelden", !!M.dirty)) return;
+  stopCloud(); localStorage.removeItem(KEY); M.dirty = 0; saveMeta(); S = fresh(); hz = { sel:null, edit:null, draft:null };
   for (const s of Object.values(SRC)) if (s.auth) await fb.signOut(s.auth).catch(() => {});
   applyTheme(); applySpring(); await fb.signOut(auth); location.hash = "#/dashboard"; render(false);
 }
@@ -1402,15 +1578,15 @@ async function logout(){
 VIEWS.einstellungen_konto = () => {
   const u = cloud.user, c = cloudState(), pw = u && u.providerData.some(p => p.providerId === "password");
   return `
-  <div class="card in"><h3>${icon("shield")}Konto</h3>
+  <div class="card in"><h3>Konto</h3>
     ${u ? `<div class="set"><div class="t"><b>Angemeldet als</b><span>${esc(u.email)}</span></div></div>
       <div class="row mt">${pw ? `<button class="btn" id="kPw">Passwort per E-Mail ändern</button>` : ""}<button class="btn danger" id="kOut">Abmelden</button></div>`
       : `<div class="hint">${cloud.state === "offline" ? "Firebase konnte nicht geladen werden (offline?). Die App arbeitet mit der lokalen Kopie." : "Nicht angemeldet."}</div>
       ${cloud.state !== "offline" ? `<div class="row mt"><button class="btn acc" id="kIn">Anmelden</button></div>` : ""}`}
   </div>
-  <div class="card in mt"><h3>${icon("db")}Cloud-Synchronisation</h3>
+  <div class="card in mt"><h3>Cloud-Synchronisation</h3>
     <div class="status mt"><span class="dot ${c.cls}"></span><div style="flex:1"><b>${c.short}</b>
-      <div class="hint">Firebase Firestore · Projekt home-5ffe8 · zuletzt ${fmtDT(cloud.lastSync)}${cloud.err ? " · " + esc(cloud.err) : ""}</div></div></div>
+      <div class="hint">Firebase Firestore, Projekt home-5ffe8, zuletzt ${fmtDT(cloud.lastSync)}${cloud.err ? ", " + esc(cloud.err) : ""}</div></div>${conflict ? `<button class="btn acc" id="kCf">Fassung wählen</button>` : ""}</div>
     <div class="hint mt">Jede Änderung wird sofort gespeichert. Ohne Internet merkt sich die App die Änderungen und schickt sie nach, sobald du wieder online bist.</div>
   </div>`;
 };
@@ -1418,14 +1594,15 @@ bindView.einstellungen_konto = () => {
   backTiles();
   const o = $("#kOut"); if (o) o.onclick = logout;
   const i = $("#kIn"); if (i) i.onclick = showAuth;
+  const cf = $("#kCf"); if (cf) cf.onclick = askConflict;
   const p = $("#kPw"); if (p) p.onclick = async () => { try { await fb.sendPasswordResetEmail(auth, cloud.user.email); toast("Mail gesendet"); } catch (e) { toast(authMsg(e)); } };
 };
 
 /* =====================================================================
    VERBUNDENE APPS – NUR LESEN
-   Home verbindet sich zusätzlich mit den Firebase-Projekten der Ferien-App
-   und des Budgetplaners. Home SCHREIBT NIE in diese Projekte: es gibt hier
-   bewusst keinen setDoc/updateDoc/deleteDoc-Aufruf. Die Regeln der beiden
+   Home verbindet sich zusätzlich mit den Firebase-Projekten der Ferien-App,
+   des Budgetplaners und der Hochzeit-App. Home SCHREIBT NIE in diese Projekte:
+   es gibt hier bewusst keinen setDoc/updateDoc/deleteDoc-Aufruf. Die Regeln der
    Projekte bleiben unverändert und gelten auch für Home.
    ===================================================================== */
 const SRC = {
@@ -1434,18 +1611,24 @@ const SRC = {
     storageBucket:"ferien-8bf62.firebasestorage.app", messagingSenderId:"884604279516", appId:"1:884604279516:web:1bd16c30306fdec4ddb219" } },
   budget:{ label:"Budgetplaner", icon:"wallet", mail:false, cfg:{
     apiKey:"AIzaSyDHD7OQgqs6TsbeYqkVrZ-iBn98yN5If3A", authDomain:"budgetplan-eb4db.firebaseapp.com", projectId:"budgetplan-eb4db",
-    storageBucket:"budgetplan-eb4db.firebasestorage.app", messagingSenderId:"893738306079", appId:"1:893738306079:web:0c2e0219bb9e579465632a" } }
+    storageBucket:"budgetplan-eb4db.firebasestorage.app", messagingSenderId:"893738306079", appId:"1:893738306079:web:0c2e0219bb9e579465632a" } },
+  // domain: Anmeldung mit Benutzername und Passwort, die App ergänzt intern diese Endung
+  hochzeit:{ label:"Hochzeit", icon:"rings", mail:true, domain:"@gaesteliste.invalid", cfg:{
+    apiKey:"AIzaSyDnNQPXPoEKZ3nh8bqJT3We4w_UdDKbgDo", authDomain:"wedding-7176e.firebaseapp.com", projectId:"wedding-7176e",
+    storageBucket:"wedding-7176e.firebasestorage.app", messagingSenderId:"4899299305", appId:"1:4899299305:web:7234ccd5c0b3a41c817578" } }
 };
 for (const s of Object.values(SRC)) Object.assign(s, { state:"laden", user:null, auth:null, db:null, unsubs:[], err:"", ready:false, shown:false });
 const FER = { trips:[], exp:{}, expUnsub:null, expFor:null };
 const BUD = { c:{}, err:{}, loaded:{} };
+const HOC = { c:{}, err:{} };
+const personName = w => w === "NJ" ? S.settings.nameN || "Person 1" : S.settings.nameV || "Person 2";
 let srcTimer = null;
 const money = (n, cur = "CHF") => { try { return new Intl.NumberFormat("de-CH", { style:"currency", currency:cur || "CHF", maximumFractionDigits:0 }).format(n || 0); } catch { return (cur || "") + " " + num(n); } };
 
 function srcRerender(){
   clearTimeout(srcTimer);
   srcTimer = setTimeout(() => {
-    const rel = route === "dashboard" || route.startsWith("budget/") || route === "ferien/uebersicht" || route.startsWith("einstellungen/");
+    const rel = route === "dashboard" || route === "hochzeit" || route.startsWith("budget/") || route === "ferien/uebersicht" || route.startsWith("einstellungen/");
     if (!rel) return renderFoot();
     // Erstes Mal mit Daten: mit Federn einblenden, danach still aktualisieren
     let anim = false;
@@ -1457,13 +1640,14 @@ function initSources(){
   for (const [name, s] of Object.entries(SRC)) {
     const app = fb.initializeApp(s.cfg, name);
     s.auth = fb.getAuth(app);
-    try { s.db = fb.initializeFirestore(app, { localCache:fb.persistentLocalCache({ tabManager:fb.persistentMultipleTabManager() }) }); }
+    // Hochzeit ohne Zwischenspeicher: Adressen und Telefonnummern der Gäste bleiben nicht auf dem Gerät
+    try { s.db = s.domain ? fb.getFirestore(app) : fb.initializeFirestore(app, { localCache:fb.persistentLocalCache({ tabManager:fb.persistentMultipleTabManager() }) }); }
     catch { s.db = fb.getFirestore(app); }
     fb.onAuthStateChanged(s.auth, u => {
       stopSource(name); s.user = u;
       if (!u) s.state = "aus";
-      else if (needsVerify(u)) s.state = "verify";
-      else { s.state = "ok"; s.err = ""; name === "ferien" ? startFerien(s) : startBudget(s); }
+      else if (!s.domain && needsVerify(u)) s.state = "verify";
+      else { s.state = "ok"; s.err = ""; ({ ferien:startFerien, budget:startBudget, hochzeit:startHochzeit })[name](s); }
       srcRerender();
     });
   }
@@ -1471,7 +1655,30 @@ function initSources(){
 function stopSource(name){
   const s = SRC[name]; s.unsubs.forEach(u => u()); s.unsubs = []; s.ready = false; s.shown = false;
   if (name === "ferien") { if (FER.expUnsub) FER.expUnsub(); Object.assign(FER, { trips:[], exp:{}, expUnsub:null, expFor:null }); }
+  else if (name === "hochzeit") Object.assign(HOC, { c:{}, err:{} });
   else Object.assign(BUD, { c:{}, err:{}, loaded:{} });
+}
+function startHochzeit(s){
+  const names = ["guests", "tasks", "budget"];
+  names.forEach(n => s.unsubs.push(fb.onSnapshot(fb.collection(s.db, n), snap => {
+    HOC.c[n] = snap.docs.map(d => ({ id:d.id, ...d.data() })); delete HOC.err[n];
+    s.ready = names.every(x => HOC.c[x] || HOC.err[x]); srcRerender();
+  }, e => {
+    HOC.err[n] = e.code || e.message; if (n === "guests") s.err = HOC.err[n];
+    s.ready = names.every(x => HOC.c[x] || HOC.err[x]); srcRerender();
+  })));
+}
+/* Zahlen der Hochzeit, gerechnet wie in der Hochzeit-App (persons, stateOf, calc) */
+function hocS(){
+  const G = HOC.c.guests || [], T = HOC.c.tasks || [], B = HOC.c.budget || [], n = v => Number(v) || 0;
+  const cnt = f => G.filter(f).reduce((q, g) => q + 1 + n(g.plus), 0);
+  const all = cnt(() => true), yes = cnt(g => g.yes), no = cnt(g => !g.yes && g.no), wait = cnt(g => !g.yes && !g.no && g.invited);
+  const cost = B.filter(b => b.type !== "income"), sum = (l, k) => l.reduce((q, b) => q + n(b[k]), 0);
+  const rest = b => Math.max(0, n(b.planned) - n(b.actual));
+  const paid = b => n(b.actual) > 0 && n(b.actual) >= n(b.planned) - .004;
+  return { all, yes, no, wait, open:all - yes - no, tasks:T.filter(t => !t.done).sort((a, b) => n(a.t) - n(b.t)), done:T.filter(t => t.done).length,
+    planned:sum(cost, "planned"), paid:sum(cost, "actual"), rest:cost.reduce((q, b) => q + rest(b), 0), gift:sum(B.filter(b => b.type === "income"), "planned"),
+    due:cost.filter(b => b.due && !paid(b)).map(b => ({ name:b.name || "Posten", due:b.due, rest:rest(b) })).sort((a, b) => a.due.localeCompare(b.due)) };
 }
 function startFerien(s){
   const q = fb.query(fb.collection(s.db, "ferien"), fb.where("memberEmails", "array-contains", (s.user.email || "").toLowerCase()));
@@ -1504,24 +1711,23 @@ function connectSrc(name){
   if (!fb || !s.auth) return toast("Firebase ist noch nicht geladen – bitte kurz warten.");
   const gsvg = `<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.6l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>`;
   openDlg(`<h2>${s.label} verbinden</h2>
-    <div class="muted">Melde dich mit demselben Konto an wie in der ${s.label}-App. Home liest die Daten nur – es wird nichts verändert.</div>
-    <button class="btn full" id="cG" type="button">${gsvg}Mit Google anmelden</button>
-    ${s.mail ? `<div class="divider">oder mit E-Mail</div>
-      <form id="cF" style="display:grid;gap:10px">
-        <input name="email" type="email" required autocomplete="email" placeholder="E-Mail" value="${esc(cloud.user?.email || "")}">
-        <input name="pw" type="password" required autocomplete="current-password" placeholder="Passwort der ${s.label}-App">
+    <div class="muted">Melde dich mit demselben Konto an wie in der App «${s.label}». Home liest die Daten nur, es wird nichts verändert.</div>
+    ${s.mail ? `<form id="cF" style="display:grid;gap:12px">
+        <label class="f">Benutzername<input name="email" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+        <label class="f">Passwort<input name="pw" type="password" required autocomplete="current-password"></label>
         <div class="err" id="cErr"></div>
-        <button class="btn acc full" type="submit">Anmelden</button></form>` : `<div class="err" id="cErr"></div>`}
+        <button class="btn acc full" type="submit">Anmelden</button></form>` : `<button class="btn full" id="cG" type="button">${gsvg}Mit Google anmelden</button><div class="err" id="cErr"></div>`}
     <div class="dbtns"><button class="btn ghost" data-close>Abbrechen</button></div>`, d => {
     const err = m => $("#cErr").textContent = m;
-    $("#cG").onclick = async () => {
+    if ($("#cG")) $("#cG").onclick = async () => {
       const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ prompt:"select_account" });
-      try { await fb.signInWithPopup(s.auth, p); d.close(); toast(s.label + " verbunden ✓"); } catch (e) { err(authMsg(e)); }
+      try { await fb.signInWithPopup(s.auth, p); d.close(); toast(s.label + " verbunden"); } catch (e) { err(authMsg(e)); }
     };
     const f = $("#cF");
     if (f) f.onsubmit = async ev => {
       ev.preventDefault(); err("");
-      try { await fb.signInWithEmailAndPassword(s.auth, f.email.value.trim(), f.pw.value); d.close(); toast(s.label + " verbunden ✓"); }
+      const user = f.email.value.trim().toLowerCase();
+      try { await fb.signInWithEmailAndPassword(s.auth, user.includes("@") ? user : user + s.domain, f.pw.value); d.close(); toast(s.label + " verbunden"); }
       catch (e) { err(authMsg(e)); }
     };
   });
@@ -1530,11 +1736,11 @@ async function disconnectSrc(name){ const s = SRC[name]; if (s.auth) await fb.si
 function srcGate(name){
   const s = SRC[name];
   if (s.state === "ok" && s.ready) return "";
-  if (s.state === "ok" || s.state === "laden") return `<div class="card empty in"><div class="big">${icon(s.icon)}</div><h3>Lade ${s.label} …</h3></div>`;
+  if (s.state === "ok" || s.state === "laden") return skPage(s.label);
   return `<div class="card empty in"><div class="big">${icon(s.icon)}</div><h3>${s.label} verbinden</h3>
-    <p>Home zeigt dir hier eine Übersicht aus deiner ${s.label}-App – nur lesen, es wird nichts verändert.</p>
+    <p>Home zeigt hier eine Übersicht aus deiner App «${s.label}». Es wird nur gelesen und nichts verändert.</p>
     ${s.state === "verify" ? `<p>Diese E-Mail ist noch nicht bestätigt – bitte zuerst in der ${s.label}-App bestätigen.</p>` : ""}
-    <button class="btn acc" data-connect="${name}">${icon("link")}Mit ${s.label} verbinden</button></div>`;
+    <button class="btn acc" data-connect="${name}">${icon("link")}${s.label} verbinden</button></div>`;
 }
 
 /* ---------- Budget-Rechenlogik (gleich wie im Budgetplaner) ---------- */
@@ -1600,8 +1806,7 @@ VIEWS.budget_monat = () => {
   const k = bud.key ??= nowKey() + 1, md = bMonth(BS, k), c = bCalc(BS, md), P = bPick(c, bud.sc), sc = bud.sc;
   const quote = P.ein ? P.spar / P.ein : 0;
   const a = c.tr.filter(x => x.von === "VS").reduce((q, x) => q + x.amt, 0), b = c.tr.filter(x => x.von === "NJ").reduce((q, x) => q + x.amt, 0), net = a - b;
-  const segs = [["Monatliche Ausgaben", P.mo, "#3b6cf6"], ["Einkaufskonto", P.ek, "#0ea5b7"], ["Jahreskonto", P.steuer, "#f2b632"], ["Sparen", Math.max(0, P.spar), "#2f9e6a"]].filter(x => x[1] > .004);
-  const sTot = segs.reduce((q, x) => q + x[1], 0) || 1, C = 2 * Math.PI * 70; let acc = 0;
+  const segs = [["Sparen", Math.max(0, P.spar)], ["Monatliche Ausgaben", P.mo], ["Einkaufskonto", P.ek], ["Jahreskonto", P.steuer]].filter(x => x[1] > .004).map(([l, v]) => ({ l, v, txt:money(v) }));
   const cats = Object.entries(c.cat).map(([kk, v]) => ({ k:kk, v:sc === "NJ" ? v.n : sc === "VS" ? v.v : v.n + v.v })).filter(x => x.v > .004).sort((x, y) => y.v - x.v);
   const cmax = Math.max(1, ...cats.map(x => x.v));
   const y = ymOf(k).y, yr = MON.map((_, i) => { const cc = bPick(bCalc(BS, bMonth(BS, MK(y, i + 1))), sc); return { m:i, ein:cc.ein, aus:cc.ausg }; });
@@ -1609,46 +1814,46 @@ VIEWS.budget_monat = () => {
   const ysum = yr.reduce((q, r) => ({ ein:q.ein + r.ein, aus:q.aus + r.aus }), { ein:0, aus:0 });
   const isPlan = k === nowKey() + 1, isNow = k === nowKey();
   return `
-  <div class="row in" style="justify-content:space-between;margin-bottom:14px">
-    <div class="mnav"><button class="btn icon ghost" data-m="-1">${icon("left")}</button><b>${bLabel(k)}</b><button class="btn icon ghost" data-m="1">${icon("chev")}</button></div>
+  <div class="row in" style="justify-content:space-between;margin-bottom:16px">
+    <div class="mnav"><button class="btn icon ghost" data-m="-1" aria-label="Monat zurück">${icon("left")}</button><b>${bLabel(k)}</b><button class="btn icon ghost" data-m="1" aria-label="Monat vor">${icon("chev")}</button></div>
     <div class="row">${md.frozen ? `<span class="chip flat">abgeschlossen</span>` : ""}${isPlan ? `<span class="chip info">Planungsmonat</span>` : isNow ? `<span class="chip info">aktueller Monat</span>` : ""}
-      ${segHTML("bsc", [["all", "Haushalt"], ["NJ", "Nicola"], ["VS", "Vanessa"]], sc)}</div>
+      ${segHTML("bsc", [["all", "Haushalt"], ["NJ", esc(personName("NJ"))], ["VS", esc(personName("VS"))]], sc)}</div>
   </div>
-  <div class="grid g4">
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("dl")}</span>Einnahmen</div><div class="val"><span data-count="${Math.round(P.ein)}">0</span><small>CHF</small></div><div class="foot">Lohn${P.ausE > .004 ? " + Ausgleich" : ""}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("ul")}</span>Ausgaben</div><div class="val"><span data-count="${Math.round(P.ausg)}">0</span><small>CHF</small></div><div class="foot">davon fix ${money(P.mon)} · Einkauf ${money(P.ek)}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("shield")}</span>Sparen</div><div class="val" style="${P.spar < 0 ? "color:var(--up)" : ""}"><span data-count="${Math.round(P.spar)}">0</span><small>CHF</small></div><div class="foot">Sparquote ${num(quote * 100, 1)} %</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("copy")}</span>Ende Monat</div>
-      <div class="val" style="font-size:1.2rem;line-height:1.3">${Math.abs(net) < .005 ? "Beide quitt" : net > 0 ? `Vanessa → Nicola<br>${money(net)}` : `Nicola → Vanessa<br>${money(-net)}`}</div>
-      <div class="foot">Ausgleich der geteilten Kosten</div></div>
+  <div class="strip">
+    <div class="card kpi in"><div class="lbl">Einnahmen</div><div class="val"><span data-count="${Math.round(P.ein)}">0</span><small>CHF</small></div><div class="foot">Lohn${P.ausE > .004 ? " + Ausgleich" : ""}</div></div>
+    <div class="card kpi in"><div class="lbl">Ausgaben</div><div class="val"><span data-count="${Math.round(P.ausg)}">0</span><small>CHF</small></div><div class="foot">davon fix ${money(P.mon)}, Einkauf ${money(P.ek)}</div></div>
+    <div class="card kpi in"><div class="lbl">Sparen</div><div class="val" style="${P.spar < 0 ? "color:var(--up)" : ""}"><span data-count="${Math.round(P.spar)}">0</span><small>CHF</small></div><div class="foot">Sparquote ${num(quote * 100, 1)} %</div></div>
+    <div class="card kpi in"><div class="lbl">Ende Monat</div>
+      <div class="val md">${Math.abs(net) < .005 ? "Beide quitt" : money(Math.abs(net))}</div>
+      <div class="foot">${Math.abs(net) < .005 ? "Ausgleich der geteilten Kosten" : esc(net > 0 ? `${personName("VS")} zahlt an ${personName("NJ")}` : `${personName("NJ")} zahlt an ${personName("VS")}`)}</div></div>
   </div>
   <div class="grid g21 mt">
-    <div class="card in"><h3>${icon("list")}Ausgaben nach Kategorie</h3>
-      <div class="anim" style="margin-top:6px">${cats.map((x, i) => `<div class="hrow" style="cursor:default">
+    <div class="card in"><h3>Ausgaben nach Kategorie</h3>
+      <div class="anim focus">${cats.map((x, i) => `<div class="hrow">
         <div class="hname"><b>${esc(x.k)}</b><small>${P.ausg ? num(x.v / P.ausg * 100) : 0} % der Ausgaben</small></div>
-        <div class="hbars"><div class="hb cur"><i style="--w:${x.v / cmax};--k:${i};background:linear-gradient(90deg,#5b8cff,var(--acc))"></i><span>${money(x.v)}</span></div></div><div></div></div>`).join("") || `<div class="hint">Keine Ausgaben in diesem Monat.</div>`}</div>
+        <div class="hbars"><div class="hb cur"><i style="--w:${x.v / cmax};--k:${i}"></i><span>${money(x.v)}</span></div></div><div></div></div>`).join("") || `<div class="hint">Keine Ausgaben in diesem Monat.</div>`}</div>
     </div>
     <div class="card in"><h3>Wohin geht das Einkommen?</h3>
-      <div class="donut"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" stroke="var(--line)"/>
-        ${segs.map((x, i) => { const len = x[1] / sTot * C, off = acc; acc += len;
-          return `<circle cx="90" cy="90" r="70" stroke="${x[2]}" style="--k:${i};stroke-dasharray:0 ${C};stroke-dashoffset:${-off}" data-da="${Math.max(0, len - 2)} ${C}"/>`; }).join("")}
-      </svg><div class="c"><b data-count="${Math.round(P.ein)}">0</b><span>CHF Einnahmen</span></div></div>
-      <div class="leg">${segs.map(x => `<div><i style="background:${x[2]}"></i><span>${x[0]}</span><b>${money(x[1])}</b></div>`).join("")}</div>
+      <div class="hint">CHF ${num(P.ein)} Einnahmen, verteilt auf</div>${shareBar(segs)}
     </div>
   </div>
-  <div class="card in mt"><div class="row" style="justify-content:space-between"><h3>${icon("chart")}Jahr ${y}</h3>
-      <div class="legend"><span><i style="background:var(--acc)"></i>Einnahmen ${money(ysum.ein)}</span><span><i style="background:#f2603d"></i>Ausgaben ${money(ysum.aus)}</span></div></div>
-    <div class="cols anim">${yr.map((r, i) => `<div class="col ${MK(y, i + 1) === k ? "last" : ""}" title="${MON[i]}: Einnahmen ${money(r.ein)} · Ausgaben ${money(r.aus)}">
+  <div class="card in mt"><div class="row" style="justify-content:space-between"><h3>Jahr ${y}</h3>
+      <div class="legend" id="yrLeg" data-base="${y}|${money(ysum.ein)}|${money(ysum.aus)}"><b>${y}</b><span><i style="background:var(--line2)"></i>Einnahmen <span>${money(ysum.ein)}</span></span><span><i style="background:var(--acc)"></i>Ausgaben <span>${money(ysum.aus)}</span></span></div></div>
+    <div class="cols anim focus">${yr.map((r, i) => `<div class="col ${MK(y, i + 1) === k ? "last" : ""}" data-yr="${MON[i]}|${money(r.ein)}|${money(r.aus)}">
       <div class="pair"><i class="e" style="--h:${Math.max(3, r.ein / ymax * 120)}px;--k:${i}"></i><i class="a" style="--h:${Math.max(3, r.aus / ymax * 120)}px;--k:${i}"></i></div>
-      <span style="${MK(y, i + 1) === k ? "color:var(--text);font-weight:700" : ""}">${MON[i].slice(0, 3)}</span></div>`).join("")}</div>
-    <div class="hint" style="margin-top:8px">Nur lesen – bearbeiten im Budgetplaner.</div>
+      <span>${MON[i].slice(0, 3)}</span></div>`).join("")}</div>
+    <div class="hint" style="margin-top:12px">Nur lesen, bearbeiten im Budgetplaner</div>
   </div>`;
 };
 bindView.budget_monat = v => {
   v.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { bud.key = (bud.key || nowKey() + 1) + +b.dataset.m; render(true); });
-  bindSeg(v, "bsc", s => { bud.sc = s; setTimeout(() => render(true), 120); });
-  const u = (S.settings.budgetUrl || "").trim();
-  if (u) $("#topActs").innerHTML = `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${icon("ext")}Budgetplaner öffnen</a>`;
+  bindSeg(v, "bsc", s => { bud.sc = s; setTimeout(() => render(true), 220); });
+  // Jahresdiagramm: Werte des Monats unter der Maus oder dem Finger live in der Legende zeigen
+  const leg = $("#yrLeg");
+  if (leg) { const show = t => { const [m, a, b] = t.split("|"), s = leg.querySelectorAll("span>span"); leg.querySelector("b").textContent = m; s[0].textContent = a; s[1].textContent = b; };
+    v.querySelectorAll("[data-yr]").forEach(c => { c.onpointerenter = () => show(c.dataset.yr); c.onpointerleave = () => show(leg.dataset.base); }); }
+  const u = (S.settings.budgetUrl || "../Budgetplaner/").trim();
+  $("#topActs").innerHTML = `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${icon("ext")}Budgetplaner öffnen</a>`;
 };
 
 const PRIO = { hoch:["Hoch", 0], mittel:["Mittel", 1], tief:["Tief", 2] };
@@ -1663,28 +1868,30 @@ VIEWS.budget_wuensche = () => {
   const boughtY = bought.filter(w => (w.kaufAm || "").startsWith(y));
   const sum = (l, f) => l.reduce((q, w) => q + f(w), 0), kauf = w => +(w.kaufPreis ?? w.preis) || 0;
   const sOpen = sum(open, w => +w.preis || 0), sSaved = sum(open, w => +w.gespart || 0);
-  const who = w => `<span class="chip ${w.wer === "NJ" ? "nj" : "vs"}">${w.wer === "NJ" ? "Nicola" : "Vanessa"}</span>`;
+  const who = w => `<span class="chip">${esc(personName(w.wer))}</span>`;
   return `
-  <div class="row in" style="justify-content:flex-end;margin-bottom:14px">${segHTML("wsc", [["all", "Beide"], ["NJ", "Nicola"], ["VS", "Vanessa"]], bud.wsc)}</div>
-  <div class="grid g4">
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("gift")}</span>Offene Wünsche</div><div class="val"><span data-count="${open.length}">0</span></div><div class="foot">${open.filter(w => w.prio === "hoch").length} mit hoher Priorität</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("wallet")}</span>Zusammen</div><div class="val"><span data-count="${Math.round(sOpen)}">0</span><small>CHF</small></div><div class="foot">Summe aller offenen Wünsche</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("shield")}</span>Schon gespart</div><div class="val"><span data-count="${Math.round(sSaved)}">0</span><small>CHF</small></div><div class="foot">${sOpen ? num(sSaved / sOpen * 100) : 0} % vom Total</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("cal")}</span>Gekauft ${y}</div><div class="val"><span data-count="${Math.round(sum(boughtY, kauf))}">0</span><small>CHF</small></div><div class="foot">${boughtY.length} Käufe</div></div>
+  <div class="row in" style="justify-content:flex-end;margin-bottom:16px">${segHTML("wsc", [["all", "Beide"], ["NJ", esc(personName("NJ"))], ["VS", esc(personName("VS"))]], bud.wsc)}</div>
+  <div class="strip">
+    <div class="card kpi in"><div class="lbl">Offene Wünsche</div><div class="val"><span data-count="${open.length}">0</span></div><div class="foot">${open.filter(w => w.prio === "hoch").length} mit hoher Priorität</div></div>
+    <div class="card kpi in"><div class="lbl">Zusammen</div><div class="val"><span data-count="${Math.round(sOpen)}">0</span><small>CHF</small></div><div class="foot">Summe aller offenen Wünsche</div></div>
+    <div class="card kpi in"><div class="lbl">Schon gespart</div><div class="val"><span data-count="${Math.round(sSaved)}">0</span><small>CHF</small></div><div class="foot">${sOpen ? num(sSaved / sOpen * 100) : 0} % vom Total</div></div>
+    <div class="card kpi in"><div class="lbl">Gekauft ${y}</div><div class="val"><span data-count="${Math.round(sum(boughtY, kauf))}">0</span><small>CHF</small></div><div class="foot">${boughtY.length} ${boughtY.length === 1 ? "Kauf" : "Käufe"}</div></div>
   </div>
   <div class="wgrid mt">${open.map((w, i) => { const img = safeImg(w.img), link = safeLink(w.link), p = +w.preis || 0, gs = +w.gespart || 0;
-    return `<div class="wish in"><div class="pic">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icon("gift")}
-      <span class="chip l ${esc(w.prio || "mittel")}">${(PRIO[w.prio] || PRIO.mittel)[0]}</span>${bud.wsc === "all" ? `<span class="chip r ${w.wer === "NJ" ? "nj" : "vs"}">${w.wer === "NJ" ? "Nicola" : "Vanessa"}</span>` : ""}</div>
-      <div class="b"><div class="n">${esc(w.name || "(ohne Name)")}</div><div class="muted" style="font-size:.8rem">${esc(w.kat || "")}${w.notiz ? " · " + esc(w.notiz) : ""}</div>
+    return `<div class="wish in"><div class="pic ${img ? "" : "no"}">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icon("gift")}
+</div>
+      <div class="b"><div class="n">${esc(w.name || "(ohne Name)")}</div>
+        <div class="row" style="gap:4px"><span class="chip ${esc(w.prio || "mittel")}">${(PRIO[w.prio] || PRIO.mittel)[0]}</span>${bud.wsc === "all" ? who(w) : ""}</div>
+        <div class="hint">${esc(w.kat || "")}${w.notiz ? ", " + esc(w.notiz) : ""}</div>
         <div class="p">${p ? money(p) : "–"}</div>
         ${gs > 0 ? `<div class="pbar anim"><i style="--w:${p ? Math.min(100, gs / p * 100) : 0}%"></i></div><small class="muted">${money(gs)} gespart</small>` : ""}
-        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Zum Shop ↗</a>` : ""}</div></div>`; }).join("")
+        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>` : ""}</div></div>`; }).join("")
     || `<div class="card empty" style="grid-column:1/-1">Keine offenen Wünsche.</div>`}</div>
-  ${bought.length ? `<div class="card in mt"><h3>${icon("list")}Zuletzt gekauft</h3>
-    ${bought.slice(0, 10).map(w => `<div class="exp"><span class="e" style="background:var(--down-soft);color:var(--down)">${icon("gift")}</span>
-      <div class="m"><b>${esc(w.name || "")}</b><small>${w.kaufAm ? fmtDate(w.kaufAm) : "ohne Datum"} · ${esc(w.kat || "")}</small></div>${who(w)}<b>${money(kauf(w))}</b></div>`).join("")}</div>` : ""}`;
+  ${bought.length ? `<div class="card in mt"><h3>Zuletzt gekauft</h3>
+    ${bought.slice(0, 10).map(w => `<div class="exp"><span class="e">${icon("gift")}</span>
+      <div class="m"><b>${esc(w.name || "")}</b><small>${w.kaufAm ? fmtDate(w.kaufAm) : "ohne Datum"}, ${esc(w.kat || "")}</small></div>${who(w)}<b>${money(kauf(w))}</b></div>`).join("")}</div>` : ""}`;
 };
-bindView.budget_wuensche = v => { bindSeg(v, "wsc", s => { bud.wsc = s; setTimeout(() => render(true), 120); }); };
+bindView.budget_wuensche = v => { bindSeg(v, "wsc", s => { bud.wsc = s; setTimeout(() => render(true), 220); }); };
 
 /* ---------- Ferien-Übersicht ---------- */
 const FCATS = { "Shopping":["🛍️","#ec4899"], "Essen":["🍽️","#f97316"], "Drinks":["🍹","#a855f7"], "Ausflug / Event":["🎟️","#14b8a6"],
@@ -1706,23 +1913,23 @@ VIEWS.ferien_uebersicht = () => {
   const allCHF = trips.filter(x => (x.currency || "CHF") === "CHF").reduce((q, x) => q + (x.total || 0), 0);
   const groups = {}; trips.forEach(x => (groups[(x.start || "").slice(0, 4) || "Ohne Datum"] ||= []).push(x));
   return `
-  <div class="grid g4">
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("plane")}</span>Reisen ${y}</div><div class="val"><span data-count="${thisY.length}">0</span></div><div class="foot">${trips.length} insgesamt</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico warm">${icon("wallet")}</span>Ausgegeben ${y}</div>
-      <div class="val" style="font-size:1.45rem">${Object.entries(byCur).map(([c, v]) => money(v, c)).join(" · ") || money(0)}</div><div class="foot">Summe aller Reisen dieses Jahr</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("cal")}</span>${run ? "Läuft gerade" : "Nächste Reise"}</div>
-      <div class="val" style="font-size:1.3rem">${run ? esc((run.emoji || "") + " " + run.name) : next ? esc((next.emoji || "") + " " + next.name) : "–"}</div>
-      <div class="foot">${run ? money(run.total || 0, run.currency) + " bisher" : next ? `in ${days(t0, next.start) - 1} Tagen · ${fmtDate(next.start)}` : "keine geplant"}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("chart")}</span>Alle Reisen</div><div class="val"><span data-count="${Math.round(allCHF)}">0</span><small>CHF</small></div><div class="foot">Reisen in CHF zusammengezählt</div></div>
+  <div class="strip">
+    <div class="card kpi in"><div class="lbl">Reisen ${y}</div><div class="val"><span data-count="${thisY.length}">0</span></div><div class="foot">${trips.length} insgesamt</div></div>
+    <div class="card kpi in"><div class="lbl">Ausgegeben ${y}</div>
+      <div class="val md">${Object.entries(byCur).map(([c, v]) => money(v, c)).join(" + ") || money(0)}</div><div class="foot">Summe aller Reisen dieses Jahr</div></div>
+    <div class="card kpi in"><div class="lbl">${run ? "Läuft gerade" : "Nächste Reise"}</div>
+      <div class="val md">${run ? esc((run.emoji || "") + " " + run.name) : next ? esc((next.emoji || "") + " " + next.name) : "–"}</div>
+      <div class="foot">${run ? money(run.total || 0, run.currency) + " bisher" : next ? `in ${days(t0, next.start) - 1} Tagen, ${fmtDate(next.start)}` : "keine geplant"}</div></div>
+    <div class="card kpi in"><div class="lbl">Alle Reisen</div><div class="val"><span data-count="${Math.round(allCHF)}">0</span><small>CHF</small></div><div class="foot">Reisen in CHF zusammengezählt</div></div>
   </div>
-  <div class="card in mt"><h3>${icon("list")}Reisen</h3><div class="anim">
-    ${Object.keys(groups).sort().reverse().map(yy => `<div class="grp" style="padding-left:8px">${yy}</div>` + groups[yy].map(x => {
-      const b = +x.budget || 0, p = b ? (x.total || 0) / b : 0, col = p > 1 ? "var(--up)" : p > .85 ? "#f2b632" : "var(--down)";
+  <div class="card in mt"><h3>Reisen</h3><div class="anim">
+    ${Object.keys(groups).sort().reverse().map(yy => `<div class="year">${yy}</div>` + groups[yy].map(x => {
+      const b = +x.budget || 0, p = b ? (x.total || 0) / b : 0, col = p > 1 ? "var(--up)" : "var(--acc)";
       return `<div class="trip" data-t="${esc(x.id)}"><span class="badge">${esc(x.emoji || "🌴")}</span>
-        <div class="hname"><b>${esc(x.name)}${(x.memberEmails || []).length > 1 ? " 👥" : ""}</b><small>${fmtDate(x.start)}${x.end ? " – " + fmtDate(x.end) : ""}</small></div>
+        <div class="hname"><b>${esc(x.name)}</b><small>${(x.memberEmails || []).length > 1 ? "Geteilt, " : ""}${fmtDate(x.start)}${x.end ? " – " + fmtDate(x.end) : ""}</small></div>
         ${b ? `<div class="pbar"><i style="--w:${Math.min(100, p * 100)}%;background:${col}"></i></div>` : `<div></div>`}
-        <div style="text-align:right"><b>${money(x.total || 0, x.currency)}</b><br><small class="muted">${b ? num(p * 100) + " % von " + money(b, x.currency) : "kein Budget"}</small></div></div>`; }).join("")).join("")}
-  </div><div class="hint" style="margin-top:8px">Nur lesen – Ausgaben erfasst du in der Ferien-App.</div></div>`;
+        <div><b>${money(x.total || 0, x.currency)}</b><br><small class="muted">${b ? num(p * 100) + " % von " + money(b, x.currency) : "kein Budget"}</small></div></div>`; }).join("")).join("")}
+  </div><div class="hint" style="margin-top:8px">Nur lesen, Ausgaben erfasst du in der Ferien-App</div></div>`;
 };
 function ferienDetail(t){
   ferienExp(t.id);
@@ -1734,52 +1941,92 @@ function ferienDetail(t){
   const cl = Object.entries(cats).sort((a, b2) => b2[1] - a[1]), cmax = Math.max(1, ...cl.map(x => x[1]));
   const wl = Object.entries(who).sort((a, b2) => b2[1] - a[1]);
   return `
-  <div class="grid g4">
-    <div class="card kpi in"><div class="lbl"><span class="badge" style="width:34px;height:34px;font-size:1.1rem">${esc(t.emoji || "🌴")}</span>${esc(t.name)}</div>
+  <div class="strip">
+    <div class="card kpi in"><div class="lbl">${esc(t.name)}</div>
       <div class="val"><span data-count="${Math.round(tot)}">0</span><small>${esc(cur)}</small></div><div class="foot">${fmtDate(t.start)}${t.end ? " – " + fmtDate(t.end) : ""}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("wallet")}</span>Budget</div>
+    <div class="card kpi in"><div class="lbl">Budget</div>
       <div class="val" style="${b && tot > b ? "color:var(--up)" : ""}">${b ? money(b - tot, cur) : "–"}</div><div class="foot">${b ? (tot > b ? "über Budget" : "noch übrig von " + money(b, cur)) : "kein Budget gesetzt"}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("cal")}</span>Pro Tag</div>
+    <div class="card kpi in"><div class="lbl">Pro Tag</div>
       <div class="val">${nd ? money(tot / nd, cur) : "–"}</div><div class="foot">${nd ? nd + " Tage" : "ohne Enddatum"}</div></div>
-    <div class="card kpi in"><div class="lbl"><span class="ico">${icon("list")}</span>Ausgaben</div>
+    <div class="card kpi in"><div class="lbl">Ausgaben</div>
       <div class="val">${E ? `<span data-count="${E.length}">0</span>` : "…"}</div><div class="foot">${(t.people || []).length ? "Mitreisende: " + esc(t.people.join(", ")) : "&nbsp;"}</div></div>
   </div>
-  ${!E ? `<div class="card empty in mt">Lade Ausgaben …</div>` : `
+  ${!E ? `<div class="card mt" role="status" aria-label="Ausgaben werden geladen">${skRows(4)}</div>` : `
   <div class="grid g21 mt">
-    <div class="card in"><h3>${icon("chart")}Nach Kategorie</h3><div class="anim" style="margin-top:6px">${cl.map(([id, v], i) => { const [em, co] = fcat(t, id);
-      return `<div class="hrow" style="cursor:default"><div class="hname"><b>${em} ${esc(id || "Ohne")}</b><small>${tot ? num(v / tot * 100) : 0} %</small></div>
-        <div class="hbars"><div class="hb cur"><i style="--w:${v / cmax};--k:${i};background:${co}"></i><span>${money(v, cur)}</span></div></div><div></div></div>`; }).join("") || `<div class="hint">Noch keine Ausgaben.</div>`}</div></div>
-    <div class="card in"><h3>${icon("user")}Wer hat bezahlt</h3><div class="leg" style="margin-top:10px">${wl.map(([n, v]) => `<div><span>${esc(n)}</span><b>${money(v, cur)}</b></div>`).join("") || `<div class="hint">Keine Angaben.</div>`}</div></div>
+    <div class="card in"><h3>Nach Kategorie</h3><div class="anim focus">${cl.map(([id, v], i) => {
+      return `<div class="hrow"><div class="hname"><b>${esc(id || "Ohne")}</b><small>${tot ? num(v / tot * 100) : 0} %</small></div>
+        <div class="hbars"><div class="hb cur"><i style="--w:${v / cmax};--k:${i}"></i><span>${money(v, cur)}</span></div></div><div></div></div>`; }).join("") || `<div class="hint">Noch keine Ausgaben.</div>`}</div></div>
+    <div class="card in"><h3>Wer hat bezahlt</h3><div class="leg" style="margin-top:10px">${wl.map(([n, v]) => `<div><span>${esc(n)}</span><b>${money(v, cur)}</b></div>`).join("") || `<div class="hint">Keine Angaben.</div>`}</div></div>
   </div>
-  <div class="card in mt"><h3>${icon("list")}Letzte Ausgaben</h3>
-    ${[...E].sort((a, b2) => (b2.date || "").localeCompare(a.date || "") || (b2.createdAtMs || 0) - (a.createdAtMs || 0)).slice(0, 25).map(e => { const [em, co] = fcat(t, e.category);
-      return `<div class="exp"><span class="e" style="background:color-mix(in srgb,${co} 16%,transparent)">${em}</span>
-        <div class="m"><b>${esc(e.title)}</b><small>${fmtDate(e.date)} · ${esc(e.category || "")}${e.paidBy ? " · " + esc(e.paidBy) : ""}</small></div>
+  <div class="card in mt"><h3>Letzte Ausgaben</h3>
+    ${[...E].sort((a, b2) => (b2.date || "").localeCompare(a.date || "") || (b2.createdAtMs || 0) - (a.createdAtMs || 0)).slice(0, 25).map(e => {
+      return `<div class="exp"><span class="e">${fcat(t, e.category)[0]}</span>
+        <div class="m"><b>${esc(e.title)}</b><small>${fmtDate(e.date)}, ${esc(e.category || "")}${e.paidBy ? ", " + esc(e.paidBy) : ""}</small></div>
         <div style="text-align:right"><b>${money(base(e), cur)}</b>${e.currency && e.currency !== cur ? `<br><small class="muted">${money(+e.amount, e.currency)}</small>` : ""}</div></div>`; }).join("")}
   </div>`}`;
 }
+function closeTrip(){ if (!fer.sel) return; fer.sel = null; if (route === "ferien/uebersicht") render(true); doneLayer(closeTrip); }
 bindView.ferien_uebersicht = v => {
-  v.querySelectorAll("[data-t]").forEach(r => r.onclick = () => { fer.sel = r.dataset.t; render(true); $("#main").scrollTo({ top:0 }); });
+  v.querySelectorAll("[data-t]").forEach(r => {
+    const open = () => { const from = r.getBoundingClientRect();
+      fer.sel = r.dataset.t; openLayer(closeTrip); $("#main").scrollTop = 0; render(true);
+      // Die Zeile wächst zur Detailansicht
+      const box = v.getBoundingClientRect(), k = Math.max(.12, from.height / Math.min(box.height, innerHeight));
+      sp(v, [{ opacity:.2, transform:`translate(0,${from.top - box.top}px) scale(1,${k})` }, { opacity:1, transform:"none" }]); };
+    r.tabIndex = 0; r.setAttribute("role", "button"); r.onclick = open; r.onkeydown = e => { if (e.key === "Enter") open(); };
+  });
   if (fer.sel && FER.trips.some(x => x.id === fer.sel)) {
     $("#topActs").innerHTML = `<button class="btn ghost" id="ferBack">${icon("left")}Alle Reisen</button>`;
-    $("#ferBack").onclick = () => { fer.sel = null; render(true); };
+    $("#ferBack").onclick = closeTrip;
   }
+};
+
+/* ---------- Hochzeit ---------- */
+VIEWS.hochzeit = () => {
+  const g = srcGate("hochzeit"); if (g) return g;
+  if (SRC.hochzeit.err) return `<div class="card empty in"><div class="big">${icon("rings")}</div><h3>Hochzeit nicht lesbar</h3><p>${esc(SRC.hochzeit.err)}</p></div>`;
+  const h = hocS(), lists = {};
+  h.tasks.forEach(t => (lists[t.list || "Allgemein"] ||= []).push(t));
+  const kpi = (l, n, f) => `<div class="card kpi in"><div class="lbl">${l}</div><div class="val"><span data-count="${n}">0</span></div><div class="foot">${f}</div></div>`;
+  return `
+  <div class="strip">
+    ${kpi("Zugesagt", h.yes, `von ${num(h.all)} Personen`)}${kpi("Noch offen", h.open, `${num(h.wait)} davon eingeladen`)}
+    ${kpi("Abgesagt", h.no, h.all ? num(h.no / h.all * 100) + " % der Gäste" : "&nbsp;")}${kpi("Aufgaben offen", h.tasks.length, `${num(h.done)} erledigt`)}
+  </div>
+  <div class="grid g21 mt" style="align-items:start">
+    <div class="card in"><h3>Aufgaben</h3>
+      ${Object.entries(lists).map(([l, T]) => `<div class="year">${esc(l)}</div>${T.map(t => `<div class="exp"><span class="e">${icon("check")}</span><div class="m"><b>${esc(t.title)}</b><small>${esc(t.who || "Für alle")}</small></div></div>`).join("")}`).join("")
+        || `<p class="hint">${HOC.err.tasks ? "Aufgaben nicht lesbar" : "Alles erledigt"}</p>`}</div>
+    <div class="grid" style="align-content:start">
+      <div class="card kpi in"><h3>Budget</h3>${HOC.err.budget ? `<p class="hint">Dieses Konto darf das Hochzeitsbudget nicht sehen.</p>` : `
+        <div class="val"><span data-count="${Math.round(h.paid)}">0</span><small>von ${money(h.planned)} bezahlt</small></div>
+        <div class="pbar anim" style="margin:12px 0"><i style="--w:${h.planned ? Math.min(100, h.paid / h.planned * 100) : 0}%"></i></div>
+        <div class="leg"><div><span>Noch zu bezahlen</span><b>${money(h.rest)}</b></div>${h.gift ? `<div><span>Einnahmen und Geschenke</span><b>${money(h.gift)}</b></div>` : ""}</div>`}</div>
+      ${h.due.length ? `<div class="card in"><h3>Nächste Zahlungen</h3><div class="leg" style="margin-top:8px">${h.due.slice(0, 5).map(b => `<div><span>${esc(b.name)}<br><span class="${b.due < isoDay() ? "bad-t" : "muted"}">${b.due < isoDay() ? "überfällig seit" : "bis"} ${fmtDate(b.due)}</span></span><b>${money(b.rest)}</b></div>`).join("")}</div></div>` : ""}
+      ${h.all ? `<div class="card in"><h3>Antworten</h3>${shareBar([["Zugesagt", h.yes], ["Noch offen", h.open], ["Abgesagt", h.no]].filter(x => x[1]).map(([l, v]) => ({ l, v, txt:num(v) })))}</div>` : ""}
+    </div>
+  </div>
+  <p class="hint">Nur lesen, bearbeiten in der Hochzeit-App</p>`;
+};
+bindView.hochzeit = () => {
+  $("#topActs").innerHTML = `<a class="btn" href="${esc((S.settings.hochzeitUrl || "../Wedding/").trim())}" target="_blank" rel="noopener">${icon("ext")}Hochzeit-App öffnen</a>`;
 };
 
 /* ---------- Einstellungen: Verbundene Apps ---------- */
 VIEWS.einstellungen_apps = () => {
   const s = S.settings;
   return `
-  <div class="card in"><h3>${icon("link")}Verbundene Apps</h3>
+  <div class="card in"><h3>Verbundene Apps</h3>
     <div class="hint">Home liest die Daten dieser Apps nur, um dir Übersichten zu zeigen. Bearbeiten machst du weiterhin in der jeweiligen App.</div>
     ${Object.entries(SRC).map(([n, x]) => `<div class="src"><span class="ico">${icon(x.icon)}</span>
-      <div style="flex:1;min-width:0"><b>${x.label}</b><div class="hint">${x.state === "ok" ? "Verbunden als " + esc(x.user?.email) + (x.err ? " · Fehler: " + esc(x.err) : "") : x.state === "verify" ? "E-Mail noch nicht bestätigt" : x.state === "laden" ? "Lade …" : "Nicht verbunden"} · Projekt ${x.cfg.projectId}</div></div>
+      <div style="flex:1;min-width:0"><b>${x.label}</b><div class="hint">${x.state === "ok" ? "Verbunden als " + esc(x.domain ? (x.user?.email || "").split("@")[0] : x.user?.email) + (x.err ? ", Fehler: " + esc(x.err) : "") : x.state === "verify" ? "E-Mail noch nicht bestätigt" : x.state === "laden" ? "Wird geladen" : "Nicht verbunden"}, Projekt ${x.cfg.projectId}</div></div>
       <span class="dot ${x.state === "ok" ? (x.err ? "warn" : "ok") : "bad"}"></span>
       ${x.state === "ok" ? `<button class="btn sm ghost" data-disc="${n}">Trennen</button>` : `<button class="btn sm acc" data-connect="${n}">Verbinden</button>`}</div>`).join("")}
   </div>
-  <div class="card in mt"><h3>${icon("ext")}Adressen der Apps</h3>
+  <div class="card in mt"><h3>Adressen der Apps</h3>
     <div class="set"><div class="t"><b>Ferien-App</b><span>Für den Reiter «Ferien-App». Standard <code>../Ferien/</code></span></div><input id="sFerien" value="${esc(s.ferienUrl)}" placeholder="../Ferien/"></div>
-    <div class="set"><div class="t"><b>Budgetplaner</b><span>Für den Knopf «Budgetplaner öffnen», z.B. <code>../Budgetplaner/</code></span></div><input id="sBudget" value="${esc(s.budgetUrl)}" placeholder="optional"></div>
+    <div class="set"><div class="t"><b>Budgetplaner</b><span>Für den Knopf «Budgetplaner öffnen»</span></div><input id="sBudget" value="${esc(s.budgetUrl)}" placeholder="../Budgetplaner/"></div>
+    <div class="set"><div class="t"><b>Hochzeit-App</b><span>Für den Knopf «Hochzeit-App öffnen»</span></div><input id="sHoch" value="${esc(s.hochzeitUrl)}" placeholder="../Wedding/"></div>
   </div>`;
 };
 bindView.einstellungen_apps = v => {
@@ -1787,6 +2034,7 @@ bindView.einstellungen_apps = v => {
   v.querySelectorAll("[data-disc]").forEach(b => b.onclick = () => disconnectSrc(b.dataset.disc));
   $("#sFerien").onchange = e => { S.settings.ferienUrl = e.target.value.trim() || "../Ferien/"; save(); toast("Gespeichert"); };
   $("#sBudget").onchange = e => { S.settings.budgetUrl = e.target.value.trim(); save(); toast("Gespeichert"); };
+  $("#sHoch").onchange = e => { S.settings.hochzeitUrl = e.target.value.trim(); save(); toast("Gespeichert"); };
 };
 
 /* ---------- Als App installieren (Handy, Tablet, Computer) ---------- */
@@ -1794,7 +2042,7 @@ let installEvt = null;
 const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; renderFoot(); });
-addEventListener("appinstalled", () => { installEvt = null; renderFoot(); toast("Home ist jetzt als App installiert ✓"); });
+addEventListener("appinstalled", () => { installEvt = null; renderFoot(); toast("Home ist jetzt als App installiert"); });
 async function installApp(){
   if (installEvt) {
     installEvt.prompt();
@@ -1802,7 +2050,7 @@ async function installApp(){
     if (r.outcome === "accepted") toast("Wird installiert …");
     return;
   }
-  const step = (n, t) => `<div class="file"><span class="chip info">${n}</span><span style="white-space:normal">${t}</span></div>`;
+  const step = (n, t) => `<div class="file"><span class="chip info">${n}</span><span class="wrap">${t}</span></div>`;
   openDlg(`<h2>Home als App installieren</h2>
     ${isIOS() ? `<div class="hint">iPhone / iPad – in <b>Safari</b>:</div><div class="files">
       ${step(1, "Unten auf das Teilen-Symbol tippen (Quadrat mit Pfeil).")}${step(2, "«Zum Home-Bildschirm» wählen.")}${step(3, "«Hinzufügen» – fertig, Home erscheint als App-Symbol.")}</div>`
@@ -1816,10 +2064,11 @@ async function installApp(){
 }
 
 /* ---------- Start ---------- */
+if (history.state?.layer) history.replaceState(null, "");
 applyTheme(); applySpring(); navigate(); initBackup(); initCloud();
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
-window.addEventListener("resize", () => $$(".seg").forEach(moveThumb));
+window.addEventListener("resize", () => $$(".seg,.mbar").forEach(moveThumb));
 </script>
 </body>
 </html>

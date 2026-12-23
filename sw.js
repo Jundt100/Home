@@ -1,6 +1,9 @@
 // Service Worker der Home-App: macht die App installierbar und offline startbar.
 // Bei jeder Änderung an index.html o. Ä. VERSION erhöhen, damit Geräte die neue Fassung laden.
-const VERSION = "home-v3";
+const VERSION = "home-v4";
+// Firebase-Bibliotheken: eigener Cache ohne VERSION, damit ein Update der App sie nicht löscht.
+// Der Name darf nicht mit "home-" beginnen (siehe activate).
+const FBCACHE = "homefb-10.14.1";
 const SHELL = [
   "./",
   "./index.html",
@@ -31,7 +34,8 @@ self.addEventListener("fetch", e => {
   // Firebase-Bibliotheken (feste Versionsnummer in der URL): einmal laden, dann aus dem Cache
   if (url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/")) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
-      const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res;
+      if (res.ok) { const copy = res.clone(); caches.open(FBCACHE).then(c => c.put(req, copy)); }
+      return res;
     })));
     return;
   }
@@ -42,7 +46,7 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); } return res; })
         .catch(() => caches.match("./index.html"))
     );
     return;
