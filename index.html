@@ -287,6 +287,25 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 .exp .m{flex:1;min-width:0}.exp .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .exp .m small{color:var(--muted)}
 
+/* ---------- Geräte und Garantien ---------- */
+.gfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gfilter input{flex:1 1 200px;width:auto} .gfilter select{width:auto;flex:0 1 180px}
+.gr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(80px,1fr) 128px;gap:16px;align-items:center;width:calc(100% + 24px);min-height:64px;padding:8px 12px;margin:0 -12px;border:0;background:none;border-radius:var(--r2);text-align:left;cursor:pointer;transition:background-color .15s}
+.gr:hover{background:var(--sunk)}
+.gr .m,.gr .r{min-width:0}
+.gr .r{grid-column:3;grid-row:1;text-align:right;font-variant-numeric:tabular-nums}
+.gr b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr b svg{width:14px;height:14px;margin-left:6px;vertical-align:-2px;color:var(--muted)}
+.gr .pbar.leer{background:none}
+.gr.bald .r b{color:var(--warn)} .gr.bald .pbar i{background:#d97706}
+.gr.ab b,.gr.ohne .r b{color:var(--muted)}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+.notiz{white-space:pre-wrap;overflow-wrap:anywhere}
+.beleg{display:block;width:100%;border-radius:var(--r2);border:1px solid var(--line);margin-bottom:12px}
+[hidden]{display:none!important}
+
 /* ---------- Anmeldung ---------- */
 #auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:auto;background:var(--bg)}
 #auth[hidden]{display:none}
@@ -351,6 +370,8 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   .set>select,.set>input{max-width:none}
   .trip{grid-template-columns:auto minmax(0,1fr) auto}.trip .pbar{grid-column:1 / -1}
   .cols{gap:4px}
+  .gr{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px} .gr .r{grid-column:2} .gr .pbar{grid-column:1 / -1} .gr .pbar.leer{display:none}
+  .gfilter input{flex-basis:100%} .gfilter select{flex:1 1 40%}
   .ag{grid-template-columns:56px minmax(0,1fr) auto;gap:12px}
   #ferienHost{height:calc(100dvh - 190px);padding:0 16px 16px}
 }
@@ -430,6 +451,8 @@ const IC = {
   left:'<path d="m15 6-6 6 6 6"/>',
   menu:'<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
   rings:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="m7.5 5 1.5 2.5L10.500 5M13.500 5 15 7.500 16.500 5"/>',
+  clip:'<path d="m19.5 11.500-7.800 7.800a4.600 4.600 0 0 1-6.500-6.500l8.300-8.300a3.100 3.100 0 0 1 4.400 4.400l-8.300 8.300a1.500 1.500 0 0 1-2.200-2.200l7.300-7.300"/>',
+  cam:'<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
   check:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.500 12 2.500 2.500 4.500-5"/>'
 };
 const icon = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24">${IC[n] || ""}</svg>`;
@@ -478,7 +501,7 @@ function save(silent){
   if (!silent) scheduleBackup();
 }
 const hasData = () => S.heizung.geraete.length > 0 || S.heizung.perioden.length > 0;
-const exportJSON = () => JSON.stringify({ ...S, exportiert:new Date().toISOString() }, null, 2);
+const exportJSON = () => JSON.stringify({ ...S, garantien:GAR.ready || GAR.list.length ? GAR.list : undefined, exportiert:new Date().toISOString() }, null, 2);
 
 /* ---------- Federn (Spring-Animationen) ---------- */
 const FEDER = { weich:{ z:.72, d:.35 }, normal:{ z:.86, d:.3 }, straff:{ z:1, d:.2 } };   // z = Dämpfung, d = Dauer in s
@@ -583,14 +606,14 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- Dialog ---------- */
-let dlgFrom = null;
+let dlgFrom = null, dlgKeep = false;   // dlgKeep: Formular, ein Tipp daneben schliesst nicht
 /* Bewegung zwischen Ausgangs-Element und grosser Ansicht */
 function growFrame(el, rect){
   const r = el.getBoundingClientRect();
   return { opacity:.2, transform:`translate(${rect.left + rect.width / 2 - r.left - r.width / 2}px,${rect.top + rect.height / 2 - r.top - r.height / 2}px) scale(${rect.width / r.width},${rect.height / r.height})` };
 }
 function openDlg(html, bind, from){
-  const d = $("#dlg"), wasOpen = d.open; $("#dlgBody").innerHTML = html; dlgFrom = from || null;
+  const d = $("#dlg"), wasOpen = d.open; $("#dlgBody").innerHTML = html; dlgFrom = from || null; dlgKeep = false;
   if (!wasOpen) { d.showModal(); openLayer(closeDlg); }
   sp(d, [from ? growFrame(d, from.getBoundingClientRect()) : { opacity:0, transform:"translateY(12px) scale(.98)" }, { opacity:1, transform:"none" }]);
   d.querySelectorAll("[data-close]").forEach(b => b.onclick = closeDlg);
@@ -603,7 +626,7 @@ function closeDlg(){
   setTimeout(() => { d.close(); d.getAnimations().forEach(a => a.cancel()); }, 170);
 }
 $("#dlg").addEventListener("close", () => doneLayer(closeDlg));
-$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") closeDlg(); });
+$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg" && !dlgKeep) closeDlg(); });
 function ask(title, text, ok = "OK", danger = false){
   return new Promise(res => {
     let val = false;
@@ -620,7 +643,8 @@ const NAV = [
     { id:"heizung", label:"Heizung", icon:"flame", children:[
       { id:"heizung/vergleich", label:"Vergleich" },
       { id:"heizung/ablesung", label:"Ablesung erfassen" },
-      { id:"heizung/radiatoren", label:"Radiatoren & Objekt" } ] } ] },
+      { id:"heizung/radiatoren", label:"Radiatoren & Objekt" } ] },
+    { id:"garantien", label:"Geräte & Garantien", icon:"shield" } ] },
   { group:"Finanzen", items:[
     { id:"budget", label:"Budget", icon:"wallet", children:[
       { id:"budget/monat", label:"Monat & Jahr" },
@@ -642,7 +666,7 @@ const NAV = [
       { id:"einstellungen/app", label:"App & Installation" } ] } ] }
 ];
 const TITLES = {
-  "dashboard":["", "Übersicht"], "hochzeit":["Freizeit", "Hochzeit"], "heizung/vergleich":["Wohnung › Heizung", "Verbrauch im Vergleich"],
+  "dashboard":["", "Übersicht"], "garantien":["Wohnung", "Geräte & Garantien"], "hochzeit":["Freizeit", "Hochzeit"], "heizung/vergleich":["Wohnung › Heizung", "Verbrauch im Vergleich"],
   "heizung/ablesung":["Wohnung › Heizung", "Ablesung erfassen"], "heizung/radiatoren":["Wohnung › Heizung", "Radiatoren & Objekt"],
   "budget/monat":["Finanzen › Budget", "Budget"], "budget/wuensche":["Finanzen › Budget", "Wünsche"],
   "ferien/uebersicht":["Freizeit › Ferien", "Ferien-Übersicht"], "ferien/app":["Freizeit › Ferien", "Ferien-App"],
@@ -1037,6 +1061,246 @@ bindView.heizung_radiatoren = v => {
 };
 
 /* =====================================================================
+   GERÄTE & GARANTIEN
+   Jedes Gerät ist ein eigenes Dokument home/{uid}/garantien/{id}.
+   Quittungen (PDF oder Foto) liegen in Stücken unter home/{uid}/belege,
+   weil ein Firestore-Dokument höchstens 1 MB gross sein darf.
+   ===================================================================== */
+const GARKEY = "home.garantien.v1", STUECK = 900000, MAXPDF = 8e6, WARN_MONATE = 2;
+const GAR = { list:[], ready:false, err:"", unsub:null };
+let gf = { q:"", raum:"", kat:"", st:"alle" };
+const KATEGORIEN = ["Küche", "Haushalt", "Elektronik", "Möbel", "Werkzeug", "Garten", "Fahrzeug", "Sport"];
+const DAUER = [[0, "Keine Garantie"], [12, "1 Jahr"], [24, "2 Jahre"], [36, "3 Jahre"], [60, "5 Jahre"], [84, "7 Jahre"], [120, "10 Jahre"]];
+function addMonths(s, n){
+  const [y, m, d] = s.split("-").map(Number), last = new Date(y, m + n, 0).getDate();
+  return isoDay(new Date(y, m - 1 + n, Math.min(d, last), 12));
+}
+function normG(d){
+  if (!d || typeof d !== "object") return null;
+  const s = k => typeof d[k] === "string" ? d[k] : "", day = k => /^\d{4}-\d\d-\d\d$/.test(d[k]) ? d[k] : "", okId = x => typeof x === "string" && /^[\w-]{1,40}$/.test(x);
+  return { id:okId(d.id) ? d.id : uid() + uid(), name:s("name"), marke:s("marke"), serie:s("serie"), raum:s("raum"), kat:s("kat"), haendler:s("haendler"),
+    preis:d.preis == null || d.preis === "" || isNaN(+d.preis) ? null : +d.preis, kauf:day("kauf"), monate:Math.max(0, Math.min(1200, Math.round(+d.monate) || 0)), bis:day("bis"),
+    notiz:s("notiz"), link:s("link"),
+    belege:(Array.isArray(d.belege) ? d.belege : []).filter(b => b && okId(b.id) && b.teile > 0 && b.teile <= 20)
+      .map(b => ({ id:b.id, name:String(b.name || "Quittung"), typ:b.typ === "application/pdf" ? "application/pdf" : "image/jpeg", size:+b.size || 0, teile:Math.round(b.teile) })) };
+}
+try { GAR.list = (JSON.parse(localStorage.getItem(GARKEY)) || []).map(normG).filter(Boolean); } catch {}
+const garOk = () => !!(fb && db && cloud.state === "ok" && cloud.user && GAR.ready && !GAR.err);
+const garRef = (...p) => fb.doc(db, "home", cloud.user.uid, ...p);
+function stopGar(){ if (GAR.unsub) GAR.unsub(); GAR.unsub = null; GAR.ready = false; GAR.err = ""; }
+function clearGar(){ stopGar(); GAR.list = []; localStorage.removeItem(GARKEY); }
+function startGar(user){
+  const show = () => { if (route === "garantien" || route === "dashboard") render(false); };
+  GAR.unsub = fb.onSnapshot(fb.collection(db, "home", user.uid, "garantien"), { includeMetadataChanges:true }, snap => {
+    if (snap.metadata.fromCache && snap.empty && GAR.list.length) return;   // offline ohne Zwischenspeicher: lokale Kopie behalten
+    const list = snap.docs.map(x => normG({ ...x.data(), id:x.id })), sort = l => [...l].sort((a, b) => a.id < b.id ? -1 : 1);
+    const neu = canon(sort(list)) !== canon(sort(GAR.list)), first = !GAR.ready;
+    GAR.ready = true; GAR.err = "";
+    if (neu) { GAR.list = list; localStorage.setItem(GARKEY, JSON.stringify(list)); scheduleBackup(); }
+    if (neu || first) show();
+  }, e => { GAR.err = e.code || e.message; show(); });
+}
+/* Offline erfüllt sich das Promise erst mit der Verbindung. Darum nie darauf warten, nur Fehler melden. */
+const garTrack = p => p.catch(e => toast(e.code === "permission-denied" ? "Nicht gespeichert: Die neuen Firestore-Regeln fehlen noch." : "Speichern fehlgeschlagen: " + (e.message || e)));
+function putBeleg(b, bytes){
+  for (let i = 0; i < b.teile; i++) garTrack(fb.setDoc(garRef("belege", b.id + "_" + i), { d:fb.Bytes.fromUint8Array(bytes.slice(i * STUECK, (i + 1) * STUECK)) }));
+}
+const delBeleg = b => { for (let i = 0; i < b.teile; i++) garTrack(fb.deleteDoc(garRef("belege", b.id + "_" + i))); };
+const putGar = g => { const { id, ...d } = g; garTrack(fb.setDoc(garRef("garantien", id), d)); };
+const delGar = g => { g.belege.forEach(delBeleg); garTrack(fb.deleteDoc(garRef("garantien", g.id))); };
+async function readBeleg(b){
+  const t = await Promise.all(Array.from({ length:b.teile }, (_, i) => fb.getDoc(garRef("belege", b.id + "_" + i))));
+  if (t.some(x => !x.exists())) throw new Error("Beleg unvollständig");
+  return new Blob(t.map(x => x.data().d.toUint8Array()), { type:b.typ });
+}
+/* Fotos werden verkleinert, PDF bleiben unverändert */
+async function prepBeleg(file){
+  let blob = file, typ = "application/pdf", name = file.name || "Quittung";
+  if (file.type !== typ && !/\.pdf$/i.test(name)) {
+    typ = "image/jpeg";
+    const im = await createImageBitmap(file), k = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    blob = await new Promise(r => c.toBlob(r, typ, .82)); name = name.replace(/\.\w+$/, "") + ".jpg";
+  } else if (file.size > MAXPDF) throw new Error("gross");
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  if (!bytes.length) throw new Error("leer");
+  return { b:{ id:uid() + uid(), name, typ, size:bytes.length, teile:Math.ceil(bytes.length / STUECK) }, bytes };
+}
+/* Backup-Ordner: jede Quittung einmal als eigene Datei, nie überschreiben */
+const belegFile = b => `beleg_${b.id}_${b.name.replace(/[^\p{L}\p{N}._-]+/gu, "_").slice(-60)}`;
+async function backupBelege(){
+  if (!garOk()) return 0;
+  let fehlt = 0;
+  for (const b of GAR.list.flatMap(g => g.belege)) {
+    if (await exists(belegFile(b))) continue;
+    try { await writeFile(belegFile(b), await readBeleg(b)); } catch { fehlt++; }
+  }
+  return fehlt;
+}
+async function importGar(list){
+  for (const g of list) {
+    putGar(g);
+    // Quittung aus dem Backup-Ordner zurückholen, falls sie in der Cloud fehlt
+    for (const b of g.belege) try {
+      if ((await fb.getDoc(garRef("belege", b.id + "_0"))).exists() || !dir || perm !== "granted") continue;
+      putBeleg(b, new Uint8Array(await (await (await dir.getFileHandle(belegFile(b))).getFile()).arrayBuffer()));
+    } catch {}
+  }
+}
+
+/* Garantie-Stand: st = ok | bald | ab | ohne */
+function garS(g){
+  const end = g.bis || (g.kauf && g.monate ? addMonths(g.kauf, g.monate) : "");
+  if (!end) return { st:"ohne", end, left:0, txt:"Ohne Garantie", p:0 };
+  const t0 = isoDay(), left = days(t0, end) - 1, all = g.kauf ? days(g.kauf, end) - 1 : 0;
+  const txt = left < 0 ? "Abgelaufen" : left === 0 ? "Endet heute" : left <= 60 ? `Noch ${left} ${left === 1 ? "Tag" : "Tage"}` : left < 730 ? `Noch ${Math.round(left / 30.44)} Monate` : `Noch ${num(left / 365.25, 1)} Jahre`;
+  return { st:left < 0 ? "ab" : t0 >= addMonths(end, -WARN_MONATE) ? "bald" : "ok", end, left, txt, p:left > 0 && all > 0 ? Math.min(1, left / all) : 0 };
+}
+const uniq = (k, more = []) => [...new Set([...GAR.list.map(g => g[k]), ...more].filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
+function garRows(){
+  const q = gf.q.toLowerCase(), rang = { bald:0, ok:0, ohne:1, ab:2 };
+  const L = GAR.list.map(g => ({ g, s:garS(g) })).filter(({ g, s }) =>
+    (!gf.raum || g.raum === gf.raum) && (!gf.kat || g.kat === gf.kat) && (gf.st === "alle" || (gf.st === "ab" ? s.st === "ab" : s.st === "ok" || s.st === "bald"))
+    && (!q || [g.name, g.marke, g.serie, g.raum, g.kat, g.haendler, g.notiz].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => rang[a.s.st] - rang[b.s.st] || (a.s.st === "ab" ? b.s.end.localeCompare(a.s.end) : a.s.end.localeCompare(b.s.end)) || a.g.name.localeCompare(b.g.name, "de"));
+  return L.map(({ g, s }) => `<button class="gr ${s.st}" data-id="${g.id}">
+    <span class="m"><b>${esc(g.name)}${g.belege.length ? icon("clip") : ""}</b><small>${esc([g.marke, g.raum || g.kat].filter(Boolean).join(", ")) || "&nbsp;"}</small></span>
+    <span class="r"><b>${s.txt}</b><small>${s.end ? (s.st === "ab" ? "am " : "bis ") + fmtDate(s.end) : "&nbsp;"}</small></span>
+    ${s.p ? `<span class="pbar"><i style="--w:${s.p * 100}%"></i></span>` : `<span class="pbar leer"></span>`}</button>`).join("")
+    || `<p class="hint">Kein Gerät passt zu dieser Auswahl.</p>`;
+}
+VIEWS.garantien = () => {
+  const G = GAR.list;
+  const hinweis = GAR.err ? `<div class="status" style="margin-bottom:16px"><span class="dot bad"></span><div><b>${GAR.err === "permission-denied" ? "Neue Firestore-Regeln fehlen" : "Geräte konnten nicht geladen werden"}</b>
+    <div class="hint">${GAR.err === "permission-denied" ? "Füge den Inhalt von 02_Code/firestore.rules in der Firebase-Konsole unter Firestore Database › Regeln ein und veröffentliche ihn. Danach Home neu laden." : esc(GAR.err)}</div></div></div>` : "";
+  if (!G.length) {
+    if (!GAR.ready && !GAR.err && (cloud.state === "ok" || cloud.state === "laden")) return skPage("Geräte");
+    return hinweis + `<div class="card empty in"><div class="big">${icon("shield")}</div><h3>Noch keine Geräte</h3>
+      <p>Erfasse Geräte und Produkte mit Kaufdatum und Quittung. Zwei Monate bevor eine Garantie endet, steht es auf der Übersicht.</p>
+      <button class="btn acc" data-neu ${garOk() ? "" : "disabled"}>${icon("plus")}Gerät erfassen</button></div>`;
+  }
+  const s = G.map(g => ({ g, s:garS(g) })), an = s.filter(x => x.s.st === "ok" || x.s.st === "bald"), bald = s.filter(x => x.s.st === "bald");
+  const sel = (id, label, all, opts, cur) => opts.length ? `<select id="${id}" aria-label="${label}"><option value="">${all}</option>${opts.map(o => `<option ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>` : "";
+  return hinweis + `
+  <div class="strip s3">
+    <div class="card kpi in"><div class="lbl">In Garantie</div><div class="val"><span data-count="${an.length}">0</span></div><div class="foot">von ${G.length} ${G.length === 1 ? "Gerät" : "Geräten"}</div></div>
+    <div class="card kpi in"><div class="lbl">Endet bald</div><div class="val"><span data-count="${bald.length}">0</span></div><div class="foot">in den nächsten ${WARN_MONATE} Monaten</div></div>
+    <div class="card kpi in"><div class="lbl">Kaufpreis</div><div class="val"><span data-count="${Math.round(an.reduce((t, x) => t + (x.g.preis || 0), 0))}">0</span></div><div class="foot">CHF, noch in Garantie</div></div>
+  </div>
+  <div class="card in mt">
+    <div class="gfilter"><input id="gQ" type="search" value="${esc(gf.q)}" placeholder="Suchen" aria-label="Geräte suchen">
+      ${sel("gRaum", "Raum", "Alle Räume", uniq("raum"), gf.raum)}${sel("gKat", "Kategorie", "Alle Kategorien", uniq("kat"), gf.kat)}
+      ${segHTML("gst", [["alle", "Alle"], ["an", "In Garantie"], ["ab", "Abgelaufen"]], gf.st)}</div>
+    <div class="anim" id="gRows">${garRows()}</div></div>`;
+};
+bindView.garantien = v => {
+  if (GAR.list.length) $("#topActs").innerHTML = `<button class="btn acc" data-neu ${garOk() ? "" : "disabled"}>${icon("plus")}Gerät erfassen</button>`;
+  $$("[data-neu]").forEach(b => b.onclick = () => garForm(null));
+  const rows = $("#gRows"); if (!rows) return;
+  const upd = () => { rows.innerHTML = garRows(); };
+  rows.onclick = e => { const r = e.target.closest("[data-id]"), g = r && GAR.list.find(x => x.id === r.dataset.id); if (g) garDetail(g, r); };
+  $("#gQ").oninput = e => { gf.q = e.target.value.trim(); upd(); };
+  for (const [id, k] of [["#gRaum", "raum"], ["#gKat", "kat"]]) { const el = $(id); if (el) { gf[k] = el.value; el.onchange = () => { gf[k] = el.value; upd(); }; } else gf[k] = ""; }
+  bindSeg(v, "gst", x => { gf.st = x; upd(); });
+  upd();
+};
+const kb = n => n < 1e6 ? num(Math.max(1, n / 1000)) + " KB" : num(n / 1e6, 1) + " MB";
+function garDetail(g, from){
+  const s = garS(g), chip = { ok:"down", bald:"mittel", ab:"up", ohne:"" }[s.st];
+  const kv = [["Garantie bis", s.end && fmtDate(s.end)], ["Gekauft am", g.kauf && fmtDate(g.kauf)], ["Händler", g.haendler], ["Preis", g.preis == null ? "" : "CHF " + (g.preis % 1 ? new Intl.NumberFormat("de-CH", { minimumFractionDigits:2, maximumFractionDigits:2 }).format(g.preis) : num(g.preis))],
+    ["Marke", g.marke], ["Seriennummer", g.serie], ["Raum", g.raum], ["Kategorie", g.kat]].filter(x => x[1]);
+  openDlg(`<div class="row between"><h2>${esc(g.name)}</h2><span class="chip ${chip}">${s.txt}</span></div>
+    <dl class="kv">${kv.map(([l, w]) => `<dt>${l}</dt><dd>${esc(w)}</dd>`).join("")}</dl>
+    ${g.notiz ? `<div class="notiz">${esc(g.notiz)}</div>` : ""}
+    ${/^https?:\/\//i.test(g.link) ? `<a href="${esc(g.link)}" target="_blank" rel="noopener noreferrer">Link öffnen</a>` : ""}
+    ${g.belege.length ? `<div class="files" style="margin:0">${g.belege.map((b, i) => `<div class="file">${icon("clip")}<span>${esc(b.name)}</span><small class="muted">${kb(b.size)}</small><button class="btn sm" data-b="${i}">Ansehen</button></div>`).join("")}</div>` : `<div class="hint">Keine Quittung hinterlegt</div>`}
+    <div class="dbtns"><button class="btn danger" id="gDel" style="margin-right:auto" ${garOk() ? "" : "disabled"}>Löschen</button>
+      <button class="btn ghost" data-close>Schliessen</button><button class="btn acc" id="gEdit" ${garOk() ? "" : "disabled"}>Bearbeiten</button></div>`, d => {
+    $("#gEdit").onclick = () => garForm(g);
+    $("#gDel").onclick = async () => {
+      if (!await ask("Gerät löschen?", `<b>${esc(g.name)}</b> wird mit ${g.belege.length ? "allen Quittungen" : "allen Angaben"} aus der Cloud entfernt.`, "Löschen", true)) return;
+      delGar(g); toast(`${g.name} gelöscht`);
+    };
+    d.querySelectorAll("[data-b]").forEach(b => b.onclick = () => garBeleg(g, g.belege[+b.dataset.b]));
+  }, from);
+}
+async function garBeleg(g, b){
+  openDlg(`<h2>${esc(b.name)}</h2><div id="bBox"><div class="sk" style="height:240px"></div></div>
+    <div class="dbtns"><button class="btn ghost" id="bBack" style="margin-right:auto">${icon("left")}${esc(g.name)}</button><button class="btn" data-close>Schliessen</button></div>`,
+    () => { $("#bBack").onclick = () => garDetail(g); });
+  const box = $("#bBox");
+  try {
+    if (!fb || !cloud.user) throw new Error("offline");
+    const blob = await readBeleg(b); if (!box.isConnected) return;
+    const url = URL.createObjectURL(blob);
+    box.innerHTML = `${b.typ === "image/jpeg" ? `<img class="beleg" src="${url}" alt="${esc(b.name)}">` : ""}
+      <div class="row"><a class="btn ${b.typ === "image/jpeg" ? "" : "acc"}" href="${url}" target="_blank" rel="noopener">${icon("ext")}Öffnen</a><a class="btn" href="${url}" download="${esc(b.name)}">${icon("dl")}Herunterladen</a></div>`;
+    $("#dlg").addEventListener("close", () => setTimeout(() => URL.revokeObjectURL(url), 60000), { once:true });
+  } catch (e) { if (box.isConnected) box.innerHTML = `<div class="hint">${e.message === "Beleg unvollständig" ? "Diese Quittung ist in der Cloud nicht vollständig. Lade sie beim Gerät neu hoch." : "Die Quittung konnte nicht geladen werden. Prüfe die Internetverbindung und versuche es nochmals."}</div>`; }
+}
+function garForm(g){
+  const x = g || normG({ monate:24, kauf:isoDay() }), neu = [], weg = [];
+  const dauer = DAUER.some(d => d[0] === x.monate) ? DAUER : [...DAUER, [x.monate, x.monate + " Monate"]].sort((a, b) => a[0] - b[0]);
+  const f = (id, l, val, attr = "") => `<label class="f">${l}<input id="${id}" value="${esc(val ?? "")}" ${attr}></label>`;
+  openDlg(`<h2>${g ? "Gerät bearbeiten" : "Gerät erfassen"}</h2>
+    ${f("fName", "Name", x.name, 'maxlength="80" placeholder="z.B. Waschmaschine"')}
+    <div class="grid g2">
+      ${f("fKauf", "Gekauft am", x.kauf, 'type="date"')}
+      <label class="f">Garantie<select id="fMon">${dauer.map(([v, l]) => `<option value="${v}" ${!x.bis && v === x.monate ? "selected" : ""}>${l}</option>`).join("")}<option value="bis" ${x.bis ? "selected" : ""}>Bis zu einem Datum</option></select></label>
+      <label class="f" id="fBisL" ${x.bis ? "" : "hidden"}>Garantie bis<input id="fBis" type="date" value="${x.bis}"></label>
+      ${f("fHaendler", "Händler", x.haendler, 'maxlength="80"')}${f("fPreis", "Preis in CHF", x.preis, 'type="number" inputmode="decimal" min="0" step="0.05"')}
+      ${f("fMarke", "Marke", x.marke, 'maxlength="80"')}${f("fSerie", "Seriennummer", x.serie, 'maxlength="80" autocapitalize="characters"')}
+      ${f("fRaum", "Raum", x.raum, 'maxlength="40" list="lRaum"')}${f("fKat", "Kategorie", x.kat, 'maxlength="40" list="lKat"')}
+    </div>
+    <datalist id="lRaum">${uniq("raum", H().geraete.map(r => r.raum)).map(o => `<option value="${esc(o)}">`).join("")}</datalist>
+    <datalist id="lKat">${uniq("kat", KATEGORIEN).map(o => `<option value="${esc(o)}">`).join("")}</datalist>
+    ${f("fLink", "Link", x.link, 'inputmode="url" placeholder="z.B. zur Anleitung"')}
+    <label class="f">Notiz<textarea id="fNotiz" rows="2" maxlength="2000">${esc(x.notiz)}</textarea></label>
+    <div><div class="hint">Quittung, als PDF oder Foto</div><div class="files" id="fBel"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="fPick">${icon("clip")}Datei wählen</button><button class="btn sm" id="fCam">${icon("cam")}Foto aufnehmen</button></div>
+      <input type="file" id="fFile" accept="image/*,application/pdf,.pdf" multiple hidden><input type="file" id="fShot" accept="image/*" capture="environment" hidden></div>
+    <div class="err" id="fErr" role="alert"></div>
+    <div class="dbtns"><button class="btn ghost" data-close>Abbrechen</button><button class="btn acc" id="fSave">Speichern</button></div>`, d => {
+    dlgKeep = true;
+    if (!matchMedia("(pointer:coarse)").matches) $("#fCam").hidden = true;
+    const err = m => $("#fErr").textContent = m, save = $("#fSave"), belege = () => x.belege.filter(b => !weg.includes(b));
+    const show = () => {
+      $("#fBel").innerHTML = [...belege(), ...neu.map(n => n.b)].map(b => `<div class="file">${icon("clip")}<span>${esc(b.name)}</span><small class="muted">${kb(b.size)}</small><button class="btn sm ghost" data-weg="${b.id}">Entfernen</button></div>`).join("");
+      d.querySelectorAll("[data-weg]").forEach(k => k.onclick = () => {
+        const i = neu.findIndex(n => n.b.id === k.dataset.weg);
+        if (i >= 0) neu.splice(i, 1); else weg.push(x.belege.find(b => b.id === k.dataset.weg));
+        show();
+      });
+    };
+    show();
+    const add = async e => {
+      const files = [...e.target.files]; e.target.value = ""; err(""); save.disabled = true;
+      for (const file of files) try { neu.push(await prepBeleg(file)); } catch (q) { err(q.message === "gross" ? `${file.name} ist grösser als 8 MB.` : `${file.name} konnte nicht gelesen werden. Möglich sind PDF und Fotos.`); }
+      if (!save.isConnected) return;
+      save.disabled = false; show();
+    };
+    $("#fFile").onchange = add; $("#fShot").onchange = add;
+    $("#fPick").onclick = () => $("#fFile").click(); $("#fCam").onclick = () => $("#fShot").click();
+    $("#fMon").onchange = e => { $("#fBisL").hidden = e.target.value !== "bis"; };
+    save.onclick = () => {
+      const w = id => $(id).value.trim(), m = w("#fMon"); let link = w("#fLink");
+      if (!w("#fName")) { err("Gib einen Namen ein."); return $("#fName").focus(); }
+      if (m === "bis" ? !w("#fBis") : +m && !w("#fKauf")) { err(m === "bis" ? "Gib an, bis wann die Garantie läuft." : "Gib das Kaufdatum ein, damit Home das Garantieende berechnen kann."); return $(m === "bis" ? "#fBis" : "#fKauf").focus(); }
+      if (!$("#fPreis").checkValidity() && $("#fPreis").validity.badInput) { err("Der Preis ist keine gültige Zahl."); return $("#fPreis").focus(); }
+      if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+      if (!garOk()) return err("Keine Verbindung zu deinem Konto. Melde dich an und versuche es nochmals.");
+      neu.forEach(n => putBeleg(n.b, n.bytes));
+      putGar(normG({ id:x.id, name:w("#fName"), marke:w("#fMarke"), serie:w("#fSerie"), raum:w("#fRaum"), kat:w("#fKat"), haendler:w("#fHaendler"), preis:w("#fPreis"),
+        kauf:w("#fKauf"), monate:m === "bis" ? 0 : +m, bis:m === "bis" ? w("#fBis") : "", notiz:w("#fNotiz"), link, belege:[...belege(), ...neu.map(n => n.b)] }));
+      weg.forEach(delBeleg);
+      closeDlg(); toast(`${w("#fName")} gespeichert`);
+    };
+    if (!g && !matchMedia("(pointer:coarse)").matches) $("#fName").focus();
+  });
+}
+
+/* =====================================================================
    FERIEN (eingebettete Ferien-App)
    ===================================================================== */
 function ferienUrl(){ return (S.settings.ferienUrl || "../Ferien/").trim(); }
@@ -1068,6 +1332,7 @@ function agenda(){
     if (h.tasks.length) open.push({ n:h.tasks.length, t:h.tasks.length === 1 ? "Offene Hochzeitsaufgabe" : "Offene Hochzeitsaufgaben", s:h.tasks.slice(0, 3).map(x => x.title).join(", "), href:"#/hochzeit" });
     if (h.wait) open.push({ n:h.wait, t:"Gäste ohne Antwort", s:"Eingeladen, aber noch keine Zu- oder Absage", href:"#/hochzeit" });
   }
+  GAR.list.forEach(g => { const s = garS(g); if (s.st === "bald") dated.push({ date:s.end, t:`Garantie endet: ${g.name}`, s:`Bis ${fmtDate(s.end)}, Mängel vorher melden`, href:"#/garantien" }); });
   dated.sort((a, b) => a.date.localeCompare(b.date));
   const row = (cls, n, u, x) => `<a class="ag ${cls}" href="${x.href}"><span class="n">${n}<small>${u}</small></span><span class="m"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span>${icon("chev")}</a>`;
   return dated.slice(0, 6).map(x => {
@@ -1146,7 +1411,7 @@ VIEWS.einstellungen_uebersicht = () => {
     ["apps", "link", "", "Verbundene Apps", "Budgetplaner, Ferien und Hochzeit. Home liest deren Daten für die Übersichten.", `${con} von ${Object.keys(SRC).length} verbunden`, con ? "ok" : "warn"],
     ["heizung", "flame", "warm", "Heizung", "Standard-Ansicht im Vergleich und Einheit der Zähler.", s.heizModus === "monat" ? "Pro Monat" : "Absolut", ""],
     ["backup", "folder", "", "Backup", "Sicherung als JSON in deinen Ordner 03_Daten › JSON_Backup.", "Backup: " + b.short, b.cls],
-    ["daten", "db", "", "Daten", "Export, Import und Zurücksetzen.", `${H().geraete.length} Radiatoren, ${H().perioden.length} Ablesungen`, ""],
+    ["daten", "db", "", "Daten", "Export, Import und Zurücksetzen.", `${H().geraete.length} Radiatoren, ${H().perioden.length} Ablesungen, ${GAR.list.length} Geräte`, ""],
     ["app", "dl", "", "App & Installation", "Auf Handy und Computer als eigene App installieren.", isStandalone() ? "Installiert" : "Im Browser", isStandalone() ? "ok" : ""]
   ];
   return `<div class="tiles">${T.map(([id, ic, cls, t, d, st, dot]) => `<a class="card tile in" href="#/einstellungen/${id}">
@@ -1272,7 +1537,9 @@ async function backupNow(reason, forceSnapshot){
       while (await exists(name)) name = `home_${stamp()}_${i++}.json`;   // nie überschreiben
       await writeFile(name, json); M.lastSnapshot = Date.now(); snap = name;
     }
+    const fehlt = await backupBelege();
     M.lastBackup = Date.now(); saveMeta();
+    if (fehlt) toast(`${fehlt} ${fehlt === 1 ? "Quittung konnte" : "Quittungen konnten"} nicht gesichert werden.`);
     await appendLog(`${new Date().toLocaleString("de-CH")}  ${reason.padEnd(18)} home_aktuell.json${snap ? " + " + snap : ""}`);
     renderFoot();
     return snap || "home_aktuell.json";
@@ -1292,11 +1559,13 @@ async function listBackups(){
 function validate(d){ return d && typeof d === "object" && d.heizung && Array.isArray(d.heizung.geraete) && Array.isArray(d.heizung.perioden); }
 async function applyImport(d, from){
   if (!validate(d)) return toast("Diese Datei ist keine gültige Home-Sicherung.");
-  const info = `${d.heizung.geraete.length} Radiatoren, ${d.heizung.perioden.length} Ablesung(en)`;
-  if (hasData() && !await ask("Sicherung laden?", `Aus <b>${esc(from)}</b>: ${info}.<br>Die Daten in der App werden dadurch ersetzt.`, "Laden")) return;
-  S = normalize(d); delete S.exportiert; save(true);
+  const dg = Array.isArray(d.garantien) ? d.garantien.map(normG).filter(Boolean) : [];
+  const info = `${d.heizung.geraete.length} Radiatoren, ${d.heizung.perioden.length} Ablesung(en)${dg.length ? `, ${dg.length} Geräte` : ""}`;
+  if (hasData() && !await ask("Sicherung laden?", `Aus <b>${esc(from)}</b>: ${info}.<br>Die Daten in der App werden dadurch ersetzt. Geräte, die nicht in der Sicherung sind, bleiben.`, "Laden")) return;
+  S = normalize(d); delete S.exportiert; delete S.garantien; save(true);
   applyTheme(); applySpring(); hz = { sel:null, edit:null, draft:null };
-  toast(`Geladen: ${info}`); render(true);
+  toast(dg.length && !garOk() ? "Geladen, aber ohne Geräte: Verbindung zur Cloud fehlt." : `Geladen: ${info}`); render(true);
+  if (dg.length && garOk()) await importGar(dg);
   if (dir && perm === "granted") backupNow("Geladen: " + from.slice(0, 30));
 }
 async function offerLatest(){
@@ -1320,7 +1589,7 @@ VIEWS.einstellungen_backup = () => {
   return `
   <div class="card in"><h3>Backup-Ordner</h3>
     <div class="hint">Wähle den Ordner <b>06_Home › 03_Daten › JSON_Backup</b>. Die App schreibt dort <code>home_aktuell.json</code> (immer der neuste Stand),
-      datierte Kopien <code>home_JJJJ-MM-TT_HHMM.json</code> (werden nie überschrieben) und das Protokoll <code>backup.log</code>.</div>
+      datierte Kopien <code>home_JJJJ-MM-TT_HHMM.json</code> (werden nie überschrieben), jede Quittung als <code>beleg_…</code> und das Protokoll <code>backup.log</code>.</div>
     <div class="status mt"><span class="dot ${b.cls}"></span><div style="flex:1"><b>${b.short}</b><div class="hint">${esc(b.text)}</div></div>
       ${dir && perm !== "granted" ? `<button class="btn acc" id="bPerm">Freigeben</button>` : ""}</div>
     <div class="row mt">
@@ -1337,7 +1606,7 @@ VIEWS.einstellungen_backup = () => {
     <div class="files" id="files"><div class="hint">${dir ? (perm === "granted" ? skRows(3) : "Zuerst freigeben") : "Kein Ordner verbunden"}</div></div>
   </div>
   <div class="card in mt"><h3>Ohne Ordner (Handy, Safari, Firefox)</h3>
-    <div class="hint">Sicherung als Datei herunterladen und in <b>03_Daten › JSON_Backup</b> ablegen – oder eine Datei wieder einlesen.</div>
+    <div class="hint">Sicherung als Datei herunterladen und in <b>03_Daten › JSON_Backup</b> ablegen – oder eine Datei wieder einlesen. Quittungen sind in dieser Datei nicht enthalten, sie bleiben in der Cloud.</div>
     <div class="row mt"><button class="btn" id="bDl">${icon("dl")}Herunterladen</button><button class="btn" id="bUl">${icon("ul")}Datei laden</button></div>
   </div>`;
 };
@@ -1368,9 +1637,10 @@ VIEWS.einstellungen_daten = () => {
   const H_ = H();
   const size = new Blob([localStorage.getItem(KEY) || ""]).size;
   return `
-  <div class="strip s3">
+  <div class="strip">
     <div class="card kpi in"><div class="lbl">Radiatoren</div><div class="val"><span data-count="${H_.geraete.length}">0</span></div></div>
     <div class="card kpi in"><div class="lbl">Ablesungen</div><div class="val"><span data-count="${H_.perioden.length}">0</span></div></div>
+    <div class="card kpi in"><div class="lbl">Geräte</div><div class="val"><span data-count="${GAR.list.length}">0</span></div></div>
     <div class="card kpi in"><div class="lbl">Speicher</div><div class="val"><span data-count="${size / 1024}" data-dec="1">0</span><small>KB</small></div></div>
   </div>
   <div class="card in mt"><h3>Wo sind meine Daten?</h3>
@@ -1389,8 +1659,9 @@ bindView.einstellungen_daten = () => {
   backTiles();
   $("#dDl").onclick = download; $("#dUl").onclick = () => $("#fileIn").click();
   $("#dReset").onclick = async () => {
-    if (!await ask("Alle Daten löschen?", "Radiatoren, Ablesungen und Einstellungen werden aus der App und aus der Cloud entfernt – auf allen Geräten. Das lässt sich nur über eine Sicherung rückgängig machen.", "Alles löschen", true)) return;
+    if (!await ask("Alle Daten löschen?", "Radiatoren, Ablesungen, Geräte mit Quittungen und Einstellungen werden aus der App und aus der Cloud entfernt – auf allen Geräten. Das lässt sich nur über eine Sicherung rückgängig machen.", "Alles löschen", true)) return;
     if (dir && perm === "granted") await backupNow("Vor dem Löschen", true);
+    if (garOk()) GAR.list.forEach(delGar);
     S = fresh(); save(true); hz = { sel:null, edit:null, draft:null }; applyTheme(); applySpring(); toast("Daten gelöscht"); render(true);
   };
 };
@@ -1448,11 +1719,11 @@ async function initCloud(){
     startCloud(user);
   });
 }
-function stopCloud(){ conflict = null; if (unsubCloud) unsubCloud(); unsubCloud = null; cloudRef = null; cloud.ready = false; clearTimeout(pushTimer); }
+function stopCloud(){ conflict = null; stopGar(); if (unsubCloud) unsubCloud(); unsubCloud = null; cloudRef = null; cloud.ready = false; clearTimeout(pushTimer); }
 
 function startCloud(user){
   cloud.state = "ok"; cloud.err = ""; hideAuth(); renderFoot();
-  cloudRef = fb.doc(db, "home", user.uid);
+  cloudRef = fb.doc(db, "home", user.uid); startGar(user);
   // includeMetadataChanges: meldet auch, wenn aus dem Zwischenspeicher geladene Daten vom Server bestätigt sind
   unsubCloud = fb.onSnapshot(cloudRef, { includeMetadataChanges:true }, async snap => {
     const first = !cloud.ready, cached = snap.metadata.fromCache;
@@ -1483,7 +1754,7 @@ function startCloud(user){
   }, e => {
     if (e.code === "permission-denied") {
       // Dieses Google-Konto ist nicht freigegeben: lokale Kopie entfernen und abmelden
-      localStorage.removeItem(KEY); M.dirty = 0; saveMeta(); S = fresh(); hz = { sel:null, edit:null, draft:null }; render(false);
+      localStorage.removeItem(KEY); clearGar(); M.dirty = 0; saveMeta(); S = fresh(); hz = { sel:null, edit:null, draft:null }; render(false);
       authEmail = `Das Konto ${user.email} hat keinen Zugang zu dieser App.`;
       fb.signOut(auth); return;
     }
@@ -1570,7 +1841,7 @@ function showAuth(){
 async function logout(){
   if (!await ask("Abmelden?", M.dirty ? "<b>Achtung:</b> Deine letzten Änderungen sind noch nicht in der Cloud und gehen beim Abmelden verloren."
     : "Die Daten bleiben in der Cloud. Auf diesem Gerät wird die lokale Kopie entfernt, und die verbundenen Apps werden getrennt.", "Abmelden", !!M.dirty)) return;
-  stopCloud(); localStorage.removeItem(KEY); M.dirty = 0; saveMeta(); S = fresh(); hz = { sel:null, edit:null, draft:null };
+  stopCloud(); clearGar(); localStorage.removeItem(KEY); M.dirty = 0; saveMeta(); S = fresh(); hz = { sel:null, edit:null, draft:null };
   for (const s of Object.values(SRC)) if (s.auth) await fb.signOut(s.auth).catch(() => {});
   applyTheme(); applySpring(); await fb.signOut(auth); location.hash = "#/dashboard"; render(false);
 }
