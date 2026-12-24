@@ -1,6 +1,6 @@
 // Service Worker der Home-App: macht die App installierbar und offline startbar.
 // Bei jeder Änderung an index.html o. Ä. VERSION erhöhen, damit Geräte die neue Fassung laden.
-const VERSION = "home-v6";
+const VERSION = "home-v7";
 // Firebase-Bibliotheken: eigener Cache ohne VERSION, damit ein Update der App sie nicht löscht.
 // Der Name darf nicht mit "home-" beginnen (siehe activate).
 const FBCACHE = "homefb-10.14.1";
